@@ -413,3 +413,15 @@ M1 d g 0 0 speed W=1u L=1u
         current, gm, _ = mos._ids_and_gm_gds(3, vd)
         varied = mos._ids_and_gm_gds(3.000001, vd)[0]
         assert gm == pytest.approx((varied - current) / .000001, rel=1e-6)
+
+
+def test_spice_export_preserves_existing_diode_reference_prefixes():
+    components = [
+        SimpleNamespace(name=name, node1="in", node2="0", value=0.0, comp_type="D")
+        for name in ("D1", "DD1", "d2", "LED1")
+    ]
+    text, warnings = export_netlist(components, {}, "Diodes")
+
+    diode_names = [line.split()[0] for line in text.splitlines() if line[:1].lower() == "d"]
+    assert diode_names == ["D1", "DD1", "d2", "DLED1"]
+    assert warnings == []

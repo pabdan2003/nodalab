@@ -319,7 +319,8 @@ def export_netlist(components: Iterable, pin_node: dict[str, str], title: str) -
                     warnings.append(f"{item.name}: SPICE Zener curve approximated at its test current")
             else:
                 model_name, params = "D_NODALAB", "Is=1e-14 N=1"
-            lines.append(f"D{item.name.lstrip('D')} {n1} {n2} {model_name}")
+            name = item.name if item.name.upper().startswith("D") else f"D{item.name}"
+            lines.append(f"{name} {n1} {n2} {model_name}")
             diode_models[model_name] = f".model {model_name} D({params})"
             continue
         transistor = saved_transistor_model(getattr(item, 'spice_transistor_model', None))
