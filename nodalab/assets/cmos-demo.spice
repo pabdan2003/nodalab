@@ -1,0 +1,10 @@
+* SPDX-License-Identifier: MIT
+* NODALAB generic CMOS demo. Explicit illustrative interconnect and load.
+.SUBCKT INV Y A VDD VSS
+Rin A G 30
+Cin G VSS 2f
+MP1 D G VDD VDD PMOS W=2u L=130n
+MN1 D G VSS VSS NMOS W=1u L=130n
+Rout D Y 12
+Cload Y VSS 12f
+.ENDS INV

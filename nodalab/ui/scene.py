@@ -666,7 +666,7 @@ class CircuitScene(QGraphicsScene):
             value = part.value if value is None else value
         elif (value is None or value == 0.0) and comp_type not in _stateful:
             value = defaults.get(comp_type, 1.0)
-        elif comp_type in _stateful:
+        elif comp_type in _stateful and not (comp_type == 'LOGIC_STATE' and value in (0, 1)):
             value = defaults.get(comp_type, 0.0)
 
         item = ComponentItem(comp_type, name, value, unit, node1, node2, node3)

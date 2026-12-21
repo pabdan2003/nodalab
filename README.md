@@ -42,6 +42,12 @@ The schematic editor integrates a multimeter, two-channel oscilloscope, and func
 
 ### Microelectronics
 
+**Try the CMOS inverter in the Rust desktop.** Open **Microelectronics → Verification → Generic CMOS inverter → Simulate**. Use **Simulate PEX…** for a flat, previously extracted RC or CMOS netlist. The built-in MIT-licensed Level 1 model runs offline. Its parameters are illustrative. Process-specific timing and extraction from GDS require separate tools and data. See [the model and its limits](docs/mos-runtime.md).
+
+In **Select** mode, drag on empty space to select a group. Shift-click toggles individual items. Pan with two fingers on macOS or drag with the right mouse button. **EDA flow…** opens GDSII hierarchy inspection, VCD traces, RTL stepping and the [job monitor](docs/rtl-asic.md#flujo-eda-en-el-escritorio-rust). External toolchains are installed separately.
+
+The Rust editor supports GDSII cell instances, named-terminal routing on Metal1–5 and clickable diagnostics. With a local SG13G2 setup, load an LVS reference, run DRC, LVS and PEX, then simulate the extracted circuit. See the [workflow and requirements](docs/rtl-asic.md#diseño-interactivo-en-microelectrónica).
+
 Open **Microelectronics** with ⌘⇧I on macOS or Ctrl+Shift+I elsewhere. Pick **Material · Ge**, choose **1 nm**, then **Zoom to grid**. Draw a rectangle or a path and save the GDSII file. The cursor shows coordinates and displacement in nanometers. New files use a 1 nm database unit. Imported files keep their original resolution.
 
 The 14 material layers include Si, Ge, SiGe, GaAs, GaN, SiC, InP, dielectrics and conductors. These layer numbers encode drawing intent only. They supply neither device physics nor foundry rules. The [RTL and ASIC workflow](docs/rtl-asic.md) covers hierarchy, MOS placement, live checks and external verification for SG13G2.
@@ -92,6 +98,8 @@ Transfer a `.csin` schematic to a `.kpcb` board. Select footprints, route tracks
 ---
 
 ## 📦 Installation
+
+A separate [Rust desktop preview](desktop/README.md) runs without Python or Qt. Try it with `cargo run --locked --manifest-path desktop/Cargo.toml` using current stable Rust. The preview supports a subset of schematic, PCB and GDSII workflows. The instructions below cover the full application.
 
 **Source build requirements.** Python 3.10 or later and Cargo with Rust 1.85 or later on Windows, Linux, or macOS.
 

@@ -4,19 +4,20 @@ use std::slice;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Sample {
-    pub(crate) time: f64,
-    pub(crate) value: f64,
+    pub time: f64,
+    pub value: f64,
 }
 
 #[repr(C)]
+#[derive(Clone, Copy, Default)]
 pub struct Harmonic {
-    rms: f64,
-    phase_deg: f64,
+    pub rms: f64,
+    pub phase_deg: f64,
 }
 
 // Integrate the linear interpolant over a whole number of periods. Adaptive
 // transient steps are accepted without treating them as uniform FFT samples.
-fn analyze(samples: &[Sample], hz: f64, output: &mut [Harmonic]) -> Result<(f64, f64), i32> {
+pub fn analyze(samples: &[Sample], hz: f64, output: &mut [Harmonic]) -> Result<(f64, f64), i32> {
     if samples.len() < 3
         || !hz.is_finite()
         || hz <= 0.0

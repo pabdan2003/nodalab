@@ -1,0 +1,22 @@
+NormStroke (upstream SVG font version 1.0)
+SPDX-License-Identifier: CC0-1.0
+
+Upstream: octycs/norm-stroke
+Revision: e4f7be3ee482d3026f19b7afae88c1e0c193316a
+License declaration:
+  https://github.com/octycs/norm-stroke/blob/e4f7be3ee482d3026f19b7afae88c1e0c193316a/README.md#license
+Unmodified asset embedded as pen centerlines, not installed as a system font:
+  https://raw.githubusercontent.com/octycs/norm-stroke/e4f7be3ee482d3026f19b7afae88c1e0c193316a/font/NormStroke.svg
+SHA-256: acc05c1a18fa3528ca4c70c0847d65b9a319dbafa38fa7f1a60436cd3d243fbc
+
+Upstream identifies the source drawing as ISO3098.svg, by Wikimedia Commons
+contributor K7, who released it into the public domain worldwide and granted
+unconditional use where a public-domain dedication is not legally possible:
+  https://commons.wikimedia.org/wiki/File:ISO3098.svg
+
+Full CC0 1.0 Universal legal text: see CC0-1.0.txt in this notice directory
+or https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt.
+NormStroke retains CC0; NODALAB's rendering and supplementary geometry
+(inverted punctuation, degree symbol, three absent ASCII glyphs and the
+micro-sign alias) are MIT.
+No affiliation with or certification by ISO is claimed.

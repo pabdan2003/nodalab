@@ -1,0 +1,946 @@
+{
+  "nodes": {
+    "R": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "POT": [
+      "Node 1",
+      "Node 2 (wiper)",
+      null
+    ],
+    "SPST": [
+      "Terminal 1",
+      "Terminal 2",
+      null
+    ],
+    "SPDT": [
+      "Common (COM)",
+      "Normally closed (NC)",
+      "Normally open (NO)"
+    ],
+    "SPDT3": [
+      "Common (COM)",
+      "ON 1",
+      "ON 2"
+    ],
+    "C": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "C_ELECTROLYTIC": [
+      "Positive terminal (+)",
+      "Negative terminal (−)",
+      null
+    ],
+    "L": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "Z": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "V": [
+      "Node + (anode)",
+      "Node − (cathode)",
+      null
+    ],
+    "I": [
+      "Node + (output)",
+      "Node − (input)",
+      null
+    ],
+    "D": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "LED": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "LAMP": [
+      "Node +",
+      "Node −",
+      null
+    ],
+    "BJT_NPN": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BJT_PNP": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "NMOS": [
+      "Drain (D)",
+      "Source (S)",
+      "Gate (G)"
+    ],
+    "PMOS": [
+      "Drain (D)",
+      "Source (S)",
+      "Gate (G)"
+    ],
+    "OPAMP": [
+      "Output (OUT)",
+      "Input − (V−)",
+      "Input + (V+)"
+    ],
+    "FGEN": [
+      "Output + (V+)",
+      "Output − (V−)",
+      null
+    ],
+    "MULTIMETER": [
+      "Probe + (red)",
+      "Probe − (black)",
+      null
+    ],
+    "COMPARATOR": [
+      "Output (Y)",
+      "Input 1 (A)",
+      "Input 2 (B)"
+    ],
+    "ADC_BRIDGE": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "DAC_BRIDGE": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "PWM": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "PTC_SWITCH": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "FSR": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "SHUNT": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "LDR": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "NTC": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "PTC": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "STRAIN": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "C_CERAMIC": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "2N3904": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "MMBT3904": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "2N3906": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "MMBT3906": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC547B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC557B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC846A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC846B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC847A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC847B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC847C": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC848A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC848B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC848C": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC856A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC856B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC857A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC857B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC857C": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC858A": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC858B": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "BC858C": [
+      "Collector (C)",
+      "Emitter (E)",
+      "Base (B)"
+    ],
+    "1N4148": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4001": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4002": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4003": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4004": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4005": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4006": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4007": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "BAT54": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "SS14": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4728A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4729A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4730A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4731A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4732A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4733A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4734A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4735A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4736A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4737A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4738A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4739A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4740A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4741A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4742A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4743A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4744A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4745A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4746A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4747A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4748A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4749A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4750A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4751A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4752A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4753A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4754A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4755A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4756A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4757A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4758A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4759A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4760A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "1N4761A": [
+      "Anode (A)",
+      "Cathode (K)",
+      null
+    ],
+    "NTCLE100E3103JB0": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "NTCLE100E3104JB0": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "2N7002": [
+      "Drain (D)",
+      "Source (S)",
+      "Gate (G)"
+    ],
+    "PT100": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "PT1000": [
+      "Node 1",
+      "Node 2",
+      null
+    ],
+    "LM35": [
+      "Output (OUT)",
+      "Ground (GND)",
+      "Supply V+"
+    ],
+    "TMP36": [
+      "Output (OUT)",
+      "Ground (GND)",
+      "Supply V+"
+    ],
+    "TMP37": [
+      "Output (OUT)",
+      "Ground (GND)",
+      "Supply V+"
+    ],
+    "7805": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7806": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7808": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7809": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7812": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7815": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7818": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7824": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "7912": [
+      "Input (IN)",
+      "Ground (GND)",
+      "Output (OUT)"
+    ],
+    "RELAY": [
+      "Coil +",
+      "Coil −",
+      "Common (COM)",
+      "Normally open (NO)"
+    ],
+    "XFMR": [
+      "Primary + (P1)",
+      "Primary − (P2)",
+      "Secondary + (S1)",
+      "Secondary − (S2)"
+    ],
+    "BRIDGE": [
+      "AC1 (input ~)",
+      "AC2 (input ~)",
+      "DC + (output +)",
+      "DC − (output −)"
+    ],
+    "OSC": [
+      "Channel A +",
+      "Channel A −",
+      "Channel B +",
+      "Channel B −"
+    ],
+    "TL082": [
+      "Output (OUT)",
+      "Input − (IN−)",
+      "Input + (IN+)",
+      "Supply V+",
+      "Supply V−"
+    ],
+    "XFMR_CT": [
+      "Primary + (P1)",
+      "Primary − (P2)",
+      "Secondary + (S1)",
+      "Secondary − (S2)",
+      "Center tap (CT)"
+    ],
+    "LM741": [
+      "Output (OUT)",
+      "Input − (IN−)",
+      "Input + (IN+)",
+      "Supply V+",
+      "Supply V−"
+    ],
+    "TL081": [
+      "Output (OUT)",
+      "Input − (IN−)",
+      "Input + (IN+)",
+      "Supply V+",
+      "Supply V−"
+    ],
+    "LM321": [
+      "Output (OUT)",
+      "Input − (IN−)",
+      "Input + (IN+)",
+      "Supply V+",
+      "Supply V−"
+    ],
+    "DPDT": [
+      "Common A",
+      "A 1",
+      "A 2",
+      "Common B",
+      "B 1",
+      "B 2"
+    ]
+  },
+  "values": {
+    "R": "Resistance (Ω)",
+    "V": "Voltage (V)",
+    "I": "Current (A)",
+    "C": "Capacitance (F)",
+    "L": "Inductance (H)",
+    "POT": "R total (Ω)",
+    "D": "Is — Saturation current (A)",
+    "LED": "Value (unused — Vf by color)",
+    "LAMP": "Turn-on voltage (V)",
+    "SPDT3": "Position (ON 1 / OFF / ON 2)",
+    "BJT_NPN": "hFE — Ganancia β",
+    "BJT_PNP": "hFE — Ganancia β",
+    "NMOS": "Kn — Transconductancia (A/V²)",
+    "PMOS": "Kp — Transconductancia (A/V²)",
+    "OPAMP": "A — Ganancia lazo abierto (V/V)",
+    "TL082": "A — Ganancia lazo abierto (V/V)",
+    "C_ELECTROLYTIC": "Capacitance (F)",
+    "BRIDGE": "V_f por diodo (V) — informativo",
+    "FGEN": "Amplitud (V)",
+    "PTC_SWITCH": "Resistance (Ω)",
+    "FSR": "Resistance (Ω)",
+    "SHUNT": "Resistance (Ω)",
+    "LDR": "Resistance (Ω)",
+    "NTC": "Resistance (Ω)",
+    "PTC": "Resistance (Ω)",
+    "STRAIN": "Resistance (Ω)",
+    "C_CERAMIC": "Capacitance (F)",
+    "LM741": "A — Ganancia lazo abierto (V/V)",
+    "TL081": "A — Ganancia lazo abierto (V/V)",
+    "LM321": "A — Ganancia lazo abierto (V/V)",
+    "2N3904": "hFE — Ganancia β",
+    "MMBT3904": "hFE — Ganancia β",
+    "2N3906": "hFE — Ganancia β",
+    "MMBT3906": "hFE — Ganancia β",
+    "BC547B": "hFE — Ganancia β",
+    "BC557B": "hFE — Ganancia β",
+    "BC846A": "hFE — Ganancia β",
+    "BC846B": "hFE — Ganancia β",
+    "BC847A": "hFE — Ganancia β",
+    "BC847B": "hFE — Ganancia β",
+    "BC847C": "hFE — Ganancia β",
+    "BC848A": "hFE — Ganancia β",
+    "BC848B": "hFE — Ganancia β",
+    "BC848C": "hFE — Ganancia β",
+    "BC856A": "hFE — Ganancia β",
+    "BC856B": "hFE — Ganancia β",
+    "BC857A": "hFE — Ganancia β",
+    "BC857B": "hFE — Ganancia β",
+    "BC857C": "hFE — Ganancia β",
+    "BC858A": "hFE — Ganancia β",
+    "BC858B": "hFE — Ganancia β",
+    "BC858C": "hFE — Ganancia β",
+    "1N4148": "Is — Saturation current (A)",
+    "1N4001": "Is — Saturation current (A)",
+    "1N4002": "Is — Saturation current (A)",
+    "1N4003": "Is — Saturation current (A)",
+    "1N4004": "Is — Saturation current (A)",
+    "1N4005": "Is — Saturation current (A)",
+    "1N4006": "Is — Saturation current (A)",
+    "1N4007": "Is — Saturation current (A)",
+    "BAT54": "Is — Saturation current (A)",
+    "SS14": "Is — Saturation current (A)",
+    "1N4728A": "Is — Saturation current (A)",
+    "1N4729A": "Is — Saturation current (A)",
+    "1N4730A": "Is — Saturation current (A)",
+    "1N4731A": "Is — Saturation current (A)",
+    "1N4732A": "Is — Saturation current (A)",
+    "1N4733A": "Is — Saturation current (A)",
+    "1N4734A": "Is — Saturation current (A)",
+    "1N4735A": "Is — Saturation current (A)",
+    "1N4736A": "Is — Saturation current (A)",
+    "1N4737A": "Is — Saturation current (A)",
+    "1N4738A": "Is — Saturation current (A)",
+    "1N4739A": "Is — Saturation current (A)",
+    "1N4740A": "Is — Saturation current (A)",
+    "1N4741A": "Is — Saturation current (A)",
+    "1N4742A": "Is — Saturation current (A)",
+    "1N4743A": "Is — Saturation current (A)",
+    "1N4744A": "Is — Saturation current (A)",
+    "1N4745A": "Is — Saturation current (A)",
+    "1N4746A": "Is — Saturation current (A)",
+    "1N4747A": "Is — Saturation current (A)",
+    "1N4748A": "Is — Saturation current (A)",
+    "1N4749A": "Is — Saturation current (A)",
+    "1N4750A": "Is — Saturation current (A)",
+    "1N4751A": "Is — Saturation current (A)",
+    "1N4752A": "Is — Saturation current (A)",
+    "1N4753A": "Is — Saturation current (A)",
+    "1N4754A": "Is — Saturation current (A)",
+    "1N4755A": "Is — Saturation current (A)",
+    "1N4756A": "Is — Saturation current (A)",
+    "1N4757A": "Is — Saturation current (A)",
+    "1N4758A": "Is — Saturation current (A)",
+    "1N4759A": "Is — Saturation current (A)",
+    "1N4760A": "Is — Saturation current (A)",
+    "1N4761A": "Is — Saturation current (A)",
+    "NTCLE100E3103JB0": "Resistance (Ω)",
+    "NTCLE100E3104JB0": "Resistance (Ω)",
+    "2N7002": "Kn — Transconductancia (A/V²)",
+    "PT100": "Resistance (Ω)",
+    "PT1000": "Resistance (Ω)"
+  },
+  "sensors": {
+    "PTC_SWITCH": {
+      "value": {
+        "label": "Temperature (°C)",
+        "default": 25,
+        "minimum": -40,
+        "maximum": 125
+      },
+      "cal.cold": {
+        "label": "Cold resistance (Ω)",
+        "default": 10,
+        "minimum": 0.01,
+        "maximum": 100000.0
+      },
+      "cal.hot": {
+        "label": "Hot resistance (Ω)",
+        "default": 10000,
+        "minimum": 1,
+        "maximum": 100000000.0
+      },
+      "cal.trip": {
+        "label": "Transition center (°C)",
+        "default": 75,
+        "minimum": -30,
+        "maximum": 115
+      },
+      "cal.span": {
+        "label": "Transition width (°C)",
+        "default": 20,
+        "minimum": 1,
+        "maximum": 20
+      }
+    },
+    "FSR": {
+      "value": {
+        "label": "Force (N)",
+        "default": 1,
+        "minimum": 0,
+        "maximum": 1000
+      },
+      "cal.r1": {
+        "label": "Resistance at 1 N (Ω)",
+        "default": 10000,
+        "minimum": 1,
+        "maximum": 10000000.0
+      },
+      "cal.exponent": {
+        "label": "Force exponent",
+        "default": 0.8,
+        "minimum": 0.05,
+        "maximum": 2
+      },
+      "cal.open": {
+        "label": "Unloaded resistance (Ω)",
+        "default": 10000000.0,
+        "minimum": 1,
+        "maximum": 10000000000.0
+      }
+    },
+    "SHUNT": {
+      "value": {
+        "label": "Temperature (°C)",
+        "default": 25,
+        "minimum": -40,
+        "maximum": 125
+      },
+      "cal.milliohms": {
+        "label": "Resistance at 25 °C (mΩ)",
+        "default": 10,
+        "minimum": 0.01,
+        "maximum": 1000
+      },
+      "cal.alpha": {
+        "label": "Thermal coefficient (ppm/K)",
+        "default": 50,
+        "minimum": -1000,
+        "maximum": 5000
+      }
+    },
+    "LDR": {
+      "value": {
+        "label": "Illuminance (lx)",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 1000000.0
+      },
+      "cal.r10": {
+        "label": "Resistance at 10 lx (Ω)",
+        "default": 10000,
+        "minimum": 1,
+        "maximum": 10000000.0
+      },
+      "cal.gamma": {
+        "label": "Light exponent (γ)",
+        "default": 0.7,
+        "minimum": 0.05,
+        "maximum": 2
+      },
+      "cal.dark": {
+        "label": "Dark resistance (Ω)",
+        "default": 1000000.0,
+        "minimum": 1,
+        "maximum": 10000000000.0
+      }
+    },
+    "NTC": {
+      "value": {
+        "label": "Temperature (°C)",
+        "default": 25,
+        "minimum": -40,
+        "maximum": 125
+      },
+      "cal.r25": {
+        "label": "Resistance at 25 °C (Ω)",
+        "default": 10000,
+        "minimum": 1,
+        "maximum": 10000000.0
+      },
+      "cal.beta": {
+        "label": "Beta (K)",
+        "default": 3950,
+        "minimum": 100,
+        "maximum": 7000
+      }
+    },
+    "PTC": {
+      "value": {
+        "label": "Temperature (°C)",
+        "default": 25,
+        "minimum": -40,
+        "maximum": 125
+      },
+      "cal.r25": {
+        "label": "Resistance at 25 °C (Ω)",
+        "default": 10000,
+        "minimum": 1,
+        "maximum": 10000000.0
+      },
+      "cal.alpha": {
+        "label": "Thermal coefficient (ppm/K)",
+        "default": 3850,
+        "minimum": 1,
+        "maximum": 10000
+      }
+    },
+    "STRAIN": {
+      "value": {
+        "label": "Strain (µε)",
+        "default": 0,
+        "minimum": -10000,
+        "maximum": 10000
+      },
+      "cal.r0": {
+        "label": "Unstrained resistance (Ω)",
+        "default": 350,
+        "minimum": 1,
+        "maximum": 10000000.0
+      },
+      "cal.gf": {
+        "label": "Gauge factor",
+        "default": 2,
+        "minimum": 0.01,
+        "maximum": 50
+      }
+    }
+  },
+  "timing": {
+    "drive.delay": {
+      "label": "Delay (s)",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1000000.0
+    },
+    "drive.duration": {
+      "label": "Ramp time / period (s)",
+      "default": 1,
+      "minimum": 1e-06,
+      "maximum": 1000000.0
+    },
+    "drive.tau": {
+      "label": "Time constant (s)",
+      "default": 0.1,
+      "minimum": 1e-06,
+      "maximum": 1000000.0
+    },
+    "drive.theta": {
+      "label": "Thermal resistance (K/W)",
+      "default": 100,
+      "minimum": 0.001,
+      "maximum": 1000000.0
+    }
+  }
+}

@@ -54,12 +54,12 @@ def test_psp_corners(tmp_path):
         return (t[k]+(t[k+1]-t[k])*(.6-v[k])/(v[k+1]-v[k]))*1e12
     for corner,fall,rise in [('tt',10.42,16.05),('ss',12.60,19.79),('ff',8.85,12.77),
                              ('sf',11.27,14.58),('fs',9.70,17.46)]:
-        t,i,o=simulate_pex(circuit,'A','Y','VSS','VDD',1.2,1e-9,corner)
+        t,i,o=simulate_pex(circuit,'A','Y','VSS','VDD',1.2,1e-9,corner,backend='psp')
         assert edge(t,o,False)-edge(t,i,True)==pytest.approx(fall,abs=.25)
         assert edge(t,o,True)-edge(t,i,False)==pytest.approx(rise,abs=.25)
 
 
-    samples = [simulate_pex(circuit,'A','Y','VSS','VDD',1.2,1e-9,'tt_stat',seed=k)
+    samples = [simulate_pex(circuit,'A','Y','VSS','VDD',1.2,1e-9,'tt_stat',seed=k,backend='psp')
                for k in (1, 1, 2)]
     assert np.array_equal(samples[0][2], samples[1][2])
     assert not np.array_equal(samples[0][2], samples[2][2])

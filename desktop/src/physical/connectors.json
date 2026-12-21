@@ -1,0 +1,455 @@
+{
+  "TRT-02 Screw Terminal 2P P5.08": {
+    "name": "TRT-02 Screw Terminal 2P P5.08",
+    "pads": [
+      {
+        "x_mm": -2.54,
+        "y_mm": 0,
+        "width_mm": 2.7,
+        "height_mm": 2.7,
+        "shape": "rect",
+        "drill_mm": 1.5,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 2.54,
+        "y_mm": 0,
+        "width_mm": 2.7,
+        "height_mm": 2.7,
+        "shape": "circle",
+        "drill_mm": 1.5,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 10.0,
+    "height_mm": 8.0,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -5.3,
+            -3.8
+          ],
+          [
+            5.3,
+            -3.8
+          ],
+          [
+            5.3,
+            4.8
+          ],
+          [
+            -5.3,
+            4.8
+          ],
+          [
+            -5.3,
+            -3.8
+          ]
+        ],
+        "width_mm": 0.15
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -5.0,
+            5.25
+          ],
+          [
+            5.0,
+            5.25
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": [
+      "T1_Bornera_2P_P5.08_TRT-02-referencia.stp",
+      [
+        0,
+        0.5,
+        0
+      ]
+    ]
+  },
+  "TRT-03 Screw Terminal 3P P5.08": {
+    "name": "TRT-03 Screw Terminal 3P P5.08",
+    "pads": [
+      {
+        "x_mm": -5.08,
+        "y_mm": 0,
+        "width_mm": 2.7,
+        "height_mm": 2.7,
+        "shape": "rect",
+        "drill_mm": 1.5,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 0.0,
+        "y_mm": 0,
+        "width_mm": 2.7,
+        "height_mm": 2.7,
+        "shape": "circle",
+        "drill_mm": 1.5,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 5.08,
+        "y_mm": 0,
+        "width_mm": 2.7,
+        "height_mm": 2.7,
+        "shape": "circle",
+        "drill_mm": 1.5,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 15.0,
+    "height_mm": 8.0,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -7.8,
+            -3.8
+          ],
+          [
+            7.8,
+            -3.8
+          ],
+          [
+            7.8,
+            4.8
+          ],
+          [
+            -7.8,
+            4.8
+          ],
+          [
+            -7.8,
+            -3.8
+          ]
+        ],
+        "width_mm": 0.15
+      },
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -7.5,
+            5.25
+          ],
+          [
+            7.5,
+            5.25
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": [
+      "T1_Bornera_3P_P5.08_TRT-03-referencia.stp",
+      [
+        -0.04,
+        0.5,
+        0
+      ]
+    ]
+  },
+  "Pin header 1x1 P2.54": {
+    "name": "Pin header 1x1 P2.54",
+    "pads": [
+      {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "rect",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 5.0,
+    "height_mm": 2.9,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -2.5,
+            -1.45
+          ],
+          [
+            2.5,
+            -1.45
+          ],
+          [
+            2.5,
+            1.45
+          ],
+          [
+            -2.5,
+            1.45
+          ],
+          [
+            -2.5,
+            -1.45
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": null
+  },
+  "Pin header 1x2 P2.54": {
+    "name": "Pin header 1x2 P2.54",
+    "pads": [
+      {
+        "x_mm": -1.27,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "rect",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 1.27,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 5.0,
+    "height_mm": 2.9,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -2.5,
+            -1.45
+          ],
+          [
+            2.5,
+            -1.45
+          ],
+          [
+            2.5,
+            1.45
+          ],
+          [
+            -2.5,
+            1.45
+          ],
+          [
+            -2.5,
+            -1.45
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": null
+  },
+  "Pin header 1x3 P2.54": {
+    "name": "Pin header 1x3 P2.54",
+    "pads": [
+      {
+        "x_mm": -2.54,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "rect",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 2.54,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 7.08,
+    "height_mm": 2.9,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -3.54,
+            -1.45
+          ],
+          [
+            3.54,
+            -1.45
+          ],
+          [
+            3.54,
+            1.45
+          ],
+          [
+            -3.54,
+            1.45
+          ],
+          [
+            -3.54,
+            -1.45
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": null
+  },
+  "Pin header 1x4 P2.54": {
+    "name": "Pin header 1x4 P2.54",
+    "pads": [
+      {
+        "x_mm": -3.81,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "rect",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": -1.27,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 1.27,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      },
+      {
+        "x_mm": 3.81,
+        "y_mm": 0.0,
+        "width_mm": 1.8,
+        "height_mm": 1.8,
+        "shape": "circle",
+        "drill_mm": 1.0,
+        "pad_type": "tht",
+        "layers": [
+          "F.Cu",
+          "B.Cu"
+        ]
+      }
+    ],
+    "width_mm": 9.620000000000001,
+    "height_mm": 2.9,
+    "silkscreen": [
+      {
+        "kind": "polyline",
+        "points": [
+          [
+            -4.8100000000000005,
+            -1.45
+          ],
+          [
+            4.8100000000000005,
+            -1.45
+          ],
+          [
+            4.8100000000000005,
+            1.45
+          ],
+          [
+            -4.8100000000000005,
+            1.45
+          ],
+          [
+            -4.8100000000000005,
+            -1.45
+          ]
+        ],
+        "width_mm": 0.15
+      }
+    ],
+    "step_alignment": null
+  }
+}

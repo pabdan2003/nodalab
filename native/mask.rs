@@ -1,5 +1,7 @@
 //! SG13G2 low-voltage mask primitives and single-layer Manhattan routing.
+pub mod cmos;
 mod nets;
+#[cfg(feature = "external-psp")]
 mod psp;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -9,6 +11,11 @@ type Rect = [i64; 4];
 #[derive(Deserialize)]
 #[serde(tag = "op", rename_all = "lowercase")]
 enum Job {
+    Cmos {
+        model: cmos::Model,
+        stimulus: cmos::Stimulus,
+    },
+    #[cfg(feature = "external-psp")]
     Psp {
         simulation: psp::Simulation,
     },
@@ -51,6 +58,11 @@ pub fn execute(text: &str) -> Result<Value, String> {
             blocks,
             width,
         } => nets::connect(nets, blocks, width),
+        Job::Cmos { model, stimulus } => {
+            let t = cmos::simulate(&model, &stimulus)?;
+            Ok(json!([t.time, t.input, t.output]))
+        }
+        #[cfg(feature = "external-psp")]
         Job::Psp { simulation } => psp::simulate(simulation),
         Job::Pex { netlist } => pex(&netlist),
         Job::Width { layer, width } => {
@@ -262,6 +274,9 @@ fn route(
 
 // Flat, single-cell KPEX output only. Never execute SPICE commands from a file.
 fn pex(text: &str) -> Result<Value, String> {
+    if text.len() > cmos::MAX_BYTES || !text.is_ascii() {
+        return Err("Expected ASCII netlist up to 512 KiB".into());
+    }
     let mut lines: Vec<String> = vec![];
     for line in text
         .lines()
@@ -276,6 +291,7 @@ fn pex(text: &str) -> Result<Value, String> {
             lines.push(line.to_ascii_uppercase());
         }
     }
+    let mut subckt = "";
     let mut ports = vec![];
     let mut devices = vec![];
     let mut done = false;
@@ -294,13 +310,20 @@ fn pex(text: &str) -> Result<Value, String> {
         let t: Vec<_> = line.split_whitespace().collect();
         let name = t[0];
         if ports.is_empty() && name == ".SUBCKT" && t.len() >= 4 {
+            subckt = t[1];
             ports = t[2..].to_vec();
+            if ports.iter().collect::<std::collections::HashSet<_>>().len() != ports.len() {
+                return Err("Duplicate subcircuit port".into());
+            }
             continue;
         }
         if ports.is_empty() || done {
             return Err("Expected one flat KPEX subcircuit".into());
         }
         if name == ".ENDS" {
+            if t.len() > 2 || t.get(1).is_some_and(|s| *s != subckt) {
+                return Err("Mismatched .ENDS".into());
+            }
             done = true;
             continue;
         }
@@ -312,8 +335,15 @@ fn pex(text: &str) -> Result<Value, String> {
                 nodes.extend(t[1..3].iter().copied());
                 devices.push(json!([name, t[1], t[2], number(t[3])?]));
             }
-            b'X' if t.len() >= 8 && matches!(t[5], "SG13_LV_NMOS" | "SG13_LV_PMOS") => {
+            b'X' | b'M'
+                if t.len() >= 8
+                    && matches!(t[5], "SG13_LV_NMOS" | "SG13_LV_PMOS" | "NMOS" | "PMOS") =>
+            {
                 nodes.extend(t[1..5].iter().copied());
+                let mut keys = std::collections::HashSet::new();
+                if t[6..].iter().any(|p| !keys.insert(p.split('=').next())) {
+                    return Err(format!("Duplicate parameter on {name}"));
+                }
                 let mut get = |key: &str| {
                     number(
                         t[6..]
@@ -325,9 +355,10 @@ fn pex(text: &str) -> Result<Value, String> {
                 let w = get("W=")?;
                 let l = get("L=")?;
                 if t[6..].iter().any(|p| {
-                    !["W=", "L=", "AS=", "AD=", "PS=", "PD="]
-                        .iter()
-                        .any(|k| p.starts_with(k))
+                    !matches!(*p, "NG=1" | "M=1")
+                        && !["W=", "L=", "AS=", "AD=", "PS=", "PD="]
+                            .iter()
+                            .any(|k| p.starts_with(k))
                 }) {
                     return Err(format!("Unsupported parameters on {name}"));
                 }
@@ -347,7 +378,7 @@ fn pex(text: &str) -> Result<Value, String> {
                     t[2],
                     t[3],
                     t[4],
-                    &t[5][8..],
+                    t[5].strip_prefix("SG13_LV_").unwrap_or(t[5]),
                     w,
                     l,
                     junction

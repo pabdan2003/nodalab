@@ -41,3 +41,4 @@ nodalab/engine/libnodalab_engine.dylib
 nodalab/engine/libnodalab_engine.so
 nodalab/engine/nodalab_engine.dll
 native/target/
+/desktop/target/

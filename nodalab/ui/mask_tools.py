@@ -49,11 +49,13 @@ class MaskTools:
         row.addWidget(self.flow, 1)
         run = QPushButton(self.tr('Run'))
         row.addWidget(run)
-        run.clicked.connect(lambda: self.open_extracted() if self.flow.currentData() == 'external_pex'
+        run.clicked.connect(lambda: self.inverter_demo() if self.flow.currentData() == 'demo_pex'
+                            else self.open_extracted() if self.flow.currentData() == 'external_pex'
                             else self.verify_cell('all') if self.flow.currentData() == 'asic'
                             else self.host._open_eda_job(self.flow.currentData().removeprefix('external_')))
         self.flow.addItem(self.tr('External verification project…'), 'external_asic')
         self.flow.addItem(self.tr('Open extracted SPICE…'), 'external_pex')
+        self.flow.addItem(self.tr('Simulate generic inverter…'), 'demo_pex')
 
         side.addWidget(QLabel(self.tr('ACTIVE CELL · SG13G2')))
         row = QHBoxLayout()
@@ -197,6 +199,11 @@ class MaskTools:
                     preview(self, dialog.netlist)
         except (OSError, RuntimeError, ValueError) as exc:
             QMessageBox.warning(self, 'SG13G2', str(exc))
+
+    def inverter_demo(self):
+        from nodalab.mos_runtime import example
+        from .pex_preview import preview
+        preview(self, example())
 
     def open_extracted(self):
         from .pex_preview import preview

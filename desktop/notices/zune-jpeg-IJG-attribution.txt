@@ -1,0 +1,15 @@
+This software is based in part on the work of the Independent JPEG Group.
+
+Supplemental notices for the Huffman refill in zune-jpeg 0.5.15.
+The upstream zune source expressly credits libjpeg-turbo. The Rust refill
+adapts the one-byte pre-append / counter increment, FF/00 handling, rollback
+on a marker, and the repeated refill sequence identified in jdhuff.c.
+This notice covers that adaptation; NODALAB does not package libjpeg-turbo.
+
+Source of the original notices:
+https://github.com/libjpeg-turbo/libjpeg-turbo/blob/8162eddf041e0be26f5c671bb6528723c55fed9d/jdhuff.c#L1-L10
+ * Copyright (C) 1991-1997, Thomas G. Lane.
+ * Copyright (C) 2009-2011, 2016, 2018-2019, D. R. Commander.
+ * Copyright (C) 2018, Matthias Räncker.
+
+See libjpeg-turbo-2.1.4-README.ijg.txt for the unmodified original license.

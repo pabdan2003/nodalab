@@ -368,6 +368,10 @@ pub unsafe extern "C" fn nodalab_digital_settle_v1(
 ) -> bool {
     let nets = unsafe { slice::from_raw_parts(nets, count) };
     let levels = unsafe { slice::from_raw_parts(levels, count) };
+    settle(sim, nets, levels, budget)
+}
+
+pub(crate) fn settle(sim: &mut Digital, nets: &[u32], levels: &[u8], budget: usize) -> bool {
     let time = sim.live_time.unwrap_or(0.0);
     let mut dirty = vec![sim.live_time.is_none(); sim.devices.len()];
     sim.live_time = Some(time);
@@ -383,7 +387,31 @@ pub unsafe extern "C" fn nodalab_digital_settle_v1(
     for (id, device) in sim.devices.iter_mut().enumerate().filter(|(id, _)| dirty[*id]) {
         device.propagate(&sim.levels, time, id as u32, &mut sim.queue);
     }
-    sim.dispatch_events(f64::INFINITY, false, false, budget);
+    // Settle simultaneous changes as one delta cycle. Otherwise a gate with
+    // several changing inputs can leave an obsolete event last in the heap.
+    // The trace/event API keeps its historical heap ordering.
+    let mut remaining = budget;
+    while let Some(time) = sim.queue.0.first().map(|e| e.time) {
+        if !time.is_finite() { return false; }
+        dirty.fill(false);
+        sim.live_time = Some(time);
+        while sim.queue.0.first().is_some_and(|e| e.time == time) {
+            if remaining == 0 { return false; }
+            remaining -= 1;
+            let event = sim.queue.pop().unwrap();
+            let n = event.net as usize;
+            if sim.levels[n] != event.value {
+                sim.levels[n] = event.value;
+                sim.transition_count += 1;
+                for &device in &sim.listeners[n] {
+                    dirty[device as usize] = true;
+                }
+            }
+        }
+        for (id, device) in sim.devices.iter_mut().enumerate().filter(|(id, _)| dirty[*id]) {
+            device.propagate(&sim.levels, time, id as u32, &mut sim.queue);
+        }
+    }
     sim.queue.0.is_empty()
 }
 
@@ -409,6 +437,14 @@ pub unsafe extern "C" fn nodalab_digital_add_v1(
         (slice::from_raw_parts(pins, pin_count), slice::from_raw_parts(outputs, output_count),
          slice::from_raw_parts(listeners, listener_count), slice::from_raw_parts(data, data_count))
     };
+    add(sim, kind, config, delay, pins, outputs, listeners, data)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn add(
+    sim: &mut Digital, kind: u32, config: u32, delay: f64,
+    pins: &[u32], outputs: &[u32], listeners: &[u32], data: &[u8],
+) -> u32 {
     let width = config as usize;
     let valid = match kind {
         0..=5 | 18 => true,

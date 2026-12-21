@@ -15,7 +15,7 @@ pub struct Simulation {
     temp: f64,
     work: PathBuf,
     ngspice: PathBuf,
-    eda: PathBuf,
+    modules: PathBuf,
 }
 #[derive(Deserialize)]
 #[serde(untagged)]
@@ -53,49 +53,13 @@ pub fn simulate(s: Simulation) -> Result<Value, String> {
         let next = nodes.len();
         *nodes.entry(node).or_insert(next)
     };
-    let pdk = s.eda.join("ihp-open-pdk/ihp-sg13g2");
-    for args in [
-        vec!["rev-parse", "HEAD"],
-        vec![
-            "status",
-            "--porcelain",
-            "--",
-            "libs.tech/ngspice/models",
-            "libs.tech/verilog-a/psp103",
-        ],
-    ] {
-        let r = run(Command::new("git").current_dir(&pdk).args(&args), 10)?;
-        if !r.success()
-            || r.stdout.trim()
-                != if args[0] == "status" {
-                    ""
-                } else {
-                    "e73adb4045731ddec21634146d536380057f6a26"
-                }
-        {
-            return Err("SG13G2 model revision mismatch".into());
-        }
-    }
-    let lib = pdk.join("libs.tech/ngspice/models/cornerMOSlv.lib");
-    let osdi = s.eda.join("psp");
-    if !lib.is_file()
-        || !["psp103", "psp103_nqs"]
-            .iter()
-            .all(|n| osdi.join(format!("{n}.osdi")).is_file())
-    {
-        return Err("Missing IHP MOS library or PSP103 OSDI modules".into());
-    }
-    if s.eda
-        .to_string_lossy()
-        .contains(['"', '\n', '\r', '$', '`'])
-    {
-        return Err("Invalid EDA directory".into());
+    let osdi = s.modules;
+    if !s.work.join("cornerMOSlv.lib").is_file() {
+        return Err("Missing verified SG13G2 model files".into());
     }
     let mut deck = format!(
-        "NODALAB SG13G2 RC\n.lib \"{}\" mos_{}\n.temp {}\n",
-        lib.display(),
-        s.corner,
-        s.temp
+        "NODALAB SG13G2 RC\n.lib ./cornerMOSlv.lib mos_{}\n.temp {}\n",
+        s.corner, s.temp
     );
     for (i, device) in s.devices.into_iter().enumerate() {
         match device {
@@ -134,7 +98,7 @@ pub fn simulate(s: Simulation) -> Result<Value, String> {
         String::new()
     };
     deck += &format!(
-        "Vbias 3 0 {v}\nVin 1 0 pulse(0 {v} 0 {rise:e} {rise:e} {on:e} {t:e})\n.control\npre_osdi ./psp103.osdi\npre_osdi ./psp103_nqs.osdi\n{reset}tran {step:e} {stop:e}\nset wr_singlescale\nwrdata trace.dat v(1) v(2)\nquit\n.endc\n.end\n",
+        "Vbias 3 0 {v}\nVin 1 0 pulse(0 {v} 0 {rise:e} {rise:e} {on:e} {t:e})\n.control\nset no_mem_check\npre_osdi ./psp103.osdi\npre_osdi ./psp103_nqs.osdi\n{reset}tran {step:e} {stop:e}\nset wr_singlescale\nwrdata trace.dat v(1) v(2)\nquit\n.endc\n.end\n",
         rise = t / 100.,
         on = t * 0.49,
         step = t / 500.,

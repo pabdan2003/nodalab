@@ -1,0 +1,396 @@
+{
+  "1N4001": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4002": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4003": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4004": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4005": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4006": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4007": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4148": [
+    "DO-35 axial P10.16mm"
+  ],
+  "1N4728A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4729A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4730A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4731A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4732A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4733A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4734A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4735A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4736A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4737A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4738A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4739A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4740A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4741A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4742A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4743A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4744A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4745A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4746A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4747A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4748A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4749A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4750A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4751A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4752A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4753A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4754A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4755A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4756A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4757A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4758A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4759A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4760A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "1N4761A": [
+    "DO-41 axial P10.16mm"
+  ],
+  "2N3904": [
+    "TO-92 Inline P1.27mm"
+  ],
+  "2N3906": [
+    "TO-92 Inline P1.27mm"
+  ],
+  "2N7002": [
+    "SOT-23-3"
+  ],
+  "7805": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7806": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7808": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7809": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7812": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7815": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7818": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7824": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "7912": [
+    "TO-220-3 Vertical P2.54mm"
+  ],
+  "BAT54": [
+    "SOT-23-3"
+  ],
+  "BC547B": [
+    "TO-92 Inline P1.27mm"
+  ],
+  "BC557B": [
+    "TO-92 Inline P1.27mm"
+  ],
+  "BC846A": [
+    "SOT-23-3"
+  ],
+  "BC846B": [
+    "SOT-23-3"
+  ],
+  "BC847A": [
+    "SOT-23-3"
+  ],
+  "BC847B": [
+    "SOT-23-3"
+  ],
+  "BC847C": [
+    "SOT-23-3"
+  ],
+  "BC848A": [
+    "SOT-23-3"
+  ],
+  "BC848B": [
+    "SOT-23-3"
+  ],
+  "BC848C": [
+    "SOT-23-3"
+  ],
+  "BC856A": [
+    "SOT-23-3"
+  ],
+  "BC856B": [
+    "SOT-23-3"
+  ],
+  "BC857A": [
+    "SOT-23-3"
+  ],
+  "BC857B": [
+    "SOT-23-3"
+  ],
+  "BC857C": [
+    "SOT-23-3"
+  ],
+  "BC858A": [
+    "SOT-23-3"
+  ],
+  "BC858B": [
+    "SOT-23-3"
+  ],
+  "BC858C": [
+    "SOT-23-3"
+  ],
+  "BJT_NPN": [
+    "TO-92 generic",
+    "NODALAB_3pin_Dbody_P2.54"
+  ],
+  "BJT_PNP": [
+    "TO-92 generic",
+    "NODALAB_3pin_Dbody_P2.54"
+  ],
+  "BRIDGE": [
+    "Bridge 4-pin",
+    "NODALAB_Bridge_Inline4_P2.54",
+    "RT1 2W06 WOG P5.08x5.08"
+  ],
+  "C": [
+    "C_Radial_P5.08mm",
+    "C_0805",
+    "C_0402",
+    "C_0603",
+    "C_1206",
+    "C_1210",
+    "C_1812"
+  ],
+  "C_CERAMIC": [
+    "C_Ceramic_Disc_P5.08mm",
+    "C_0805",
+    "C_0402",
+    "C_0603",
+    "C_1206",
+    "C_1210",
+    "C_1812"
+  ],
+  "C_ELECTROLYTIC": [
+    "C_Radial_D10_P5.0mm_Polarized",
+    "C_Radial_D13_P5.0mm_Polarized"
+  ],
+  "D": [
+    "D_Axial_P10.16mm"
+  ],
+  "DPDT": [
+    "Switch 6-pin",
+    "NODALAB_Slide_6pin_P2.54_R5.08"
+  ],
+  "FSR": [
+    "Sensor Wire Pads P2.54mm"
+  ],
+  "IC555": [
+    "DIP-8 W7.62mm",
+    "SOIC-8 1.27mm"
+  ],
+  "L": [
+    "L_Axial_P10.16mm",
+    "L_0402",
+    "L_0603",
+    "L_1206",
+    "L_1210",
+    "L_1812"
+  ],
+  "LDR": [
+    "Sensor Radial P5.08mm",
+    "Sensor Wire Pads P2.54mm"
+  ],
+  "LED": [
+    "LED_THT_D5.0mm",
+    "LED_0805"
+  ],
+  "LM321": [
+    "SOT-23-5"
+  ],
+  "LM35": [
+    "TO-92 Inline P1.27mm",
+    "SOIC-8 1.27mm"
+  ],
+  "LM741": [
+    "DIP-8 W7.62mm"
+  ],
+  "MMBT3904": [
+    "SOT-23-3"
+  ],
+  "MMBT3906": [
+    "SOT-23-3"
+  ],
+  "NMOS": [
+    "TO-92 generic",
+    "NODALAB_3pin_Dbody_P2.54"
+  ],
+  "NTC": [
+    "NTC Radial P2.54mm",
+    "Sensor Wire Pads P2.54mm"
+  ],
+  "NTCLE100E3103JB0": [
+    "NTC Radial P2.54mm"
+  ],
+  "NTCLE100E3104JB0": [
+    "NTC Radial P2.54mm"
+  ],
+  "PMOS": [
+    "TO-92 generic",
+    "NODALAB_3pin_Dbody_P2.54"
+  ],
+  "POT": [
+    "Potentiometer THT P5.08mm",
+    "NODALAB_Pot_2terminal_P5.08"
+  ],
+  "PT100": [
+    "RTD Wire Pads P2.54mm"
+  ],
+  "PT1000": [
+    "RTD Wire Pads P2.54mm"
+  ],
+  "PTC": [
+    "Sensor Wire Pads P2.54mm",
+    "Sensor Radial P5.08mm"
+  ],
+  "PTC_SWITCH": [
+    "Sensor Radial P5.08mm",
+    "Sensor Wire Pads P2.54mm"
+  ],
+  "R": [
+    "R_Axial_P10.16mm",
+    "R_0805",
+    "R_0402",
+    "R_0603",
+    "R_1206",
+    "R_1210",
+    "R_1812"
+  ],
+  "RELAY": [
+    "Relay 4-pin",
+    "NODALAB_Relay_4pin_P10.16_R7.62"
+  ],
+  "SHUNT": [
+    "R_1206",
+    "R_1210",
+    "R_1812"
+  ],
+  "SPDT": [
+    "Switch 3-pin",
+    "NODALAB_Slide_3pin_P2.54"
+  ],
+  "SPDT3": [
+    "Switch 3-pin",
+    "NODALAB_Slide_3pin_P2.54"
+  ],
+  "SPST": [
+    "Switch 2-pin",
+    "NODALAB_Switch_2pin_P5.08"
+  ],
+  "SS14": [
+    "SMA DO-214AC"
+  ],
+  "STRAIN": [
+    "Sensor Wire Pads P2.54mm"
+  ],
+  "TL081": [
+    "DIP-8 W7.62mm",
+    "SOIC-8 1.27mm"
+  ],
+  "TMP36": [
+    "TO-92 Inline P1.27mm",
+    "SOT-23-5",
+    "SOIC-8 1.27mm"
+  ],
+  "TMP37": [
+    "TO-92 Inline P1.27mm",
+    "SOT-23-5"
+  ],
+  "XFMR": [
+    "Transformer 4-pin",
+    "NODALAB_Transformer_4pin_P15.24_R10.16",
+    "Transformer TRT-02 + TRT-02 P5.08"
+  ],
+  "XFMR_CT": [
+    "NODALAB_Transformer_CT_5pin_P15.24_R10.16",
+    "Transformer CT TRT-02 + TRT-03 P5.08"
+  ]
+}

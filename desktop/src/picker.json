@@ -1,0 +1,733 @@
+{
+  "passive": [
+    [
+      "R",
+      "━┤ZZZ├━   Resistor",
+      "━┤ZZZ├━   Resistencia"
+    ],
+    [
+      "POT",
+      "━┤Z⇗├━   Potentiometer",
+      "━┤Z⇗├━   Potenciómetro"
+    ],
+    [
+      "C",
+      "━┤  ├━   Capacitor",
+      "━┤  ├━   Capacitor"
+    ],
+    [
+      "C_ELECTROLYTIC",
+      "━┤+ )━   Electrolytic capacitor",
+      "━┤+ )━   Capacitor electrolítico"
+    ],
+    [
+      "C_CERAMIC",
+      "━┤  ├━   Ceramic capacitor",
+      "━┤  ├━   Capacitor cerámico"
+    ],
+    [
+      "L",
+      "━⌒⌒⌒━   Inductor",
+      "━⌒⌒⌒━   Inductor"
+    ],
+    [
+      "Z",
+      "━┤▭├━   Impedance",
+      "━┤▭├━   Impedancia"
+    ],
+    [
+      "XFMR",
+      "⌇⌇   Transformer",
+      "⌇⌇   Transformador"
+    ],
+    [
+      "XFMR_CT",
+      "⌇⌇   Center-tapped transformer",
+      "⌇⌇   Transformador con toma central"
+    ]
+  ],
+  "sources": [
+    [
+      "V",
+      "━(+)━   DC Voltage Source",
+      "━(+)━   Fuente de voltaje DC"
+    ],
+    [
+      "VAC",
+      "━(~)━   AC Voltage Source",
+      "━(~)━   Fuente de voltaje AC"
+    ],
+    [
+      "I",
+      "━(→)━   Current Source",
+      "━(→)━   Fuente de corriente"
+    ]
+  ],
+  "semi": [
+    [
+      "D",
+      "━|▷|━   Diode",
+      "━|▷|━   Diodo"
+    ],
+    [
+      "1N4148",
+      "━|▷|━   1N4148",
+      "━|▷|━   1N4148"
+    ],
+    [
+      "1N4001",
+      "━|▷|━   1N4001",
+      "━|▷|━   1N4001"
+    ],
+    [
+      "1N4002",
+      "━|▷|━   1N4002",
+      "━|▷|━   1N4002"
+    ],
+    [
+      "1N4003",
+      "━|▷|━   1N4003",
+      "━|▷|━   1N4003"
+    ],
+    [
+      "1N4004",
+      "━|▷|━   1N4004",
+      "━|▷|━   1N4004"
+    ],
+    [
+      "1N4005",
+      "━|▷|━   1N4005",
+      "━|▷|━   1N4005"
+    ],
+    [
+      "1N4006",
+      "━|▷|━   1N4006",
+      "━|▷|━   1N4006"
+    ],
+    [
+      "1N4007",
+      "━|▷|━   1N4007",
+      "━|▷|━   1N4007"
+    ],
+    [
+      "BAT54",
+      "━|▷|━   BAT54",
+      "━|▷|━   BAT54"
+    ],
+    [
+      "SS14",
+      "━|▷|━   SS14",
+      "━|▷|━   SS14"
+    ],
+    [
+      "1N4728A",
+      "━|▷|━   1N4728A · Zener 3.3 V",
+      "━|▷|━   1N4728A · Zener 3.3 V"
+    ],
+    [
+      "1N4729A",
+      "━|▷|━   1N4729A · Zener 3.6 V",
+      "━|▷|━   1N4729A · Zener 3.6 V"
+    ],
+    [
+      "1N4730A",
+      "━|▷|━   1N4730A · Zener 3.9 V",
+      "━|▷|━   1N4730A · Zener 3.9 V"
+    ],
+    [
+      "1N4731A",
+      "━|▷|━   1N4731A · Zener 4.3 V",
+      "━|▷|━   1N4731A · Zener 4.3 V"
+    ],
+    [
+      "1N4732A",
+      "━|▷|━   1N4732A · Zener 4.7 V",
+      "━|▷|━   1N4732A · Zener 4.7 V"
+    ],
+    [
+      "1N4733A",
+      "━|▷|━   1N4733A · Zener 5.1 V",
+      "━|▷|━   1N4733A · Zener 5.1 V"
+    ],
+    [
+      "1N4734A",
+      "━|▷|━   1N4734A · Zener 5.6 V",
+      "━|▷|━   1N4734A · Zener 5.6 V"
+    ],
+    [
+      "1N4735A",
+      "━|▷|━   1N4735A · Zener 6.2 V",
+      "━|▷|━   1N4735A · Zener 6.2 V"
+    ],
+    [
+      "1N4736A",
+      "━|▷|━   1N4736A · Zener 6.8 V",
+      "━|▷|━   1N4736A · Zener 6.8 V"
+    ],
+    [
+      "1N4737A",
+      "━|▷|━   1N4737A · Zener 7.5 V",
+      "━|▷|━   1N4737A · Zener 7.5 V"
+    ],
+    [
+      "1N4738A",
+      "━|▷|━   1N4738A · Zener 8.2 V",
+      "━|▷|━   1N4738A · Zener 8.2 V"
+    ],
+    [
+      "1N4739A",
+      "━|▷|━   1N4739A · Zener 9.1 V",
+      "━|▷|━   1N4739A · Zener 9.1 V"
+    ],
+    [
+      "1N4740A",
+      "━|▷|━   1N4740A · Zener 10 V",
+      "━|▷|━   1N4740A · Zener 10 V"
+    ],
+    [
+      "1N4741A",
+      "━|▷|━   1N4741A · Zener 11 V",
+      "━|▷|━   1N4741A · Zener 11 V"
+    ],
+    [
+      "1N4742A",
+      "━|▷|━   1N4742A · Zener 12 V",
+      "━|▷|━   1N4742A · Zener 12 V"
+    ],
+    [
+      "1N4743A",
+      "━|▷|━   1N4743A · Zener 13 V",
+      "━|▷|━   1N4743A · Zener 13 V"
+    ],
+    [
+      "1N4744A",
+      "━|▷|━   1N4744A · Zener 15 V",
+      "━|▷|━   1N4744A · Zener 15 V"
+    ],
+    [
+      "1N4745A",
+      "━|▷|━   1N4745A · Zener 16 V",
+      "━|▷|━   1N4745A · Zener 16 V"
+    ],
+    [
+      "1N4746A",
+      "━|▷|━   1N4746A · Zener 18 V",
+      "━|▷|━   1N4746A · Zener 18 V"
+    ],
+    [
+      "1N4747A",
+      "━|▷|━   1N4747A · Zener 20 V",
+      "━|▷|━   1N4747A · Zener 20 V"
+    ],
+    [
+      "1N4748A",
+      "━|▷|━   1N4748A · Zener 22 V",
+      "━|▷|━   1N4748A · Zener 22 V"
+    ],
+    [
+      "1N4749A",
+      "━|▷|━   1N4749A · Zener 24 V",
+      "━|▷|━   1N4749A · Zener 24 V"
+    ],
+    [
+      "1N4750A",
+      "━|▷|━   1N4750A · Zener 27 V",
+      "━|▷|━   1N4750A · Zener 27 V"
+    ],
+    [
+      "1N4751A",
+      "━|▷|━   1N4751A · Zener 30 V",
+      "━|▷|━   1N4751A · Zener 30 V"
+    ],
+    [
+      "1N4752A",
+      "━|▷|━   1N4752A · Zener 33 V",
+      "━|▷|━   1N4752A · Zener 33 V"
+    ],
+    [
+      "1N4753A",
+      "━|▷|━   1N4753A · Zener 36 V",
+      "━|▷|━   1N4753A · Zener 36 V"
+    ],
+    [
+      "1N4754A",
+      "━|▷|━   1N4754A · Zener 39 V",
+      "━|▷|━   1N4754A · Zener 39 V"
+    ],
+    [
+      "1N4755A",
+      "━|▷|━   1N4755A · Zener 43 V",
+      "━|▷|━   1N4755A · Zener 43 V"
+    ],
+    [
+      "1N4756A",
+      "━|▷|━   1N4756A · Zener 47 V",
+      "━|▷|━   1N4756A · Zener 47 V"
+    ],
+    [
+      "1N4757A",
+      "━|▷|━   1N4757A · Zener 51 V",
+      "━|▷|━   1N4757A · Zener 51 V"
+    ],
+    [
+      "1N4758A",
+      "━|▷|━   1N4758A · Zener 56 V",
+      "━|▷|━   1N4758A · Zener 56 V"
+    ],
+    [
+      "1N4759A",
+      "━|▷|━   1N4759A · Zener 62 V",
+      "━|▷|━   1N4759A · Zener 62 V"
+    ],
+    [
+      "1N4760A",
+      "━|▷|━   1N4760A · Zener 68 V",
+      "━|▷|━   1N4760A · Zener 68 V"
+    ],
+    [
+      "1N4761A",
+      "━|▷|━   1N4761A · Zener 75 V",
+      "━|▷|━   1N4761A · Zener 75 V"
+    ],
+    [
+      "LED",
+      "━|▷| LED   LED",
+      "━|▷| LED   LED"
+    ],
+    [
+      "BRIDGE",
+      "◇   Bridge rectifier",
+      "◇   Rectificador de puente"
+    ],
+    [
+      "7805",
+      "━[▭]━   7805 · 5 V",
+      "━[▭]━   7805 · 5 V"
+    ],
+    [
+      "7806",
+      "━[▭]━   7806 · 6 V",
+      "━[▭]━   7806 · 6 V"
+    ],
+    [
+      "7808",
+      "━[▭]━   7808 · 8 V",
+      "━[▭]━   7808 · 8 V"
+    ],
+    [
+      "7809",
+      "━[▭]━   7809 · 9 V",
+      "━[▭]━   7809 · 9 V"
+    ],
+    [
+      "7812",
+      "━[▭]━   7812 · 12 V",
+      "━[▭]━   7812 · 12 V"
+    ],
+    [
+      "7815",
+      "━[▭]━   7815 · 15 V",
+      "━[▭]━   7815 · 15 V"
+    ],
+    [
+      "7818",
+      "━[▭]━   7818 · 18 V",
+      "━[▭]━   7818 · 18 V"
+    ],
+    [
+      "7824",
+      "━[▭]━   7824 · 24 V",
+      "━[▭]━   7824 · 24 V"
+    ],
+    [
+      "7912",
+      "━[▭]━   7912 · -12 V",
+      "━[▭]━   7912 · -12 V"
+    ],
+    [
+      "BJT_NPN",
+      "━(NPN)   BJT NPN",
+      "━(NPN)   BJT NPN"
+    ],
+    [
+      "BJT_PNP",
+      "━(PNP)   BJT PNP",
+      "━(PNP)   BJT PNP"
+    ],
+    [
+      "NMOS",
+      "━[N]━   MOSFET N",
+      "━[N]━   MOSFET N"
+    ],
+    [
+      "PMOS",
+      "━[P]━   MOSFET P",
+      "━[P]━   MOSFET P"
+    ],
+    [
+      "OPAMP",
+      "━[▷]━   Op-Amp (ideal)",
+      "━[▷]━   Amplificador operacional (ideal)"
+    ],
+    [
+      "TL082",
+      "━[▷²]━   TL082 (op-amp dual)",
+      "━[▷²]━   TL082 (amplificador operacional doble)"
+    ],
+    [
+      "LM741",
+      "━[▷]━   LM741",
+      "━[▷]━   LM741"
+    ],
+    [
+      "TL081",
+      "━[▷]━   TL081",
+      "━[▷]━   TL081"
+    ],
+    [
+      "LM321",
+      "━[▷]━   LM321",
+      "━[▷]━   LM321"
+    ],
+    [
+      "2N3904",
+      "━(NPN)   2N3904",
+      "━(NPN)   2N3904"
+    ],
+    [
+      "MMBT3904",
+      "━(NPN)   MMBT3904",
+      "━(NPN)   MMBT3904"
+    ],
+    [
+      "2N3906",
+      "━(PNP)   2N3906",
+      "━(PNP)   2N3906"
+    ],
+    [
+      "MMBT3906",
+      "━(PNP)   MMBT3906",
+      "━(PNP)   MMBT3906"
+    ],
+    [
+      "BC547B",
+      "━(NPN)   BC547B",
+      "━(NPN)   BC547B"
+    ],
+    [
+      "BC557B",
+      "━(PNP)   BC557B",
+      "━(PNP)   BC557B"
+    ],
+    [
+      "BC846A",
+      "━(NPN)   BC846A",
+      "━(NPN)   BC846A"
+    ],
+    [
+      "BC846B",
+      "━(NPN)   BC846B",
+      "━(NPN)   BC846B"
+    ],
+    [
+      "BC847A",
+      "━(NPN)   BC847A",
+      "━(NPN)   BC847A"
+    ],
+    [
+      "BC847B",
+      "━(NPN)   BC847B",
+      "━(NPN)   BC847B"
+    ],
+    [
+      "BC847C",
+      "━(NPN)   BC847C",
+      "━(NPN)   BC847C"
+    ],
+    [
+      "BC848A",
+      "━(NPN)   BC848A",
+      "━(NPN)   BC848A"
+    ],
+    [
+      "BC848B",
+      "━(NPN)   BC848B",
+      "━(NPN)   BC848B"
+    ],
+    [
+      "BC848C",
+      "━(NPN)   BC848C",
+      "━(NPN)   BC848C"
+    ],
+    [
+      "BC856A",
+      "━(PNP)   BC856A",
+      "━(PNP)   BC856A"
+    ],
+    [
+      "BC856B",
+      "━(PNP)   BC856B",
+      "━(PNP)   BC856B"
+    ],
+    [
+      "BC857A",
+      "━(PNP)   BC857A",
+      "━(PNP)   BC857A"
+    ],
+    [
+      "BC857B",
+      "━(PNP)   BC857B",
+      "━(PNP)   BC857B"
+    ],
+    [
+      "BC857C",
+      "━(PNP)   BC857C",
+      "━(PNP)   BC857C"
+    ],
+    [
+      "BC858A",
+      "━(PNP)   BC858A",
+      "━(PNP)   BC858A"
+    ],
+    [
+      "BC858B",
+      "━(PNP)   BC858B",
+      "━(PNP)   BC858B"
+    ],
+    [
+      "BC858C",
+      "━(PNP)   BC858C",
+      "━(PNP)   BC858C"
+    ],
+    [
+      "2N7002",
+      "━[N]━   2N7002",
+      "━[N]━   2N7002"
+    ]
+  ],
+  "sensors": [
+    [
+      "PTC_SWITCH",
+      "━[R]━   PTC_SWITCH · Switching PTC",
+      "━[R]━   PTC_SWITCH · PTC de conmutación"
+    ],
+    [
+      "FSR",
+      "━[R]━   FSR · Force-sensitive resistor",
+      "━[R]━   FSR · Resistencia sensible a la fuerza"
+    ],
+    [
+      "SHUNT",
+      "━[R]━   SHUNT · Current shunt",
+      "━[R]━   SHUNT · Shunt de corriente"
+    ],
+    [
+      "LDR",
+      "━[R]━   LDR · Photoresistor",
+      "━[R]━   LDR · Fotorresistencia"
+    ],
+    [
+      "NTC",
+      "━[R]━   NTC · NTC thermistor",
+      "━[R]━   NTC · Termistor NTC"
+    ],
+    [
+      "PTC",
+      "━[R]━   PTC · Linear PTC",
+      "━[R]━   PTC · PTC lineal"
+    ],
+    [
+      "STRAIN",
+      "━[R]━   STRAIN · Strain gauge",
+      "━[R]━   STRAIN · Galga extensométrica"
+    ],
+    [
+      "PT100",
+      "━┤RTD├━   PT100",
+      "━┤RTD├━   PT100"
+    ],
+    [
+      "PT1000",
+      "━┤RTD├━   PT1000",
+      "━┤RTD├━   PT1000"
+    ],
+    [
+      "NTCLE100E3103JB0",
+      "━┤NTC├━   NTCLE100E3103JB0",
+      "━┤NTC├━   NTCLE100E3103JB0"
+    ],
+    [
+      "NTCLE100E3104JB0",
+      "━┤NTC├━   NTCLE100E3104JB0",
+      "━┤NTC├━   NTCLE100E3104JB0"
+    ],
+    [
+      "LM35",
+      "━[°C]━   LM35",
+      "━[°C]━   LM35"
+    ],
+    [
+      "TMP36",
+      "━[°C]━   TMP36",
+      "━[°C]━   TMP36"
+    ],
+    [
+      "TMP37",
+      "━[°C]━   TMP37",
+      "━[°C]━   TMP37"
+    ]
+  ],
+  "misc": [
+    [
+      "SPST",
+      "━o/ o━   SPST switch",
+      "━o/ o━   Interruptor SPST"
+    ],
+    [
+      "SPDT",
+      "━o/ o━   SPDT switch",
+      "━o/ o━   Interruptor SPDT"
+    ],
+    [
+      "SPDT3",
+      "━o/ o/ o━   ON-OFF-ON switch",
+      "━o/ o/ o━   Interruptor ENCENDIDO-APAGADO-ENCENDIDO"
+    ],
+    [
+      "DPDT",
+      "━o/ o━\n━o/ o━   DPDT switch",
+      "━o/ o━\n━o/ o━   Interruptor DPDT"
+    ],
+    [
+      "RELAY",
+      "⌁   Relay",
+      "⌁   Relé"
+    ],
+    [
+      "LAMP",
+      "(*)   Bulb",
+      "(*)   Bombillo"
+    ],
+    [
+      "KEYPAD4X4",
+      "4x4 Keypad",
+      "Teclado 4×4"
+    ]
+  ],
+  "ref": [
+    [
+      "GND",
+      "⏚   Ground",
+      "⏚   Tierra"
+    ],
+    [
+      "NODE",
+      "•   Node",
+      "•   Nodo"
+    ],
+    [
+      "NET_LABEL_IN",
+      "→▷   Input Net Label",
+      "→▷   Etiqueta de red de entrada"
+    ],
+    [
+      "NET_LABEL_OUT",
+      "◁→   Output Net Label",
+      "◁→   Etiqueta de red de salida"
+    ]
+  ],
+  "instruments": [
+    [
+      "FGEN",
+      "⎍   Function generator",
+      "⎍   Generador de funciones"
+    ],
+    [
+      "OSC",
+      "∿▥   Oscilloscope (2 channels)",
+      "∿▥   Osciloscopio (2 canales)"
+    ],
+    [
+      "MULTIMETER",
+      "[V/A]   Multimeter",
+      "[V/A]   Multímetro"
+    ]
+  ],
+  "digital": [
+    [
+      "AND",
+      "&   AND Gate",
+      "&   Compuerta AND"
+    ],
+    [
+      "OR",
+      "≥1   OR Gate",
+      "≥1   Compuerta OR"
+    ],
+    [
+      "NOT",
+      "○   NOT Gate",
+      "○   Compuerta NOT"
+    ],
+    [
+      "NAND",
+      "&̄   NAND Gate",
+      "&̄   Compuerta NAND"
+    ],
+    [
+      "NOR",
+      "≥1̄   NOR Gate",
+      "≥1̄   Compuerta NOR"
+    ],
+    [
+      "XOR",
+      "=1   XOR Gate",
+      "=1   Compuerta XOR"
+    ],
+    [
+      "DFF",
+      "▣D   Flip-flop D",
+      "▣D   Biestable D"
+    ],
+    [
+      "JKFF",
+      "▣JK   Flip-flop JK",
+      "▣JK   Biestable JK"
+    ],
+    [
+      "TFF",
+      "▣T   Flip-flop T",
+      "▣T   Biestable T"
+    ],
+    [
+      "SRFF",
+      "▣SR   Flip-flop SR",
+      "▣SR   Biestable SR"
+    ],
+    [
+      "COUNTER",
+      "#   Binary counter",
+      "#   Contador binario"
+    ],
+    [
+      "MUX2",
+      "⊞   Multiplexer 2:1",
+      "⊞   Multiplexor 2:1"
+    ],
+    [
+      "IC555",
+      "▣555   NE555 Timer",
+      "▣555   Temporizador NE555"
+    ],
+    [
+      "LOGIC_STATE",
+      "0/1   Logic State",
+      "0/1   Estado lógico"
+    ],
+    [
+      "CLK",
+      "⏲   Clock (CLK)",
+      "⏲   Reloj (CLK)"
+    ]
+  ]
+}

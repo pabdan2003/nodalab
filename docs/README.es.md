@@ -35,6 +35,12 @@ El editor integra un multímetro, un osciloscopio de dos canales y un generador 
 
 ### Microelectrónica
 
+**Prueba el inversor CMOS en el escritorio Rust.** Abre **Microelectrónica → Verificación → Inversor CMOS genérico → Simular**. Con **Simular PEX…** puedes cargar una red plana RC o CMOS previamente extraída. El modelo de nivel 1 de NODALAB tiene licencia MIT y funciona sin conexión. Los parámetros son ilustrativos. La extracción desde GDS y la caracterización del proceso requieren datos y herramientas aparte. Consulta [la guía de simulación](../desktop/README.md#simulación-cmos).
+
+En **Seleccionar** arrastra sobre el fondo para seleccionar un grupo y usa Mayús + clic para añadir o quitar elementos. Desplaza el lienzo con dos dedos en macOS o con el botón derecho. **Flujo EDA…** abre la jerarquía GDSII, las trazas VCD, el avance RTL y el [seguimiento de trabajos](rtl-asic.md#flujo-eda-en-el-escritorio-rust). Las herramientas externas se instalan por separado.
+
+En Rust puedes editar instancias GDSII, enrutar terminales por nombre en Metal1–5 y localizar errores en el lienzo. Con SG13G2 instalado puedes cargar la referencia LVS, ejecutar DRC, LVS y PEX y simular la extracción. Consulta el [flujo y sus requisitos](rtl-asic.md#diseño-interactivo-en-microelectrónica).
+
 Abre **Microelectrónica** con ⌘⇧I en macOS o Ctrl+Mayús+I en otros sistemas. Elige **Material · Ge**, selecciona **1 nm** y pulsa **Ampliar a la cuadrícula**. Dibuja un rectángulo o una pista y guarda el archivo GDSII. El cursor muestra las coordenadas y el desplazamiento en nanómetros. Los diseños nuevos usan una unidad de 1 nm y los importados conservan su resolución original.
 
 Las 14 capas de materiales incluyen Si, Ge, SiGe, GaAs, GaN, SiC, InP, dieléctricos y conductores. Los números de capa identifican el material en el dibujo. La simulación física y las reglas de fabricación requieren modelos de proceso específicos. La [guía de RTL y ASIC](rtl-asic.md) explica la jerarquía de celdas, la colocación de MOS, las comprobaciones en vivo y la verificación externa para SG13G2.
@@ -84,6 +90,8 @@ Transfiere un esquema `.csin` a una placa `.kpcb`. Asigna huellas, traza pistas,
 ---
 
 ## Instalación
+
+La [vista previa del escritorio en Rust](../desktop/README.md) funciona sin Python ni Qt. Pruébala con `cargo run --locked --manifest-path desktop/Cargo.toml -- --es` usando Rust estable actualizado. Ofrece compatibilidad parcial con esquemas, PCB y GDSII. Las instrucciones siguientes corresponden a la aplicación completa.
 
 **Requisitos para ejecutar desde el código fuente.** Python 3.10 o superior y Cargo con Rust 1.85 o superior en Windows, Linux o macOS.
 

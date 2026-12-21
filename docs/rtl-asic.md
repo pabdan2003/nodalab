@@ -2,6 +2,24 @@
 
 En **Tools** se abren proyectos JSON. Las rutas relativas se resuelven desde el archivo JSON. Los procesos usan carpetas de trabajo independientes y guardan sus archivos de salida allí. Ejecuta bancos de prueba y decks que conozcas.
 
+## Flujo EDA en el escritorio Rust
+
+Desde la compilación 39 abre **Microelectrónica → Flujo EDA…**. **Jerarquía actual** toma una copia de los cambios sin guardar. **Inspeccionar GDSII…** acepta un archivo de hasta 64 MiB y muestra celdas superiores, referencias, capas, recuentos, ciclos y referencias ausentes. **Abrir VCD…** muestra los alias, el ancho y las transiciones con su escala temporal. Ambas inspecciones conservan el documento abierto.
+
+Para ejecutar un proyecto elige su tipo y abre un JSON de hasta 1 MiB. Las rutas relativas se resuelven junto al proyecto. Comprueba los ejecutables y las fuentes antes de pulsar **Elegir destino y ejecutar…**. Usa proyectos de confianza porque las herramientas externas pueden ejecutar scripts y configuraciones del proyecto. Se crea una subcarpeta nueva en el destino para cada ejecución, incluso cuando falla.
+
+| Proyecto | Herramientas | Resultado |
+| --- | --- | --- |
+| [Banco SystemVerilog](../examples/rtl-cosimulation/testbench.json) | Icarus Verilog o [Verilator con cobertura](../examples/rtl-cosimulation/coverage.json) | Compilación, ejecuciones por semilla y acceso a las trazas generadas |
+| Verificación ASIC | KLayout y PDK local. KPEX para extracción | DRC, LVS y apertura del netlist con **Simular PEX…** según la etapa |
+| Síntesis RTL | Yosys y biblioteca Liberty local | Netlist mapeado y estadísticas |
+| Colocación y enrutado | GNU Make y OpenROAD-flow-scripts configurado | Informes y acceso a la jerarquía GDSII generada |
+| [Red de alimentación](../examples/asic/power-grid.json) | Motor integrado | Caída IR y límites de corriente. El [ejemplo transitorio](../examples/asic/power-reliability.json) incluye calentamiento y electromigración |
+
+El panel conserva los últimos 12 trabajos e inspecciones del documento durante la sesión. Puedes volver al diseño mientras el trabajo sigue en segundo plano. Las marcas de tiempo indican cuándo comenzó cada proceso. Al terminar, revisa **Solo incidencias**, exporta el registro o abre la carpeta de salida. Los archivos del trabajo permanecen en el disco al cerrar el documento. El panel acepta un trabajo a la vez.
+
+Para probar **Esquemático RTL…**, abre antes [register.csin](../examples/rtl-cosimulation/register.csin) en Esquemático y carga [schematic-rtl.json](../examples/rtl-cosimulation/schematic-rtl.json) con **RTL nativo…**. Cambia LS1 entre ciclos. La tabla muestra DIN y DOUT por muestra y el registro incluye las tensiones bajo carga. En proyectos con varios relojes se avanza al próximo flanco. X identifica un estado desconocido y Z una salida en alta impedancia cuando la informa el simulador.
+
 ## Banco de prueba SystemVerilog
 
 Usa **Run SystemVerilog testbench…** y abre [testbench.json](../examples/rtl-cosimulation/testbench.json). El proyecto identifica el módulo `top` y la lista ordenada de `sources`. Opcionalmente admite directorios `includes`, argumentos `args` de VVP y `timeout` en segundos por proceso. Icarus compila en modo SystemVerilog y VVP informa fallos de compilación, `$fatal`, `$stop` y tiempo agotado. El visor abre los VCD generados directamente en la carpeta de salida. Para vectores de estímulo durante la simulación, usa rutas absolutas pasadas como plusargs a tu banco de prueba. [Opciones de Icarus](https://steveicarus.github.io/iverilog/usage/command_line_flags.html) · [Opciones de VVP](https://steveicarus.github.io/iverilog/usage/vvp_flags.html)
@@ -40,22 +58,37 @@ Para automatizar los trabajos, ejecuta `python -m nodalab.engine.native_eda_jobs
 
 ### Diseño interactivo en Microelectrónica
 
+#### Escritorio Rust desde la compilación 40
+
+1. Abre [INV.gds](../examples/asic/mask-inverter/INV.gds) y selecciona **INV** en **Geometría → Celda**. Con **MOS…** elige el tipo, ancho por dedo, longitud, número de dedos y coordenadas en µm. **Dimensiones…** usa nm para los rectángulos. Edita el diseño y utiliza **Guardar copia…** para conservar el original. El historial de cambios abarca todas las celdas. Al modificar una celda compartida cambian sus instancias.
+2. Para conectar terminales homónimos en una biblioteca con unidad de 1 nm, pulsa **Geometría → Enrutar redes**. Marca **Incluir celdas referenciadas** para recorrer la jerarquía. El enrutado Metal1–5 usa anchos de 200 a 2000 nm y busca conexiones por nombre dentro de cada celda. Comprueba los nombres antes de enrutar.
+3. En **Verificación**, **Comprobar** revisa dimensiones y redes locales. **Anchos y redes en vivo** permite hacerlo al editar. **Leer informe…** abre informes guardados. Pulsa un diagnóstico con coordenadas para localizarlo. Si hay varias instancias se muestra una de ellas. El lector de LYRDB toma hasta 500 marcas por informe y el panel presenta bloques de 100 entradas a partir de la selección.
+4. Para comprobaciones externas instala KLayout en `~/.nodalab/bin/klayout`, `~/.nodalab/eda/klayout-console/klayout` o `/Applications/klayout.app/Contents/MacOS/klayout`. Se necesita la revisión limpia `e73adb4045731ddec21634146d536380057f6a26` del IHP Open PDK en `~/.nodalab/eda/ihp-open-pdk`. PEX usa además `~/.nodalab/eda/kpex/bin/kpex`. **DRC básico en vivo** es opcional. Tras 350 ms de inactividad comprueba el deck base. **DRC** incluye además máximos, densidad y antena.
+5. Abre **Referencia LVS…**, carga [INV.cdl](../examples/asic/mask-inverter/INV.cdl) o pulsa **Plantilla de inversor** y revisa los puertos. La plantilla presupone un inversor simple y toma W y L del propio diseño. Para detectar cambios de tamaño utiliza una referencia independiente. **Usar referencia** conserva el texto por celda durante la sesión. Utiliza un CDL autocontenido porque la verificación se ejecuta en un directorio temporal.
+6. Pulsa **Todo** y luego **Simular última extracción → Simular**. El transitorio utiliza el modelo genérico de NODALAB. Los parásitos proceden de la extracción externa. El flujo local admite también una red ya extraída o el inversor de demostración sin herramientas externas.
+
+En el inversor de ejemplo, **Reparar PMOS · pSD** eliminó dos infracciones de cobertura y dejó nueve de densidad. Ambos diseños pasaron LVS y produjeron 26 resistencias y 67 capacitancias. KPEX trató el pozo N como conexión ideal al faltar la resistencia de hoja. Estos resultados no certifican fabricación.
+
+#### Interfaz anterior en Qt
+
 Abre **Microelectrónica** con ⇧⌘I en macOS o Ctrl+Mayús+I en Linux. Para repetir la prueba abre [INV.gds](../examples/asic/mask-inverter/INV.gds) y elige la celda INV. El editor trabaja con el PDK instalado en `~/.nodalab/eda/ihp-open-pdk/ihp-sg13g2` y comprueba la revisión `e73adb4045731ddec21634146d536380057f6a26`. El flujo por proyecto permite indicar otras rutas.
 
 - **MOS** crea una instancia de una celda reutilizable de baja tensión. W es el ancho por dedo. L, W y las coordenadas usan una cuadrícula de 5 nm en diseños con unidad de 1 nm. El contacto de cuerpo queda a la izquierda, la compuerta común arriba y los contactos de fuente y drenador se alternan. Cablea explícitamente el cuerpo y las columnas que deban unirse. Comprueba la distancia a los contactos de pozo en dispositivos anchos.
 - En Metal1–5 selecciona el tipo 0 y pulsa **Autorruteo**. Marca dos puntos de la misma red. La búsqueda Manhattan evita las cajas de los otros conductores de esa capa y penaliza los codos. No deduce la conectividad de un esquema ni inserta vías. **Terminal** añade texto de puerto de tipo 25 sobre el metal.
 - **DRC en vivo** anticipa anchos mínimos al dibujar y lanza el deck base de KLayout tras 350 ms de inactividad. Elige una marca para centrarla. Se muestran hasta 500 marcas localizables. El botón **DRC** ejecuta los cuatro decks sobre una copia del estado actual.
 - Para **LVS** selecciona [INV.cdl](../examples/asic/mask-inverter/INV.cdl). **PEX** extrae la red RC. En los resultados pulsa **Simular PEX**. Con A como entrada, Y como salida, VDD a 1,2 V, VSS a tierra y período de 1 ns, Y invierte A. El ejemplo pasó el deck base y LVS, con 26 resistencias y 67 capacitancias extraídas. Es una celda aislada sin relleno global.
-- La simulación transitoria de celdas admite un subcircuito plano KPEX de tres o cuatro puertos con R, C y MOS LV. Límites de la vista previa de 512 KiB, 512 nodos y 4096 dispositivos. Las redes RC pasivas usan el solver de Rust. En celdas MOS de cuatro puertos Rust genera un circuito para ngspice con el modelo PSP103 de IHP, cuerpo independiente, W/L y áreas y perímetros de unión de KPEX. El modo poslayout fija `pre_layout=0`. Si faltan los modelos se indica el error.
+- **Escritorio Rust.** En Microelectrónica abre **Simular PEX…** y selecciona un archivo ya extraído. Admite un subcircuito plano de tres o cuatro puertos con R y C, o de cuatro puertos con MOS. Presupuesto de 512 KiB, 128 posiciones de nodo y 4096 dispositivos. Las etiquetas SG13G2 se interpretan por polaridad y geometría. Se utiliza el modelo genérico de NODALAB.
 - **Flujo de diseño** permite ejecutar los proyectos de banco RTL, síntesis y colocación y ruteo descritos en esta guía.
 
-### Ruteo multicapa y transitorio con PSP103
+### Ruteo multicapa y caracterización externa de referencia
 
 Abre [INV-open.gds](../examples/asic/multilayer/INV-open.gds), elige INV y pulsa **Rutear redes** con ancho de 200 nm. Las etiquetas de **Terminal** del mismo nombre en la celda activa definen una red. La herramienta comprueba qué terminales ya están unidos, busca rutas entre islas por Metal1–5 y genera Via1–4 con metal de aterrizaje. Revisa continuidad y conflictos de nombres antes de guardar el cambio como una operación de deshacer. Comprueba los resultados con DRC y LVS usando [INV.cdl](../examples/asic/mask-inverter/INV.cdl). El [segundo ejemplo](../examples/asic/multilayer/ports.gds) incluye dos redes de tres terminales.
 
 El ruteador de celdas usa obstáculos rectangulares conservadores y orden secuencial. Una ruta puede bloquear a otra. No reubica rutas previas. Admite hasta 3000 conductores y 256 terminales de celda, sujeto al presupuesto de búsqueda. No sustituye la implementación de bloques digitales con OpenROAD.
 
-**Instalación de modelos.** Usa la revisión del PDK indicada arriba con los directorios `ihp-sg13g2/libs.tech/ngspice` y `ihp-sg13g2/libs.tech/verilog-a`. Instala ngspice con OSDI y OpenVAF-Reloaded. Desde `ihp-sg13g2/libs.tech/verilog-a` compila para la arquitectura local.
+**Demostración independiente.** Abre **Verificación → Inversor CMOS genérico → Simular** en la versión Rust. El ejemplo integrado tiene dos transistores, dos resistencias y dos condensadores. La opción `--check-mos` comprueba cinco variantes y una muestra estadística sin modelos externos. El ejemplo extraído con 26 R y 67 C se utiliza en las pruebas. [Alcance y licencias](mos-runtime.md).
+
+**Caracterización opcional para desarrollo.** Este puente queda excluido del escritorio Rust. Para probarlo desde el código fuente, usa `python scripts/build_native.py --external-psp` y la revisión del PDK indicada arriba con los directorios `ihp-sg13g2/libs.tech/ngspice` y `ihp-sg13g2/libs.tech/verilog-a`. Instala ngspice con OSDI y OpenVAF-Reloaded. Desde `ihp-sg13g2/libs.tech/verilog-a` compila para la arquitectura local. Después de la prueba vuelve a compilar con `python scripts/build_native.py`.
 
 ```sh
 mkdir -p "$HOME/.nodalab/eda/psp"

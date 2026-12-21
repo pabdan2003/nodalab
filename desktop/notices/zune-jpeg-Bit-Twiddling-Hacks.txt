@@ -1,0 +1,9 @@
+Supplemental provenance: zune-jpeg 0.5.15, src/bitstream.rs
+has_zero and has_byte use individual bit-manipulation snippets from
+Sean Eron Anderson's Bit Twiddling Hacks. The page credits Stephen M Bennet
+for the byte-equal-to-n formulation. The author designates the individual
+snippets as public domain unless noted otherwise; the collection and its
+descriptive text are not public domain. They are not reproduced here.
+https://graphics.stanford.edu/~seander/bithacks.html#ZeroInWord
+
+This note is not a license for all of zune-jpeg or for libjpeg-turbo.

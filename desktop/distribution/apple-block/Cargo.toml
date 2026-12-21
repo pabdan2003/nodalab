@@ -1,0 +1,10 @@
+[package]
+name = "block"
+version = "0.1.6+nodalab"
+description = "NODALAB macOS adapter for block"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+block2 = "=0.5.1"

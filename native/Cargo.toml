@@ -1,12 +1,16 @@
 [package]
 name = "nodalab_engine"
 version = "0.1.0"
+license = "MIT"
 edition = "2024"
 rust-version = "1.85"
 
 [lib]
 path = "lib.rs"
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+external-psp = []
 
 [dependencies]
 clipper2-rust = "=1.2.0"

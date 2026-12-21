@@ -1,0 +1,1005 @@
+{
+  "PTC_SWITCH": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 25,
+    "unit": "°C"
+  },
+  "FSR": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 1,
+    "unit": "N"
+  },
+  "SHUNT": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 25,
+    "unit": "°C"
+  },
+  "LDR": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 10,
+    "unit": "lx"
+  },
+  "NTC": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 25,
+    "unit": "°C"
+  },
+  "PTC": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 25,
+    "unit": "°C"
+  },
+  "STRAIN": {
+    "symbol": "R",
+    "reference": "R",
+    "value": 0,
+    "unit": "µε"
+  },
+  "7805": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 5.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      5.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7806": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 6.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      6.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7808": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 8.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      8.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7809": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 9.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      9.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7812": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 12.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      12.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7815": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 15.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      15.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7818": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 18.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      18.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7824": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": 24.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      24.0,
+      2.0,
+      0.006
+    ]
+  },
+  "7912": {
+    "symbol": "REGULATOR",
+    "reference": "U",
+    "value": -12.0,
+    "unit": "V",
+    "FIXED_REGULATORS": [
+      -12.0,
+      1.1,
+      0.003
+    ]
+  },
+  "C_ELECTROLYTIC": {
+    "symbol": "C_ELECTROLYTIC",
+    "reference": "C",
+    "value": 0.0022,
+    "unit": "F"
+  },
+  "C_CERAMIC": {
+    "symbol": "C",
+    "reference": "C",
+    "value": 1e-07,
+    "unit": "F"
+  },
+  "XFMR_CT": {
+    "symbol": "XFMR_CT",
+    "reference": "T",
+    "value": 120.0,
+    "unit": "V"
+  },
+  "LM741": {
+    "symbol": "TL082",
+    "reference": "U",
+    "value": 200000.0,
+    "unit": "V/V",
+    "OP_AMPS": [
+      20.0,
+      2.0,
+      2.0
+    ]
+  },
+  "TL081": {
+    "symbol": "TL082",
+    "reference": "U",
+    "value": 200000.0,
+    "unit": "V/V",
+    "OP_AMPS": [
+      4.5,
+      1.5,
+      1.5
+    ]
+  },
+  "LM321": {
+    "symbol": "TL082",
+    "reference": "U",
+    "value": 100000.0,
+    "unit": "V/V",
+    "OP_AMPS": [
+      3.0,
+      0.02,
+      1.5
+    ]
+  },
+  "2N3904": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 150.0,
+    "unit": "hFE"
+  },
+  "MMBT3904": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 150.0,
+    "unit": "hFE"
+  },
+  "2N3906": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 120.0,
+    "unit": "hFE"
+  },
+  "MMBT3906": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 120.0,
+    "unit": "hFE"
+  },
+  "BC547B": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC557B": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC846A": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC846B": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC847A": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC847B": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC847C": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 500.0,
+    "unit": "hFE"
+  },
+  "BC848A": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC848B": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC848C": {
+    "symbol": "BJT_NPN",
+    "reference": "Q",
+    "value": 500.0,
+    "unit": "hFE"
+  },
+  "BC856A": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC856B": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC857A": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC857B": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC857C": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 500.0,
+    "unit": "hFE"
+  },
+  "BC858A": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 160.0,
+    "unit": "hFE"
+  },
+  "BC858B": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 290.0,
+    "unit": "hFE"
+  },
+  "BC858C": {
+    "symbol": "BJT_PNP",
+    "reference": "Q",
+    "value": 500.0,
+    "unit": "hFE"
+  },
+  "1N4148": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 2.5e-09,
+    "unit": "A",
+    "diode": [
+      2.5e-09,
+      1.8,
+      0.65,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4001": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4002": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4003": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4004": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4005": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4006": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4007": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1.5e-09,
+    "unit": "A",
+    "diode": [
+      1.5e-09,
+      1.9,
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "BAT54": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 2e-07,
+    "unit": "A",
+    "diode": [
+      2e-07,
+      1.1,
+      2.2,
+      0.0,
+      0.0
+    ]
+  },
+  "SS14": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-05,
+    "unit": "A",
+    "diode": [
+      1e-05,
+      1.15,
+      0.12,
+      0.0,
+      0.0
+    ]
+  },
+  "1N4728A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      2.54,
+      10
+    ]
+  },
+  "1N4729A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      2.91,
+      10
+    ]
+  },
+  "1N4730A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      3.324,
+      9
+    ]
+  },
+  "1N4731A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      3.7779999999999996,
+      9
+    ]
+  },
+  "1N4732A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      4.276,
+      8
+    ]
+  },
+  "1N4733A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      4.757,
+      7
+    ]
+  },
+  "1N4734A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      5.375,
+      5
+    ]
+  },
+  "1N4735A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      6.118,
+      2
+    ]
+  },
+  "1N4736A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      6.6705,
+      3.5
+    ]
+  },
+  "1N4737A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      7.364,
+      4
+    ]
+  },
+  "1N4738A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      8.0605,
+      4.5
+    ]
+  },
+  "1N4739A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      8.959999999999999,
+      5
+    ]
+  },
+  "1N4740A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      9.825,
+      7
+    ]
+  },
+  "1N4741A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      10.816,
+      8
+    ]
+  },
+  "1N4742A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      11.811,
+      9
+    ]
+  },
+  "1N4743A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      12.81,
+      10
+    ]
+  },
+  "1N4744A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      14.762,
+      14
+    ]
+  },
+  "1N4745A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      15.752,
+      16
+    ]
+  },
+  "1N4746A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      17.72,
+      20
+    ]
+  },
+  "1N4747A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      19.725,
+      22
+    ]
+  },
+  "1N4748A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      21.7355,
+      23
+    ]
+  },
+  "1N4749A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      23.7375,
+      25
+    ]
+  },
+  "1N4750A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      26.6675,
+      35
+    ]
+  },
+  "1N4751A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      29.66,
+      40
+    ]
+  },
+  "1N4752A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      32.6625,
+      45
+    ]
+  },
+  "1N4753A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      35.65,
+      50
+    ]
+  },
+  "1N4754A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      38.61,
+      60
+    ]
+  },
+  "1N4755A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      42.58,
+      70
+    ]
+  },
+  "1N4756A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      46.56,
+      80
+    ]
+  },
+  "1N4757A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      50.525,
+      95
+    ]
+  },
+  "1N4758A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      55.505,
+      110
+    ]
+  },
+  "1N4759A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      61.5,
+      125
+    ]
+  },
+  "1N4760A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      67.445,
+      150
+    ]
+  },
+  "1N4761A": {
+    "symbol": "D",
+    "reference": "D",
+    "value": 1e-09,
+    "unit": "A",
+    "diode": [
+      1e-09,
+      1.8,
+      0.2,
+      74.4225,
+      175
+    ]
+  },
+  "NTCLE100E3103JB0": {
+    "symbol": "R",
+    "reference": "RT",
+    "value": 25.0,
+    "unit": "°C",
+    "NTC_MODELS": [
+      10000.0,
+      3977.0
+    ],
+    "TEMPERATURE_RANGES": [
+      -40.0,
+      125.0
+    ]
+  },
+  "NTCLE100E3104JB0": {
+    "symbol": "R",
+    "reference": "RT",
+    "value": 25.0,
+    "unit": "°C",
+    "NTC_MODELS": [
+      100000.0,
+      4190.0
+    ],
+    "TEMPERATURE_RANGES": [
+      -40.0,
+      125.0
+    ]
+  },
+  "2N7002": {
+    "symbol": "NMOS",
+    "reference": "Q",
+    "value": 0.04,
+    "unit": "A/V²"
+  },
+  "PT100": {
+    "symbol": "R",
+    "reference": "RT",
+    "value": 25.0,
+    "unit": "°C",
+    "RTD_RESISTANCES": 100.0,
+    "TEMPERATURE_RANGES": [
+      -200.0,
+      850.0
+    ]
+  },
+  "PT1000": {
+    "symbol": "R",
+    "reference": "RT",
+    "value": 25.0,
+    "unit": "°C",
+    "RTD_RESISTANCES": 1000.0,
+    "TEMPERATURE_RANGES": [
+      -200.0,
+      850.0
+    ]
+  },
+  "LM35": {
+    "symbol": "TEMP_SENSOR",
+    "reference": "U",
+    "value": 25.0,
+    "unit": "°C",
+    "VOLTAGE_SENSORS": [
+      4.0,
+      0.0,
+      0.01,
+      0.0,
+      150.0
+    ],
+    "TEMPERATURE_RANGES": [
+      0.0,
+      150.0
+    ]
+  },
+  "TMP36": {
+    "symbol": "TEMP_SENSOR",
+    "reference": "U",
+    "value": 25.0,
+    "unit": "°C",
+    "VOLTAGE_SENSORS": [
+      2.7,
+      0.5,
+      0.01,
+      -40.0,
+      125.0
+    ],
+    "TEMPERATURE_RANGES": [
+      -40.0,
+      125.0
+    ]
+  },
+  "TMP37": {
+    "symbol": "TEMP_SENSOR",
+    "reference": "U",
+    "value": 25.0,
+    "unit": "°C",
+    "VOLTAGE_SENSORS": [
+      2.7,
+      0.0,
+      0.02,
+      5.0,
+      100.0
+    ],
+    "TEMPERATURE_RANGES": [
+      5.0,
+      100.0
+    ]
+  }
+}

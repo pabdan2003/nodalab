@@ -43,7 +43,8 @@ install -d \
     "$PACKAGE_ROOT/usr/share/doc/nodalab"
 
 cp "$ROOT/main.py" "$PACKAGE_ROOT/opt/nodalab/"
-cp -R "$ROOT/nodalab" "$PACKAGE_ROOT/opt/nodalab/"
+# The extracted reference is a test fixture. Only ship the generic CMOS demo.
+tar -C "$ROOT" --exclude=nodalab/assets/inverter.spice --exclude='*.osdi' --exclude='*.va' -cf - nodalab | tar -C "$PACKAGE_ROOT/opt/nodalab" -xf -
 python3 "$ROOT/scripts/build_native.py" \
     --output-dir "$PACKAGE_ROOT/opt/nodalab/nodalab/engine" >/dev/null
 cp -R "$ROOT/themes" "$PACKAGE_ROOT/opt/nodalab/"
@@ -55,6 +56,8 @@ python3 -m venv "$WORK_DIR/cad"
     --collect-submodules trimesh.exchange --distpath "$PACKAGE_ROOT/opt/nodalab" \
     --workpath "$WORK_DIR/pyinstaller" --specpath "$WORK_DIR" "$ROOT/scripts/step_model.py" >/dev/null
 "$PACKAGE_ROOT/opt/nodalab/nodalab-step" --self-test
+
+(cd "$PACKAGE_ROOT/opt/nodalab" && python3 -c 'from nodalab.mos_runtime import self_test; self_test()')
 
 install -m 0644 "$ROOT/LICENSE" "$PACKAGE_ROOT/usr/share/doc/nodalab/copyright"
 

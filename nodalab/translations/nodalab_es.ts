@@ -1442,8 +1442,8 @@ compuerta.</translation>
     <message><source>Linear PTC</source><translation>PTC lineal</translation></message>
     <message><source>Strain gauge</source><translation>Galga extensométrica</translation></message>
     <message><source>NODALAB — Circuit Simulator
-Version 0.1.10</source><translation>NODALAB — Simulador de circuitos
-Versión 0.1.10</translation></message>
+Version 0.1.11</source><translation>NODALAB — Simulador de circuitos
+Versión 0.1.11</translation></message>
     <message>
         <source>SPICE model</source>
         <translation>Modelo SPICE</translation>
@@ -5216,6 +5216,7 @@ Paso de cuadrícula: {step}</translation></message>
 </context>
 <context>
     <name>SiliconWorkspace</name>
+    <message><source>Simulate generic inverter…</source><translation>Simular inversor genérico…</translation></message>
     <message><source>Zoom to grid</source><translation>Ampliar a la cuadrícula</translation></message>
     <message><source>Material layers are experimental and outside SG13G2 rules.</source><translation>Las capas de materiales son experimentales y quedan fuera de las reglas SG13G2.</translation></message>
     <message><source>Material</source><translation>Material</translation></message>
@@ -5348,7 +5349,7 @@ Paso de cuadrícula: {step}</translation></message>
     <message><source>Process corner</source><translation>Esquina de proceso</translation></message>
     <message><source>Temperature</source><translation>Temperatura</translation></message>
     <message><source>Extracted RC</source><translation>RC extraídos</translation></message>
-    <message><source>SG13G2 LV · PSP103 · Extracted RC · ngspice</source><translation>SG13G2 LV · PSP103 · RC extraídos · ngspice</translation></message>
+    <message><source>NODALAB CMOS · Generic model and illustrative corners · No foundry calibration</source><translation>NODALAB CMOS · Modelo genérico y variaciones ilustrativas · Sin calibración de fundición</translation></message>
 </context>
 <context><name>QPlatformTheme</name>    <message><source>&amp;Cancel</source><translation>&amp;Cancelar</translation></message>
     <message><source>OK</source><translation>Aceptar</translation></message>

@@ -27,6 +27,7 @@ if ($LASTEXITCODE -ne 0) {
     --collect-submodules trimesh.exchange `
     --icon assets\nodalab.ico `
     --add-binary "$NativeLibrary;nodalab/engine" `
+    --add-data "nodalab/assets/cmos-demo.spice;nodalab/assets" `
     --add-data "nodalab/assets/nodalab.png;nodalab/assets" `
     --add-data "nodalab/translations;nodalab/translations" `
     --add-data "themes;themes" `
@@ -39,6 +40,9 @@ if ($LASTEXITCODE -ne 0) {
 if ($LASTEXITCODE -ne 0) {
     throw "Qt license packaging failed."
 }
+
+$check = Start-Process -FilePath "dist/NODALAB/NODALAB.exe" -ArgumentList "--check-mos" -Wait -PassThru
+if ($check.ExitCode -ne 0) { throw "Packaged MOS simulation failed." }
 
 if (-not $ISCC) {
     $ISCC = (Get-Command ISCC.exe -ErrorAction SilentlyContinue).Source
