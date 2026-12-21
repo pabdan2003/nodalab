@@ -35,14 +35,14 @@ jobs:
       - name: Verify Metal app bundle and dependency inventory
         run: |
           sh scripts/build_rust_macos.sh --check-release
-          bin="dist/rust-preview/NODALAB Rust.app/Contents/MacOS/nodalab-desktop"
+          bin="dist/rust-preview/NODALAB.app/Contents/MacOS/nodalab-desktop"
           "$bin" --pex nodalab/assets/inverter.spice "$RUNNER_TEMP/pex.csv" A Y VSS VDD
           test "$(wc -l < "$RUNNER_TEMP/pex.csv")" -eq 1002
       - name: Verify Apple Silicon software renderer, notices and BGA exports
         if: runner.arch == 'ARM64'
         run: |
           export NODALAB_TEST_OUTPUT="$(mktemp -d)"
-          export NODALAB_RUST_APP_PATH="$RUNNER_TEMP/NODALAB Rust CPU.app"
+          export NODALAB_RUST_APP_PATH="$RUNNER_TEMP/NODALAB CPU.app"
           cargo test --manifest-path desktop/Cargo.toml --locked pcb35
           sh scripts/build_rust_macos.sh --distribution
           bin="$NODALAB_RUST_APP_PATH/Contents/MacOS/nodalab-desktop"

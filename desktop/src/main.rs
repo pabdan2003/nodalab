@@ -564,13 +564,13 @@ impl App {
         }
         if let Some(w) = &self.physical {
             return format!(
-                "{}{}   ·   NODALAB   /   Rust",
+                "{}{}   ·   NODALAB",
                 if w.dirty() { "* " } else { "" },
                 w.title
             );
         }
         format!(
-            "{}{}   ·   NODALAB   /   Rust",
+            "{}{}   ·   NODALAB",
             if self.dirty() { "* " } else { "" },
             self.title
         )
