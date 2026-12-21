@@ -15,7 +15,7 @@ cargo run --manifest-path desktop/Cargo.toml --locked -- --es examples/active-fi
 cargo run --manifest-path desktop/Cargo.toml --locked -- --es examples/light-cycle.csin --transient
 ```
 
-En macOS, `sh scripts/build_rust_macos.sh` genera `dist/rust-preview/NODALAB Rust.app` con firma local. El empaquetado usa Python 3 para recopilar avisos y las herramientas de desarrollo de Apple para comprobar el paquete. La app no cambia el programa predeterminado para abrir documentos.
+En macOS, `sh scripts/build_rust_macos.sh` genera `dist/rust-preview/NODALAB.app` con firma local. El empaquetado usa Python 3 para recopilar avisos y las herramientas de desarrollo de Apple para comprobar el paquete. La app no cambia el programa predeterminado para abrir documentos.
 
 - **Esquema.** Abre o arrastra un archivo `.csin`. Selecciona componentes, gira con R, conecta con W y restablece el zoom con F. Usa las pestañas para cambiar de hoja. La simulación incluye la hoja activa y las hojas enlazadas por etiquetas de red. Guarda una copia y comprueba los resultados en el editor actual antes de sustituir un original.
 - **Sensores.** En el ejemplo del divisor de luz, selecciona R2. Ajusta los lux o el porcentaje y define la iluminación correspondiente al 100 %. En *Propiedades* puedes definir un perfil temporal, el retardo y, para los modelos térmicos compatibles, el autocalentamiento.
@@ -51,7 +51,7 @@ Con **Flujo EDA…** inspecciona la jerarquía actual, lee otro GDSII o abre una
 El ejecutable admite estas comprobaciones sin interfaz. El CSV de destino debe ser nuevo.
 
 ```sh
-bin="/Applications/NODALAB Rust.app/Contents/MacOS/nodalab-desktop"
+bin="/Applications/NODALAB.app/Contents/MacOS/nodalab-desktop"
 "$bin" --check-mos
 "$bin" --pex examples/asic/mask-inverter/INV.cdl inv.csv A Y VSS VDD
 ```
@@ -179,7 +179,7 @@ El importador admite caras analíticas y superficies Bézier, B-spline y NURBS r
 El ejecutable abre y exporta KPCB directamente. La opción `--pcb-export` acepta `gerber` y `cnc` (ZIP), `odb` (TGZ), `ipc` (D356), `dxf`, `step`, `bom` (CSV), `front` y `back` (PDF). Avisa de problemas de revisión en la terminal y rechaza sobrescribir archivos. El siguiente ejemplo presupone un directorio de salida existente.
 
 ```sh
-"/Applications/NODALAB Rust.app/Contents/MacOS/nodalab-desktop" --pcb-export gerber placa.kpcb placa.zip
+"/Applications/NODALAB.app/Contents/MacOS/nodalab-desktop" --pcb-export gerber placa.kpcb placa.zip
 cargo test --manifest-path desktop/Cargo.toml --locked pcb34
 cargo test --manifest-path desktop/Cargo.toml --locked pcb35
 ```

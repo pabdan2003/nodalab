@@ -352,7 +352,7 @@ impl AnalysisPanel {
                                         .and_then(|p| p.volts.get(pin))
                                         .copied()
                                         .ok_or(empty)?;
-                                    Ok(Sample {
+                                    Ok::<Sample, &str>(Sample {
                                         time: r.time_at(j),
                                         value,
                                     })

@@ -8,6 +8,7 @@ import json
 import hashlib
 from pathlib import Path
 import platform
+import plistlib
 import shutil
 import subprocess
 import sys
@@ -89,6 +90,15 @@ def check_bundle_assets(app, notices):
         "Contents/MacOS/nodalab-desktop", "Contents/Info.plist",
         "Contents/Resources/NODALAB.icns", "Contents/Resources/Licenses/inventory.json",
     }
+    info_path = app / "Contents/Info.plist"
+    if info_path.is_file() and info_path.stat().st_size:
+        with info_path.open("rb") as info_file:
+            info = plistlib.load(info_file)
+        if info.get("CFBundleIconName") == "NODALABAppIcon":
+            required.add("Contents/Resources/Assets.car")
+            if info.get("CFBundleIconFile") == "NODALABAppIcon":
+                required.remove("Contents/Resources/NODALAB.icns")
+                required.add("Contents/Resources/NODALABAppIcon.icns")
     licenses = Path("Contents/Resources/Licenses")
     if app.is_symlink() or notices.is_symlink():
         raise ValueError("Unexpected link in bundle staging")

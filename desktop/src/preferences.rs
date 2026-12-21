@@ -23,7 +23,6 @@ const COLORS: &[&str] = &[
     "current",
 ];
 const PACKAGED: &[(&str, &str)] = &[
-    ("UMG", include_str!("../../themes/UMG.json")),
     (
         "carbon_ember",
         include_str!("../../themes/carbon_ember.json"),

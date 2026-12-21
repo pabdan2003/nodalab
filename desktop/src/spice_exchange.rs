@@ -646,6 +646,21 @@ mod tests {
         assert_eq!(parts, import(&out, None).unwrap().0);
     }
     #[test]
+    fn export_preserves_prefixed_diode_references() {
+        let deck = "Diodes\n.model Db D\nD1 a 0 Db\nDD1 b 0 Db\nd2 c 0 Db\nD4 d 0 Db\n.end\n";
+        let (mut parts, _) = import(deck, None).unwrap();
+        parts[3]["name"] = json!("LED1");
+        let (out, warnings) = export(&json!({"components":parts,"wires":[]})).unwrap();
+        let names: Vec<_> = out
+            .lines()
+            .filter(|line| line.starts_with(['D', 'd']))
+            .filter_map(|line| line.split_whitespace().next())
+            .collect();
+        assert_eq!(names, ["D1", "DD1", "d2", "DLED1"]);
+        assert!(warnings.is_empty(), "{warnings:?}");
+    }
+
+    #[test]
     fn spice_accepts_bare_and_default_diode_models_like_qt() {
         let deck = "* bare models\n.model Db D IS=2n N=1.8 RS=4\n.model Ddefault D\nD1 a 0 Db\nD2 b 0 Ddefault\n.end\n";
         let (parts, warnings) = import(deck, None).unwrap();

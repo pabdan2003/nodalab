@@ -308,4 +308,4 @@ Mapas rápidos por paquete:
 
 ## Licencia
 
-Distribuido bajo la [licencia MIT](../LICENSE).
+El código original de NODALAB se distribuye bajo la [licencia MIT](../LICENSE). Consulta los [avisos de terceros](../THIRD_PARTY_NOTICES.md) para ver las atribuciones de dependencias y recursos y dónde encontrarlas en la app.

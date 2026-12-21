@@ -20,18 +20,18 @@ Consulta las [referencias de las herramientas externas](PROVENANCE.md) del paque
 
 ## Dos compilaciones para macOS en Apple Silicon
 
-En la compilación 39 el perfil estándar conserva Iced, wgpu y Metal. En Apple Silicon, la comparación de los artefactos de Cargo con el grafo de dependencias de compilación y ejecución produjo **228 registros de avisos, sin atribuciones pendientes**. Los 14 expedientes de la compilación 35 siguen documentados para las versiones originales. Ninguna de esas 14 versiones se incorpora a este paquete. El control abarca la aplicación para `aarch64-apple-darwin`. Otras plataformas, herramientas externas, modelos del usuario y la aplicación anterior tienen alcances distintos.
+En la compilación 39 el perfil estándar conserva Iced, wgpu y Metal. En Apple Silicon, la comparación de los artefactos de Cargo con el grafo de dependencias de compilación y ejecución produjo **228 registros en el inventario automatizado**. La revisión manual detectó textos incompletos para `read-fonts 0.22.7` y `faer 0.24.4`. El release 0.1.11 incluye los textos completos. El empaquetado actual para Apple Silicon usa el mismo suplemento. Consulta el [índice de avisos](../THIRD_PARTY_NOTICES.md). Los 14 expedientes de la compilación 35 siguen documentados para las versiones originales. Ninguna de esas 14 versiones se incorpora a este paquete. El control abarca la aplicación para `aarch64-apple-darwin`. Otras plataformas, herramientas externas, modelos del usuario y la aplicación anterior tienen alcances distintos.
 
 Para generar el paquete acelerado con verificación obligatoria de avisos, usa una ruta nueva
 
 ```sh
-NODALAB_RUST_APP_PATH="dist/metal/NODALAB Rust.app" sh scripts/build_rust_macos.sh --check-release
+NODALAB_RUST_APP_PATH="dist/metal/NODALAB.app" sh scripts/build_rust_macos.sh --check-release
 ```
 
 Para construir la variante CPU en una ruta nueva, ejecuta desde la raíz del proyecto
 
 ```sh
-NODALAB_RUST_APP_PATH="dist/distribution/NODALAB Rust.app" sh scripts/build_rust_macos.sh --distribution
+NODALAB_RUST_APP_PATH="dist/distribution/NODALAB.app" sh scripts/build_rust_macos.sh --distribution
 ```
 
 El empaquetador exige que coincidan los artefactos emitidos por Cargo y el grafo de ejecución y construcción de `cargo tree`. Comprueba el ejecutable, los avisos y los adaptadores de cada perfil. También exige la presencia de las dependencias de Metal en el estándar y el marcador de software en el de CPU. Si algo falta, falla antes de crear la aplicación. El inventario y los textos se encuentran en `Contents/Resources/Licenses`. El SHA-256 del inventario corresponde al ejecutable anterior a la firma local. La firma de desarrollo local no equivale a una firma Developer ID ni a la notarización de Apple.

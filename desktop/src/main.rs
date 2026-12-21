@@ -564,13 +564,13 @@ impl App {
         }
         if let Some(w) = &self.physical {
             return format!(
-                "{}{}   ·   NODALAB   /   Rust",
+                "{}{}   ·   NODALAB",
                 if w.dirty() { "* " } else { "" },
                 w.title
             );
         }
         format!(
-            "{}{}   ·   NODALAB   /   Rust",
+            "{}{}   ·   NODALAB",
             if self.dirty() { "* " } else { "" },
             self.title
         )
@@ -1124,11 +1124,13 @@ impl App {
                         && parts(self.sheet()).get(i).is_some_and(|c| {
                             matches!(kind(c), "LOGIC_STATE" | "SPST" | "SPDT" | "SPDT3" | "DPDT")
                         }) => {}
+                #[cfg(target_os = "macos")]
                 Msg::ScrollPad(..) | Msg::Magnify(..) if d.is_rtl() => {}
                 // The console is a separate instrument. Keep the schematic
                 // controls live but do not let an open session change projects.
-                Msg::Toggle | Msg::Panel(..) | Msg::Magnify(..) | Msg::ScrollPad(..)
-                    if d.is_serial() => {}
+                Msg::Toggle | Msg::Panel(..) if d.is_serial() => {}
+                #[cfg(target_os = "macos")]
+                Msg::Magnify(..) | Msg::ScrollPad(..) if d.is_serial() => {}
                 Msg::Activate(i)
                     if d.is_serial()
                         && parts(self.sheet()).get(i).is_some_and(|c| {

@@ -314,7 +314,7 @@ Quick package maps:
 
 ## 📄 License
 
-NODALAB's original source is available under the [MIT License](LICENSE).
+NODALAB's original source is available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency and asset attributions and the location of the notices shipped with the app.
 The macOS and Windows builds packaged with GPL PyQt6 are distributed under
 GPLv3 as combined applications. Their `Licenses` folder includes the terms and
 source locations for the bundled PyQt6 and Qt versions. See
