@@ -1,4 +1,4 @@
-name: Rust release Linux audit
+name: Rust release Linux packages
 on:
   push:
     branches: [release-build-rust-0.1.11]
@@ -22,7 +22,7 @@ jobs:
           rustup update stable
           rustup default stable
           sudo apt-get update
-          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libudev-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libvulkan1 libgl1-mesa-dri xvfb dbus-x11 libgtk-3-dev
+          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libudev-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libvulkan1 libgl1-mesa-dri xvfb dbus-x11 libgtk-3-dev mesa-vulkan-drivers dpkg-dev desktop-file-utils
       - name: Compile exact Rust source and check numerical CLI
         run: |
           mkdir -p audit
@@ -33,15 +33,30 @@ jobs:
           "$bin" --check-mos | tee audit/mos.txt
           "$bin" --pex nodalab/assets/inverter.spice audit/pex.csv A Y VSS VDD
           test "$(wc -l < audit/pex.csv)" -eq 1002
-          python3 scripts/package_rust_notices.py --binary "$bin" --build-log audit/build.json audit/notices
           cargo tree --locked --manifest-path desktop/Cargo.toml --edges normal,build --prefix none --format '{p} {l}' > audit/cargo-tree.txt
-      - name: Test desktop launch in Xvfb
+      - name: Build verified Debian package
+        run: bash scripts/build_rust_deb_release.sh
+      - name: Install package and test desktop launch in Xvfb
         run: |
+          sudo apt-get install -y "$PWD/release-output/NODALAB-0.1.11-Linux-${{ matrix.arch }}.deb"
+          test "$(dpkg-query -W -f='${Version}' nodalab)" = 0.1.11
+          /usr/bin/nodalab --check-mos
+          ldd /usr/bin/nodalab | tee audit/installed-ldd.txt
+          ! grep -Ei 'not found|libpython|libQt' audit/installed-ldd.txt
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          chmod 700 "$XDG_RUNTIME_DIR"
           set +e
-          timeout 12s xvfb-run -a env WGPU_BACKEND=gl LIBGL_ALWAYS_SOFTWARE=1 desktop/target/release/nodalab-desktop > audit/gui.log 2>&1
+          timeout 18s dbus-run-session -- xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 /usr/bin/nodalab > audit/gui.log 2>&1
           result=$?
           cat audit/gui.log
           test "$result" -eq 124
+      - name: Upload verified Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: NODALAB-Linux-${{ matrix.arch }}
+          path: release-output/*.deb
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload audit evidence (no executable)
         if: always()
         uses: actions/upload-artifact@v4

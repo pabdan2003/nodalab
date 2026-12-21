@@ -77,8 +77,10 @@ impl Ink<'_> {
             Self::Screen(frame) => {
                 frame.push_transform();
                 draw(self);
-                if let Self::Screen(frame) = self {
-                    frame.pop_transform();
+                match self {
+                    Self::Screen(frame) => frame.pop_transform(),
+                    #[cfg(target_os = "macos")]
+                    Self::Print(_) => {}
                 }
             }
             #[cfg(target_os = "macos")]
