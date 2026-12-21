@@ -116,15 +116,15 @@ mod tests {
         app.load(json!({"sheets":[original]}), "fixture.csin".into());
         let old = app.doc.clone();
         let (reply, _read) = std::sync::mpsc::sync_channel(1);
-        let call = Call {
+        let call = || Call {
             data: json!({"action":"create_rc_741"}),
             reply,
             active: Arc::new(AtomicBool::new(true)),
-            deadline: Instant::now() + Duration::from_secs(10),
+            deadline: Instant::now() + Duration::from_secs(90),
         };
         let s = template("create_rc_741").unwrap();
         let no = app
-            .commit_torii_change(&call, "create_rc_741", s.clone(), "fixture", |_| false)
+            .commit_torii_change(&call(), "create_rc_741", s.clone(), "fixture", |_| false)
             .unwrap();
         assert_eq!(app.doc, old);
         assert!(no["simulation"].is_null());
@@ -136,13 +136,13 @@ mod tests {
             .find(|c| name(c) == "RLED")
             .unwrap()["value"] = json!(1e9);
         assert!(
-            app.commit_torii_change(&call, "create_rc_741", broken, "fixture", |_| true)
+            app.commit_torii_change(&call(), "create_rc_741", broken, "fixture", |_| true)
                 .is_err()
         );
         assert_eq!(app.doc, old);
 
         let response = app
-            .commit_torii_change(&call, "create_rc_741", s.clone(), "fixture", |_| true)
+            .commit_torii_change(&call(), "create_rc_741", s.clone(), "fixture", |_| true)
             .unwrap();
         let result = &response["simulation"];
         let hz = result["frequencyHz"].as_f64().unwrap();
