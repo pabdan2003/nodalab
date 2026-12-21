@@ -1,0 +1,51 @@
+name: Rust release Linux audit
+on:
+  push:
+    branches: [release-build-rust-0.1.11]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            arch: amd64
+          - runner: ubuntu-22.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust and native build prerequisites
+        run: |
+          rustup update stable
+          rustup default stable
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libudev-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libvulkan1 libgl1-mesa-dri xvfb dbus-x11 libgtk-3-dev
+      - name: Compile exact Rust source and check numerical CLI
+        run: |
+          mkdir -p audit
+          cargo build --release --locked --manifest-path desktop/Cargo.toml --message-format=json-render-diagnostics > audit/build.json
+          bin=desktop/target/release/nodalab-desktop
+          file "$bin" | tee audit/file.txt
+          ldd "$bin" | tee audit/ldd.txt
+          "$bin" --check-mos | tee audit/mos.txt
+          "$bin" --pex nodalab/assets/inverter.spice audit/pex.csv A Y VSS VDD
+          test "$(wc -l < audit/pex.csv)" -eq 1002
+          python3 scripts/package_rust_notices.py --binary "$bin" --build-log audit/build.json audit/notices
+          cargo tree --locked --manifest-path desktop/Cargo.toml --edges normal,build --prefix none --format '{p} {l}' > audit/cargo-tree.txt
+      - name: Test desktop launch in Xvfb
+        run: |
+          set +e
+          timeout 12s xvfb-run -a env WGPU_BACKEND=gl LIBGL_ALWAYS_SOFTWARE=1 desktop/target/release/nodalab-desktop > audit/gui.log 2>&1
+          result=$?
+          cat audit/gui.log
+          test "$result" -eq 124
+      - name: Upload audit evidence (no executable)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-audit-${{ matrix.arch }}
+          path: audit
+          retention-days: 3
