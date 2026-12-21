@@ -23,6 +23,11 @@ jobs:
           rustup default stable
           sudo apt-get update
           sudo apt-get install -y pkg-config libxkbcommon-dev libwayland-dev libudev-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libvulkan1 libgl1-mesa-dri xvfb dbus-x11 libgtk-3-dev mesa-vulkan-drivers dpkg-dev desktop-file-utils
+      - uses: actions/cache/restore@v4
+        id: rust-cache
+        with:
+          path: desktop/target
+          key: linux-release-${{ matrix.arch }}-${{ hashFiles('desktop/Cargo.lock','desktop/src/**/*.rs','native/**/*.rs') }}
       - name: Compile exact Rust source and check numerical CLI
         run: |
           mkdir -p audit
@@ -34,6 +39,11 @@ jobs:
           "$bin" --pex nodalab/assets/inverter.spice audit/pex.csv A Y VSS VDD
           test "$(wc -l < audit/pex.csv)" -eq 1002
           cargo tree --locked --manifest-path desktop/Cargo.toml --edges normal,build --prefix none --format '{p} {l}' > audit/cargo-tree.txt
+      - uses: actions/cache/save@v4
+        if: steps.rust-cache.outputs.cache-hit != 'true'
+        with:
+          path: desktop/target
+          key: linux-release-${{ matrix.arch }}-${{ hashFiles('desktop/Cargo.lock','desktop/src/**/*.rs','native/**/*.rs') }}
       - name: Build verified Debian package
         run: bash scripts/build_rust_deb_release.sh
       - name: Install package and test desktop launch in Xvfb

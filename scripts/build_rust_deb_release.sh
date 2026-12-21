@@ -13,6 +13,7 @@ case "$arch:$host" in
   amd64:x86_64-unknown-linux-gnu|arm64:aarch64-unknown-linux-gnu) ;;
   *) echo "Unexpected target $arch:$host"; exit 1 ;;
 esac
+cargo metadata --format-version 1 --locked --manifest-path desktop/Cargo.toml --filter-platform "$host" >/dev/null
 python3 scripts/package_rust_notices.py --binary "$bin" --build-log audit/build.json audit/notices
 python3 scripts/complete_rust_release_notices.py audit/notices "$host" "$(git rev-parse HEAD)"
 pkg="$(mktemp -d)"
@@ -61,6 +62,7 @@ Source: nodalab
 Section: science
 Priority: optional
 Maintainer: Pablo Alfaro <pabdan2003@users.noreply.github.com>
+
 Package: nodalab
 Architecture: any
 Description: Electronic design automation

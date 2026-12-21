@@ -26,6 +26,7 @@ hashes = {
     "read-fonts-APACHE.txt": "a14f7d685a79c0f4fb64aee305527a6d5fa55f2401f4e6d688d7b1301868e6c0",
     "faer-MIT.txt": "1f6b7e2a30afc2f5f253cb3535e041f91de1e1f9815b38714dfd94e53e61d972",
     "drm-fourcc-MIT.txt": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "drm-fourcc-kernel-notice.txt": "1c3c4125f2009a649af5226548ec8033375e3e6558e0df00c37c219807e932e6",
 }
 expected_host = sys.argv[2]
 assert inventory["host"] == expected_host, inventory["host"]
