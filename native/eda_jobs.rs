@@ -71,7 +71,33 @@ pub(crate) fn tail(buffer: &Mutex<Vec<u8>>) -> String {
     String::from_utf8_lossy(&buffer.lock().unwrap()).into_owned()
 }
 
+// Each desktop worker owns one job thread. The C API runs without an observer.
+type Observer = Box<dyn Fn(&str)>;
+thread_local! {
+    static OBSERVER: std::cell::RefCell<Option<Observer>> = const { std::cell::RefCell::new(None) };
+}
+
+pub fn run_desktop_job(
+    kind: u8,
+    text: &str,
+    notify: impl Fn(&str) + 'static,
+) -> Result<Value, String> {
+    struct Restore(Option<Observer>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            OBSERVER.set(self.0.take());
+        }
+    }
+    let _restore = Restore(OBSERVER.replace(Some(Box::new(notify))));
+    dispatch(kind, text)
+}
+
 pub(crate) fn run(command: &mut Command, timeout: u64) -> Result<Report, String> {
+    OBSERVER.with_borrow(|observer| {
+        if let Some(notify) = observer {
+            notify(&command.get_program().to_string_lossy());
+        }
+    });
     let mut child = spawn(
         command
             .stdin(Stdio::null())
@@ -158,7 +184,11 @@ pub unsafe extern "C" fn nodalab_eda_reply_free_v1(out: *mut c_char) {
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn nodalab_run_eda_job_v1(kind: u8, input: *const c_char) -> *mut c_char {
-    reply(unsafe { request(input) }.and_then(|text| match kind {
+    reply(unsafe { request(input) }.and_then(|text| dispatch(kind, text)))
+}
+
+fn dispatch(kind: u8, text: &str) -> Result<Value, String> {
+    match kind {
         0 => crate::rtl::testbench(text),
         1 => crate::asic::run_flow(text),
         2 => crate::physical_flow::synthesize(text),
@@ -166,7 +196,7 @@ pub unsafe extern "C" fn nodalab_run_eda_job_v1(kind: u8, input: *const c_char) 
         4 => crate::power_grid::analyze(text),
         5 => crate::mask::execute(text),
         _ => Err("Unknown EDA job".into()),
-    }))
+    }
 }
 
 pub(crate) fn write_new(path: &Path, data: &[u8]) -> Result<(), String> {

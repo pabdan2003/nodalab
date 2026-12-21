@@ -5,13 +5,13 @@ use crate::{
 };
 use std::slice;
 
-const RAMP: u8 = 1;
-const DC_NEWTON: u8 = 2;
-const AC: u8 = 3;
-const TRAP: u8 = 4;
-const BE: u8 = 5;
-const PREPARE: u8 = 6;
-const COMMIT: u8 = 7;
+pub(crate) const RAMP: u8 = 1;
+pub(crate) const DC_NEWTON: u8 = 2;
+pub(crate) const AC: u8 = 3;
+pub(crate) const TRAP: u8 = 4;
+pub(crate) const BE: u8 = 5;
+pub(crate) const PREPARE: u8 = 6;
+pub(crate) const COMMIT: u8 = 7;
 
 fn omega_real(z: f64) -> f64 {
     // Solve exp(y) + y = z for log(omega(z)), avoiding exp(z) overflow.
@@ -97,6 +97,17 @@ pub unsafe extern "C" fn nodalab_assemble_netlist_v2(
             slice::from_raw_parts_mut(rhs, if mode >= PREPARE { 0 } else { stride * size }),
         )
     };
+    assemble(mode, value, dt, commands, params, states, solution, matrix, rhs);
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn assemble(
+    mode: u8, value: f64, dt: f64,
+    commands: &[isize], params: &[f64], states: &mut [f64],
+    solution: &[f64], matrix: &mut [f64], rhs: &mut [f64],
+) {
+    let size = solution.len();
+    let stride = if mode == AC { 2 } else { 1 };
     let mut out = Stamp::new(matrix, rhs, size, stride);
     let voltage = |node: Option<usize>| node.map_or(0.0, |n| solution[n]);
     for ((cmd, p), state) in commands

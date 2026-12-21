@@ -1,0 +1,107 @@
+*********************************************************
+*** NGSPICE file created by KPEX 0.15.0
+*** -----------------------------------------------------
+***     Extraction Engine: KPEX/2.5D
+***     Technology: ihp_sg13g2
+***     Date: 2026-12-14 00:16:00
+*********************************************************
+
+.SUBCKT INV Y A VDD VSS
+XP0 Y.P0.pSD A.P0.GatPoly VDD.P0.pSD VDD sg13_lv_pmos w=1e-06 l=1.3e-07
++ as=5e-13 ad=5e-13 ps=3e-06 pd=3e-06
+XN0 Y.P0.nSD A.P1.GatPoly VSS.P0.nSD VSS sg13_lv_nmos w=1e-06 l=1.3e-07
++ as=5e-13 ad=5e-13 ps=3e-06 pd=3e-06
+Cext_1 A VDD 0.0856007f
+Cext_2 A VDD.$1.Metal1 0.00313274f
+Cext_3 A VDD.$2.Metal1 0.00313274f
+Cext_4 A VSS 0.273463f
+Cext_5 A Y 0.0183286f
+Cext_6 A Y.$1.Metal1 0.00138584f
+Cext_7 A Y.$2.Metal1 0.00201062f
+Cext_8 A.$0.GatPoly VSS 0.103978f
+Cext_9 A.$0.GatPoly Y.$1.Metal1 0.00261874f
+Cext_10 A.$1.GatPoly VDD 0.0754009f
+Cext_11 A.$1.GatPoly VSS 0.0308189f
+Cext_12 A.$2.Metal1 VDD 0.017059f
+Cext_13 A.$2.Metal1 VDD.$1.Metal1 0.00312768f
+Cext_14 A.$2.Metal1 VSS 0.132404f
+Cext_15 A.$2.Metal1 VSS.$2.Metal1 0.0176413f
+Cext_16 A.$2.Metal1 VSS.P0.nSD 0.0036082f
+Cext_17 A.$2.Metal1 Y.$1.Metal1 0.0105845f
+Cext_18 A.$2.Metal1 Y.P0.nSD 0.00284213f
+Cext_19 A.$3.Metal1 VDD 0.116214f
+Cext_20 A.$3.Metal1 VDD.$2.Metal1 0.0176413f
+Cext_21 A.$3.Metal1 VDD.P0.pSD 0.0036082f
+Cext_22 A.$3.Metal1 VSS 0.117207f
+Cext_23 A.$3.Metal1 Y.P0.pSD 0.00284213f
+Cext_24 A.P0.GatPoly VDD 0.0219268f
+Cext_25 A.P0.GatPoly VDD.$1.Metal1 0.0052572f
+Cext_26 A.P0.GatPoly VDD.$2.Metal1 0.0052572f
+Cext_27 A.P0.GatPoly VSS 0.00703979f
+Cext_28 A.P0.GatPoly Y.$2.Metal1 0.00585515f
+Cext_29 A.P0.GatPoly Y.$3.Metal1 0.0052572f
+Cext_30 A.P0.GatPoly Y.$5.Metal1 0.00315276f
+Cext_31 A.P1.GatPoly VSS 0.0297149f
+Cext_32 A.P1.GatPoly VSS.$1.Metal1 0.0052572f
+Cext_33 A.P1.GatPoly VSS.$2.Metal1 0.0052572f
+Cext_34 A.P1.GatPoly Y.$0.Metal1 0.0052572f
+Cext_35 A.P1.GatPoly Y.$1.Metal1 0.0052572f
+Cext_36 A.P1.GatPoly Y.$4.Metal1 0.00315276f
+Cext_37 VDD VSS 0.0165171f
+Cext_38 VDD Y 0.0103024f
+Cext_39 VDD Y.$2.Metal1 0.0164029f
+Cext_40 VDD Y.$3.Metal1 0.011487f
+Cext_41 VDD Y.$4.Metal1 0.00113262f
+Cext_42 VDD Y.$5.Metal1 0.0271904f
+Cext_43 VDD.$1.Metal1 VSS 0.00554323f
+Cext_44 VDD.$1.Metal1 Y.$2.Metal1 0.0284683f
+Cext_45 VDD.$1.Metal1 Y.$5.Metal1 0.00431937f
+Cext_46 VDD.$1.Metal1 Y.P0.pSD 0.0024346f
+Cext_47 VDD.$2.Metal1 Y.$3.Metal1 0.0282277f
+Cext_48 VDD.$2.Metal1 Y.P0.pSD 0.0024346f
+Cext_49 VDD.P0.pSD Y.$2.Metal1 0.0024346f
+Cext_50 VDD.P0.pSD Y.$3.Metal1 0.0024346f
+Cext_51 VSS VSS.$0.Metal1 0.00214396f
+Cext_52 VSS VSS.$1.Metal1 0.0150307f
+Cext_53 VSS VSS.$2.Metal1 0.00611808f
+Cext_54 VSS Y 0.15382f
+Cext_55 VSS Y.$0.Metal1 0.0284018f
+Cext_56 VSS Y.$1.Metal1 0.0633777f
+Cext_57 VSS Y.$2.Metal1 0.00635443f
+Cext_58 VSS Y.$3.Metal1 0.0169148f
+Cext_59 VSS Y.$4.Metal1 0.0786115f
+Cext_60 VSS Y.$5.Metal1 0.052614f
+Cext_61 VSS.$1.Metal1 Y.$0.Metal1 0.0282277f
+Cext_62 VSS.$1.Metal1 Y.P0.nSD 0.0024346f
+Cext_63 VSS.$2.Metal1 Y.$1.Metal1 0.0284683f
+Cext_64 VSS.$2.Metal1 Y.$4.Metal1 0.00431937f
+Cext_65 VSS.$2.Metal1 Y.P0.nSD 0.0024346f
+Cext_66 VSS.P0.nSD Y.$0.Metal1 0.0024346f
+Cext_67 VSS.P0.nSD Y.$1.Metal1 0.0024346f
+Rext_1 A A.$2.Metal1 1.99695666544
+Rext_2 A A.$3.Metal1 2.52987536419
+Rext_3 A.$0.GatPoly A.$2.Metal1 15
+Rext_4 A.$0.GatPoly A.P1.GatPoly 43.0769230769
+Rext_5 A.$1.GatPoly A.$3.Metal1 15
+Rext_6 A.$1.GatPoly A.P0.GatPoly 43.0769230769
+Rext_7 VDD VDD.$0.Metal1 0.033
+Rext_8 VDD.$0.Metal1 VDD.$1.Metal1 0.0707142857143
+Rext_9 VDD.$0.Metal1 VDD.$2.Metal1 0.0707142857143
+Rext_10 VDD.$1.Metal1 VDD.P0.pSD 17
+Rext_11 VDD.$2.Metal1 VDD.P0.pSD 17
+Rext_12 VSS VSS.$0.Metal1 0.033
+Rext_13 VSS.$0.Metal1 VSS.$1.Metal1 0.0707142857143
+Rext_14 VSS.$0.Metal1 VSS.$2.Metal1 0.0707142857143
+Rext_15 VSS.$1.Metal1 VSS.P0.nSD 17
+Rext_16 VSS.$2.Metal1 VSS.P0.nSD 17
+Rext_17 Y Y.$4.Metal1 1.70899237972
+Rext_18 Y Y.$5.Metal1 1.15899237972
+Rext_19 Y.$0.Metal1 Y.$4.Metal1 0.0707142857143
+Rext_20 Y.$0.Metal1 Y.P0.nSD 17
+Rext_21 Y.$1.Metal1 Y.$4.Metal1 0.0707142857143
+Rext_22 Y.$1.Metal1 Y.P0.nSD 17
+Rext_23 Y.$2.Metal1 Y.$5.Metal1 0.0707142857143
+Rext_24 Y.$2.Metal1 Y.P0.pSD 17
+Rext_25 Y.$3.Metal1 Y.$5.Metal1 0.0707142857143
+Rext_26 Y.$3.Metal1 Y.P0.pSD 17
+.ENDS INV

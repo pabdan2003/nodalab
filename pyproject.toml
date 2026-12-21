@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nodalab"
-version = "0.1.10"
+version = "0.1.11"
 description = "Simulador de circuitos electrónicos — analógico, digital y señal mixta"
 readme = "README.md"
 license = "MIT"
@@ -57,7 +57,7 @@ include = ["nodalab*"]
 exclude = ["tests*", "docs*", "themes*", "firmware*"]
 
 [tool.setuptools.package-data]
-nodalab = ["assets/*.png", "translations/*.qm"]
+nodalab = ["assets/*.png", "assets/cmos-demo.spice", "translations/*.qm"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

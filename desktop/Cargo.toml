@@ -1,0 +1,46 @@
+[package]
+name = "nodalab-desktop"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+flate2 = { version = "=1.1.11", default-features = false, features = ["rust_backend"] }
+crc32fast = "=1.5.6"
+lyon_tessellation = "=1.0.23"
+nodalab_engine = { path = "../native" }
+iced = { version = "0.13.1", default-features = false, features = ["canvas", "wgpu", "tiny-skia", "image-without-codecs", "advanced"] }
+rfd = "=0.15.2"
+softbuffer = { version = "=0.4.6", default-features = false }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tempfile = "3"
+png = "0.17"
+# Same BSD-3-Clause runtime crate already used via Iced, no additional features.
+tiny-skia = { version = "=0.11.4", default-features = false }
+base64 = "0.22"
+image = { version = "0.24.9", default-features = false, features = ["png", "bmp"] }
+kamadak-exif = "=0.5.5"
+serial2 = "0.2.40"
+zune-jpeg = { version = "=0.5.15", default-features = false, features = ["std"] }
+zune-core = { version = "=0.5.4", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[target."cfg(unix)".dev-dependencies]
+nix = { version = "0.29", features = ["term"] }
+
+[patch.crates-io]
+dispatch = { path = "distribution/main-queue" }
+block = { path = "distribution/apple-block" }
+malloc_buf = { path = "distribution/malloc-slice" }
+objc_exception = { path = "distribution/objc-catch" }
+iced_graphics = { path = "vendor/iced_graphics-0.13.0" }
+
+# Exercise the actual desktop renderers in tests. No extra runtime libraries.
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+iced_core = "=0.13.2"
+iced_runtime = "=0.13.2"
+iced_tiny_skia = "=0.13.0"
+iced_wgpu = "=0.13.5"

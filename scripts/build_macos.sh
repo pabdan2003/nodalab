@@ -25,6 +25,7 @@ python3 -m PyInstaller \
   --collect-submodules trimesh.exchange \
   --icon assets/nodalab.icns \
   --add-binary "${NATIVE_LIBRARY}:nodalab/engine" \
+  --add-data "nodalab/assets/cmos-demo.spice:nodalab/assets" \
   --add-data "nodalab/assets/nodalab.png:nodalab/assets" \
   --add-data "nodalab/translations:nodalab/translations" \
   main.py
@@ -117,6 +118,7 @@ done
 MACOSX_DEPLOYMENT_TARGET=12.0 xcrun swiftc -emit-library -O \
   scripts/macos_print.swift -o "dist/NODALAB.app/Contents/Frameworks/libnodalab_print.dylib"
 codesign --force --deep --sign - "dist/NODALAB.app"
+PATH=/usr/bin:/bin dist/NODALAB.app/Contents/MacOS/NODALAB --check-mos
 
 if [ "${1:-}" = "--app-only" ]; then
   exit 0

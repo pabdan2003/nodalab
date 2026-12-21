@@ -21,10 +21,24 @@ pub unsafe extern "C" fn nodalab_run_dc_v1(
 ) -> u8 {
     // SAFETY: The caller provides both buffers with the documented sizes.
     let (x, iterations) = unsafe { (slice::from_raw_parts_mut(solution, size), &mut *iterations) };
+    iterate(nodes, limit, tol, x, iterations, |x, candidate| {
+        (host(x.as_ptr(), candidate.as_mut_ptr()), true)
+    })
+}
+
+pub(crate) fn iterate(
+    nodes: usize,
+    limit: usize,
+    tol: f64,
+    x: &mut [f64],
+    iterations: &mut usize,
+    mut host: impl FnMut(&[f64], &mut [f64]) -> (u8, bool),
+) -> u8 {
+    let size = x.len();
     let mut candidate = vec![0.0; size];
     let mut delta = vec![0.0; size];
     for iteration in 0..limit {
-        let status = host(x.as_ptr(), candidate.as_mut_ptr());
+        let (status, settled) = host(x, &mut candidate);
         if status != 0 {
             return status;
         }
@@ -49,7 +63,7 @@ pub unsafe extern "C" fn nodalab_run_dc_v1(
             *v += step * d;
         }
         *iterations = iteration + 1;
-        if norm(delta[..nodes].iter().map(|d| step * d)) < tol {
+        if settled && norm(delta[..nodes].iter().map(|d| step * d)) < tol {
             return 0;
         }
     }

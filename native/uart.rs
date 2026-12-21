@@ -3,9 +3,9 @@ use std::slice;
 
 #[repr(C)]
 pub struct Frame {
-    start: f64,
-    value: u16,
-    flags: u16,
+    pub start: f64,
+    pub value: u16,
+    pub flags: u16,
 }
 
 /// # Safety
@@ -26,22 +26,50 @@ pub unsafe extern "C" fn nodalab_decode_uart_v1(
         || output.is_null()
         || count < 2
         || count > (isize::MAX as usize) / std::mem::size_of::<Sample>()
+    {
+        return -1;
+    }
+    let samples = unsafe { slice::from_raw_parts(samples, count) };
+    match decode(samples, baud, threshold, bits, parity, stops, inverted) {
+        Err(code) => code,
+        Ok(frames) => {
+            let len = frames.len();
+            for (index, frame) in frames.into_iter().enumerate() {
+                // Each frame requires its own falling edge. At most count-1
+                // frames can be written to the caller's count-element buffer.
+                unsafe { output.add(index).write(frame) };
+            }
+            len as isize
+        }
+    }
+}
+
+pub fn decode(
+    samples: &[Sample],
+    baud: f64,
+    threshold: f64,
+    bits: u8,
+    parity: u8,
+    stops: u8,
+    inverted: bool,
+) -> Result<Vec<Frame>, isize> {
+    let count = samples.len();
+    if count < 2
         || !baud.is_finite()
-        || baud <= 0.0
+        || baud <= 0.
         || !threshold.is_finite()
         || !(5..=9).contains(&bits)
         || parity > 2
         || !(1..=2).contains(&stops)
     {
-        return -1;
+        return Err(-1);
     }
-    let samples = unsafe { slice::from_raw_parts(samples, count) };
     if samples
         .iter()
         .any(|s| !s.time.is_finite() || !s.value.is_finite())
         || samples.windows(2).any(|pair| pair[0].time > pair[1].time)
     {
-        return -1;
+        return Err(-1);
     }
     let bit = 1.0 / baud;
     if !bit.is_finite()
@@ -49,7 +77,7 @@ pub unsafe extern "C" fn nodalab_decode_uart_v1(
             .windows(2)
             .any(|p| p[1].time - p[0].time > bit * 0.25 * (1.0 + 1e-9))
     {
-        return -2;
+        return Err(-2);
     }
     let high = |value| (value >= threshold) != inverted;
     let transitions: Vec<_> = samples
@@ -77,7 +105,7 @@ pub unsafe extern "C" fn nodalab_decode_uart_v1(
     let last = samples[count - 1].time;
     let parity_bits = u8::from(parity != 0);
     let mut next_start = samples[0].time;
-    let mut written = 0;
+    let mut frames = Vec::new();
     for (start, rising) in transitions.iter().copied() {
         if rising || start < next_start {
             continue;
@@ -105,18 +133,15 @@ pub unsafe extern "C" fn nodalab_decode_uart_v1(
                 flags |= 2;
             }
         }
-        unsafe {
-            output.add(written).write(Frame {
-                start,
-                value,
-                flags,
-            })
-        };
-        written += 1;
+        frames.push(Frame {
+            start,
+            value,
+            flags,
+        });
         if flags == 4 {
             break;
         }
         next_start = sample_at(final_index);
     }
-    written as isize
+    Ok(frames)
 }

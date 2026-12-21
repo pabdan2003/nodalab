@@ -2,11 +2,11 @@ use crate::fourier::Sample;
 use std::slice;
 
 #[repr(C)]
-struct Event {
-    time: f64,
-    value: u32,
-    kind: u8,
-    status: u8,
+pub struct Event {
+    pub time: f64,
+    pub value: u32,
+    pub kind: u8,
+    pub status: u8,
 }
 
 fn edges(samples: &[Sample], threshold: f64) -> impl Iterator<Item = (f64, bool)> + '_ {
@@ -250,24 +250,9 @@ pub unsafe extern "C" fn nodalab_serial_bus_v1(
             slice::from_raw_parts(data, samples),
         )
     };
-    for trace in [clock, data] {
-        if trace
-            .iter()
-            .any(|s| !s.time.is_finite() || !s.value.is_finite())
-            || trace.windows(2).any(|p| p[0].time > p[1].time)
-        {
-            return -1;
-        }
-    }
-    let start = clock[0].time.max(data[0].time);
-    let end = clock[clocks - 1].time.min(data[samples - 1].time);
-    if start >= end {
-        return -2;
-    }
-    let events = if protocol == 0 {
-        i2c(clock, data, threshold, start, end)
-    } else {
-        spi(clock, data, threshold, start, end, mode, width, lsb_first)
+    let events = match decode_bus(clock, data, threshold, protocol, mode, width, lsb_first) {
+        Ok(v) => v,
+        Err(code) => return code,
     };
     let Ok(result) = serde_json::to_vec(
         &events
@@ -292,14 +277,14 @@ pub struct SpiCapture {
 }
 
 #[derive(serde::Serialize)]
-struct SpiEvent {
-    time: f64,
-    frame: usize,
-    kind: &'static str,
-    mosi: u32,
-    miso: u32,
-    bits: u8,
-    ambiguous: bool,
+pub struct SpiEvent {
+    pub time: f64,
+    pub frame: usize,
+    pub kind: &'static str,
+    pub mosi: u32,
+    pub miso: u32,
+    pub bits: u8,
+    pub ambiguous: bool,
 }
 
 /// # Safety
@@ -328,14 +313,85 @@ pub unsafe extern "C" fn nodalab_spi_full_v1(
             return -1;
         }
         let trace = unsafe { slice::from_raw_parts(descriptor.samples, descriptor.count) };
+        traces.push(trace);
+    }
+    let events = match decode_spi(&traces, threshold, mode, width, lsb_first, active_high) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let Ok(bytes) = serde_json::to_vec(&events) else {
+        return -1;
+    };
+    if !output.is_null() && capacity >= bytes.len() {
+        unsafe {
+            output.copy_from_nonoverlapping(bytes.as_ptr(), bytes.len());
+        }
+    }
+    bytes.len() as isize
+}
+
+pub fn decode_bus(
+    clock: &[Sample],
+    data: &[Sample],
+    threshold: f64,
+    protocol: u8,
+    mode: u8,
+    width: u8,
+    lsb_first: bool,
+) -> Result<Vec<Event>, isize> {
+    let (clocks, samples) = (clock.len(), data.len());
+    if clocks < 2
+        || samples < 2
+        || !threshold.is_finite()
+        || protocol > 1
+        || (protocol == 1 && (mode > 3 || !(4..=32).contains(&width)))
+    {
+        return Err(-1);
+    }
+    for trace in [clock, data] {
         if trace
             .iter()
             .any(|s| !s.time.is_finite() || !s.value.is_finite())
             || trace.windows(2).any(|p| p[0].time > p[1].time)
         {
-            return -1;
+            return Err(-1);
         }
-        traces.push(trace);
+    }
+    let start = clock[0].time.max(data[0].time);
+    let end = clock[clocks - 1].time.min(data[samples - 1].time);
+    if start >= end {
+        return Err(-2);
+    }
+    let events = if protocol == 0 {
+        i2c(clock, data, threshold, start, end)
+    } else {
+        spi(clock, data, threshold, start, end, mode, width, lsb_first)
+    };
+    Ok(events)
+}
+
+pub fn decode_spi(
+    traces: &[&[Sample]],
+    threshold: f64,
+    mode: u8,
+    width: u8,
+    lsb_first: bool,
+    active_high: bool,
+) -> Result<Vec<SpiEvent>, isize> {
+    if traces.len() != 4 || !threshold.is_finite() || mode > 3 || !(4..=32).contains(&width) {
+        return Err(-1);
+    }
+    for trace in traces {
+        if trace.len() < 2 {
+            return Err(-1);
+        }
+        if trace
+            .iter()
+            .any(|s| !s.time.is_finite() || !s.value.is_finite())
+            || trace.windows(2).any(|p| p[0].time > p[1].time)
+        {
+            return Err(-1);
+        }
     }
     let start = traces
         .iter()
@@ -346,7 +402,7 @@ pub unsafe extern "C" fn nodalab_spi_full_v1(
         .map(|t| t[t.len() - 1].time)
         .fold(f64::INFINITY, f64::min);
     if start >= end {
-        return -2;
+        return Err(-2);
     }
 
     let levels: Vec<_> = traces
@@ -458,13 +514,5 @@ pub unsafe extern "C" fn nodalab_spi_full_v1(
             ambiguous,
         });
     }
-    let Ok(bytes) = serde_json::to_vec(&events) else {
-        return -1;
-    };
-    if !output.is_null() && capacity >= bytes.len() {
-        unsafe {
-            output.copy_from_nonoverlapping(bytes.as_ptr(), bytes.len());
-        }
-    }
-    bytes.len() as isize
+    Ok(events)
 }

@@ -1,0 +1,7 @@
+[package]
+name = "malloc_buf"
+version = "0.0.6+nodalab"
+description = "NODALAB macOS adapter for malloc_buf"
+edition = "2024"
+publish = false
+license = "MIT"

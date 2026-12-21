@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::{ptr, slice};
 
-type Assignments = Vec<(String, String)>;
+pub(crate) type Assignments = Vec<(String, String)>;
 
 struct Definition {
     ports: Vec<String>,
@@ -53,7 +53,10 @@ fn assignment_at(text: &str) -> Option<(&str, &str)> {
     Some((&text[..end], tail.trim_start()))
 }
 
-fn split_assignments(text: &str, commas: bool) -> Result<(&str, Assignments), &'static str> {
+pub(crate) fn split_assignments(
+    text: &str,
+    commas: bool,
+) -> Result<(&str, Assignments), &'static str> {
     let mut starts = Vec::new();
     let mut depth = 0usize;
     let mut quoted = false;
@@ -503,7 +506,7 @@ fn ac_value(
     Ok(format!("AC {amplitude} {phase}"))
 }
 
-fn expand(lines: Vec<Line>, warnings: &mut Vec<String>) -> (Vec<Line>, Assignments) {
+pub(crate) fn expand(lines: Vec<Line>, warnings: &mut Vec<String>) -> (Vec<Line>, Assignments) {
     let mut definitions = HashMap::new();
     let mut nested_declarations = 0;
     let mut defined_names = HashSet::new();

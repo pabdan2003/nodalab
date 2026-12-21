@@ -1,0 +1,22 @@
+[
+  {"qt_rect": [-135.0, -112.0, 270.0, 224.0], "types": ["KEYPAD4X4"]},
+  {"qt_rect": [-95.0, -85.0, 190.0, 170.0], "types": ["IC555"]},
+  {"qt_rect": [-70.0, -70.0, 140.0, 140.0], "types": ["BRIDGE"]},
+  {"qt_rect": [-70.0, -35.0, 140.0, 80.0], "types": ["XFMR", "XFMR_CT"]},
+  {"qt_rect": [-69.0, -47.0, 138.0, 94.0], "types": ["SUBCKT"]},
+  {"qt_rect": [-67.0, -40.0, 134.0, 93.0], "types": ["7805", "7806", "7808", "7809", "7812", "7815", "7818", "7824", "7912"]},
+  {"qt_rect": [-64.0, -58.0, 128.0, 116.0], "types": ["LM321", "LM741", "TL081", "TL082"]},
+  {"qt_rect": [-62.0, -62.0, 124.0, 124.0], "types": ["DPDT"]},
+  {"qt_rect": [-60.0, -66.0, 120.0, 136.0], "types": ["MULTIMETER"]},
+  {"qt_rect": [-60.0, -50.0, 120.0, 100.0], "types": ["AND", "COMPARATOR", "MUX2", "NAND", "NOR", "NOT", "OR", "PWM", "XOR"]},
+  {"qt_rect": [-55.0, -36.0, 110.0, 72.0], "types": ["1N4001", "1N4002", "1N4003", "1N4004", "1N4005", "1N4006", "1N4007", "1N4148", "1N4728A", "1N4729A", "1N4730A", "1N4731A", "1N4732A", "1N4733A", "1N4734A", "1N4735A", "1N4736A", "1N4737A", "1N4738A", "1N4739A", "1N4740A", "1N4741A", "1N4742A", "1N4743A", "1N4744A", "1N4745A", "1N4746A", "1N4747A", "1N4748A", "1N4749A", "1N4750A", "1N4751A", "1N4752A", "1N4753A", "1N4754A", "1N4755A", "1N4756A", "1N4757A", "1N4758A", "1N4759A", "1N4760A", "1N4761A", "2N3904", "2N3906", "2N7002", "BAT54", "BC547B", "BC557B", "BC846A", "BC846B", "BC847A", "BC847B", "BC847C", "BC848A", "BC848B", "BC848C", "BC856A", "BC856B", "BC857A", "BC857B", "BC857C", "BC858A", "BC858B", "BC858C", "C_CERAMIC", "C_ELECTROLYTIC", "FSR", "LDR", "LM35", "MMBT3904", "MMBT3906", "NTC", "NTCLE100E3103JB0", "NTCLE100E3104JB0", "PT100", "PT1000", "PTC", "PTC_SWITCH", "SHUNT", "SS14", "STRAIN", "TMP36", "TMP37"]},
+  {"qt_rect": [-52.0, -64.0, 104.0, 140.0], "types": ["LAMP"]},
+  {"qt_rect": [-50.0, -41.0, 100.0, 82.0], "types": ["COUNTER"]},
+  {"qt_rect": [-50.0, -36.0, 100.0, 72.0], "types": ["OSC"]},
+  {"qt_rect": [-44.0, -41.0, 88.0, 82.0], "types": ["DFF", "JKFF", "SRFF", "TFF"]},
+  {"qt_rect": [-44.0, -35.0, 88.0, 70.0], "types": ["ADC_BRIDGE", "BJT_NPN", "BJT_PNP", "C", "CLK", "D", "DAC_BRIDGE", "FGEN", "I", "L", "LED", "LOGIC_STATE", "NMOS", "OPAMP", "PMOS", "POT", "R", "RELAY", "SPDT", "SPDT3", "SPST", "V", "VAC", "Z"]},
+  {"qt_rect": [-26.0, -20.0, 52.0, 34.0], "types": ["PORT"]},
+  {"qt_rect": [-20.0, -5.0, 40.0, 30.0], "types": ["GND"]},
+  {"qt_rect": [-18.0, -16.0, 36.0, 28.0], "types": ["NET_LABEL_IN", "NET_LABEL_OUT"]},
+  {"qt_rect": [-8.0, -8.0, 16.0, 16.0], "types": ["NODE"]}
+]

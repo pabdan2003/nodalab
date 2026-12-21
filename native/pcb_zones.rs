@@ -240,3 +240,62 @@ fn fill(board: Board) -> Option<Vec<Island>> {
 pub fn fill_json(input: &[u8]) -> Option<String> {
     serde_json::to_string(&fill(serde_json::from_slice(input).ok()?)?).ok()
 }
+
+/// Expand the complete centreline with the same coordinate grid as the zone cutter.
+pub fn track_contours(line: &[(f64, f64)], width: f64) -> Option<Vec<Vec<Point>>> {
+    if line.len() < 2 || !(0.0..=10000.).contains(&width) || width == 0. {
+        return None;
+    }
+    let points = line
+        .iter()
+        .map(|&(x, y)| Some(Point64::new(coordinate(x)?, coordinate(y)?)))
+        .collect::<Option<Path64>>()?;
+    let paths = inflate_paths_64(
+        &vec![points],
+        width * SCALE / 2.,
+        JoinType::Round,
+        EndType::Round,
+        2.,
+        2.,
+    );
+    (!paths.is_empty()).then(|| {
+        paths
+            .into_iter()
+            .map(|p| {
+                p.into_iter()
+                    .map(|q| [q.x as f64 / SCALE, q.y as f64 / SCALE])
+                    .collect()
+            })
+            .collect()
+    })
+}
+
+/// Merge solid pads, zone faces and swept tracks before plotting milling contours.
+pub fn copper_union(
+    polygons: &[Vec<(f64, f64)>],
+    strokes: &[(&[(f64, f64)], f64)],
+) -> Option<Vec<Vec<Point>>> {
+    let mut solid = Paths64::new();
+    for line in polygons {
+        let mut ring = path(&line.iter().map(|&(x, y)| [x, y]).collect::<Vec<_>>())?;
+        if area(&ring) < 0. {
+            ring.reverse();
+        }
+        solid.push(ring);
+    }
+    for &(line, width) in strokes {
+        for ring in track_contours(line, width)? {
+            solid.push(path(&ring)?);
+        }
+    }
+    Some(
+        union_subjects_64(&solid, FillRule::NonZero)
+            .into_iter()
+            .map(|p| {
+                p.into_iter()
+                    .map(|v| [v.x as f64 / SCALE, v.y as f64 / SCALE])
+                    .collect()
+            })
+            .collect(),
+    )
+}

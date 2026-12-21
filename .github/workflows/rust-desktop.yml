@@ -1,0 +1,57 @@
+name: Rust desktop
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Rust
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup component add rustfmt clippy
+      - name: Check and test the desktop
+        run: |
+          python3 scripts/check_desktop_parity.py
+          cargo fmt --manifest-path desktop/Cargo.toml --check
+          rustfmt --edition 2024 --check native/desktop.rs
+          cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets
+          cargo test --manifest-path desktop/Cargo.toml --locked
+      - name: Verify STEP geometry and macOS adapters
+        run: |
+          cargo test --locked --manifest-path native/Cargo.toml mask::cmos
+          cargo test --locked --manifest-path native/Cargo.toml pcb_step_mesh
+          for adapter in apple-block malloc-slice objc-catch; do
+            cargo test --locked --manifest-path "desktop/distribution/$adapter/Cargo.toml"
+          done
+      - name: Verify Metal app bundle and dependency inventory
+        run: |
+          sh scripts/build_rust_macos.sh --check-release
+          bin="dist/rust-preview/NODALAB Rust.app/Contents/MacOS/nodalab-desktop"
+          "$bin" --pex nodalab/assets/inverter.spice "$RUNNER_TEMP/pex.csv" A Y VSS VDD
+          test "$(wc -l < "$RUNNER_TEMP/pex.csv")" -eq 1002
+      - name: Verify Apple Silicon software renderer, notices and BGA exports
+        if: runner.arch == 'ARM64'
+        run: |
+          export NODALAB_TEST_OUTPUT="$(mktemp -d)"
+          export NODALAB_RUST_APP_PATH="$RUNNER_TEMP/NODALAB Rust CPU.app"
+          cargo test --manifest-path desktop/Cargo.toml --locked pcb35
+          sh scripts/build_rust_macos.sh --distribution
+          bin="$NODALAB_RUST_APP_PATH/Contents/MacOS/nodalab-desktop"
+          for name in front35 back35 dog35; do
+            input="$NODALAB_TEST_OUTPUT/$name.kpcb"
+            "$bin" --pcb-drc "$input"
+            "$bin" --pcb-export gerber "$input" "$RUNNER_TEMP/$name.zip"
+            cmp "$NODALAB_TEST_OUTPUT/$name.zip" "$RUNNER_TEMP/$name.zip"
+          done
+          status=0
+          "$bin" --pcb-drc "$NODALAB_TEST_OUTPUT/conflict35.kpcb" || status=$?
+          test "$status" = 2

@@ -48,6 +48,7 @@ def package_notices(output):
         "Source and build scripts for NODALAB (base revision of this build)\n"
         f"{REPOSITORY}/tree/{revision}\n"
         f"{REPOSITORY}/archive/{revision}.tar.gz\n\n"
+        "The generic CMOS preview is part of the NODALAB engine (MIT).\n\n"
         "Sources for the versions of the bundled dependencies\n"
         + "\n".join(entries)
         + "\n\nSelect the source distribution on PyPI or the Qt source archive at the\n"

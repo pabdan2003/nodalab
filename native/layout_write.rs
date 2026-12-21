@@ -292,3 +292,36 @@ pub fn write(data: &[u8]) -> Result<Vec<u8>, ()> {
     record(&mut out, 4, 0, &[])?;
     Ok(out)
 }
+
+pub(crate) fn append_to_cell(
+    input: &[u8],
+    name: &str,
+    shapes: &[serde_json::Value],
+) -> Result<Vec<u8>, ()> {
+    let mut bytes = input;
+    let mut active = false;
+    while bytes.len() >= 4 {
+        let length = usize::from(u16::from_be_bytes([bytes[0], bytes[1]]));
+        if !(4..=bytes.len()).contains(&length) { return Err(()); }
+        match bytes[2] {
+            6 => {
+                let label = std::str::from_utf8(&bytes[4..length]).map_err(|_| ())?;
+                active = label.trim_end_matches('\0') == name;
+            }
+            7 if active => {
+                let shapes = shapes.iter().map(|v| serde_json::from_value(v.clone()))
+                    .collect::<Result<Vec<Shape>, _>>().map_err(|_| ())?;
+                if shapes.iter().any(|s| s.original.is_some() || s.reference.is_some()) {
+                    return Err(());
+                }
+                let mut output = input[..input.len() - bytes.len()].to_vec();
+                append(&mut output, &shapes)?;
+                output.extend_from_slice(bytes);
+                return Ok(output);
+            }
+            _ => {}
+        }
+        bytes = &bytes[length..];
+    }
+    Err(())
+}

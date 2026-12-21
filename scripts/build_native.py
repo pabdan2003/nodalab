@@ -14,12 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'nodalab' / 'engine')
+    parser.add_argument('--external-psp', action='store_true',
+                        help='Enable the local-only external characterization bridge')
     args = parser.parse_args()
 
     environment = os.environ.copy()
     cargo = environment.get('CARGO', 'cargo')
     command = [cargo, 'rustc', '--manifest-path', str(ROOT / 'native' / 'Cargo.toml'),
                '--locked', '--release', '--lib', '--message-format=json-render-diagnostics']
+    if args.external_psp:
+        command.extend(['--features', 'external-psp'])
     if sys.platform == 'darwin':
         environment.setdefault('MACOSX_DEPLOYMENT_TARGET', '12.0')
         command.extend(['--', '-C', 'link-arg=-Wl,-install_name,@rpath/libnodalab_engine.dylib'])

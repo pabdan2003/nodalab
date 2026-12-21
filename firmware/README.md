@@ -60,9 +60,9 @@ Offset  Bytes  Field
 - The receiver resynchronizes by scanning for `0xAA 0x55` after corrupted or
   incomplete data.
 
-The decoder is implemented in
-[`nodalab/engine/hw_stream.py`](../nodalab/engine/hw_stream.py). It converts each
-signed millivolt sample to volts with:
+The [Qt reader](../nodalab/engine/hw_stream.py) and the
+[Rust desktop reader](../desktop/src/panels/hardware/stream.rs) both convert
+signed millivolts to volts using the same formula.
 
 ```
 displayed_volts = gain × (raw_millivolts / 1000) + offset_volts
@@ -100,7 +100,7 @@ while True:
             pass
     struct.pack_into('<I', buf, 2, ts_us)
     sys.stdout.buffer.write(buf)
-    ts_us += BLOCK_N * DT_US
+    ts_us = (ts_us + BLOCK_N * DT_US) & 0xffffffff
 ```
 
 Save it as `main.py`, upload it to the board (for example,
@@ -115,8 +115,12 @@ depends on the MicroPython build and board; verify it with a known signal.
 4. Enter the gain and offset that match the analog front end.
 5. Connect. The oscilloscope then displays the incoming samples in real time.
 
-`pyserial` is optional. It is required for a physical serial port but not for
-the built-in mock device.
+The Qt desktop uses `pyserial` for physical ports. The Rust preview includes
+its own serial reader. It can acquire both channels with the schematic stopped.
+**Disconnect HW** returns that scope to the schematic. Closing the window
+releases the port. A saved project stores settings and never starts a connection
+by itself. Both versions expect the binary stream above, so generic USB or
+SCPI instruments need a compatible bridge.
 
 ## Troubleshooting
 

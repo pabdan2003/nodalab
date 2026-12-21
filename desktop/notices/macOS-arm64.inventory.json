@@ -1,0 +1,5039 @@
+{
+  "host": "aarch64-apple-darwin",
+  "os": "Darwin",
+  "packages": [
+    {
+      "name": "adler2",
+      "version": "2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "authors": [
+        "Jonas Schievink <jonasschievink@gmail.com>",
+        "oyvindln <oyvindln@users.noreply.github.com>"
+      ],
+      "repository": "https://github.com/oyvindln/adler2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "adler2-2.0.1/LICENSE-0BSD",
+        "adler2-2.0.1/LICENSE-APACHE",
+        "adler2-2.0.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "ahash",
+      "version": "0.8.17",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Tom Kaitchuck <Tom.Kaitchuck@gmail.com>"
+      ],
+      "repository": "https://github.com/tkaitchuck/ahash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "ahash-0.8.17/LICENSE-APACHE",
+        "ahash-0.8.17/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "allocator-api2",
+      "version": "0.2.22",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <zaq.dev@icloud.com>"
+      ],
+      "repository": "https://github.com/zakarumych/allocator-api2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "allocator-api2-0.2.22/LICENSE-APACHE",
+        "allocator-api2-0.2.22/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "approx",
+      "version": "0.5.1",
+      "license": "Apache-2.0",
+      "authors": [
+        "Brendan Zabarauskas <bjzaba@yahoo.com.au>"
+      ],
+      "repository": "https://github.com/brendanzab/approx",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "approx-0.5.1/LICENSE"
+      ]
+    },
+    {
+      "name": "arrayref",
+      "version": "0.3.9",
+      "license": "BSD-2-Clause",
+      "authors": [
+        "David Roundy <roundyd@physics.oregonstate.edu>"
+      ],
+      "repository": "https://github.com/droundy/arrayref",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-2-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "arrayref-0.3.9/LICENSE"
+      ]
+    },
+    {
+      "name": "arrayvec",
+      "version": "0.7.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "bluss"
+      ],
+      "repository": "https://github.com/bluss/arrayvec",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "arrayvec-0.7.9/LICENSE-APACHE",
+        "arrayvec-0.7.9/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "ash",
+      "version": "0.37.3+1.3.251",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Maik Klein <maikklein@googlemail.com>",
+        "Benjamin Saunders <ben.e.saunders@gmail.com>",
+        "Marijn Suijten <marijn@traverseresearch.nl>"
+      ],
+      "repository": "https://github.com/MaikKlein/ash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "ash-0.37.3+1.3.251/LICENSE-APACHE",
+        "ash-0.37.3+1.3.251/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "autocfg",
+      "version": "1.5.2",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "Josh Stone <cuviper@gmail.com>"
+      ],
+      "repository": "https://github.com/cuviper/autocfg",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "autocfg-1.5.2/LICENSE-APACHE",
+        "autocfg-1.5.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "base64",
+      "version": "0.22.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Marshall Pierce <marshall@mpierce.org>"
+      ],
+      "repository": "https://github.com/marshallpierce/rust-base64",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "base64-0.22.1/LICENSE-APACHE",
+        "base64-0.22.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "bit-set",
+      "version": "0.5.3",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Alexis Beingessner <a.beingessner@gmail.com>"
+      ],
+      "repository": "https://github.com/contain-rs/bit-set",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "bit-set-0.5.3/LICENSE-APACHE",
+        "bit-set-0.5.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "bit-vec",
+      "version": "0.6.3",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Alexis Beingessner <a.beingessner@gmail.com>"
+      ],
+      "repository": "https://github.com/contain-rs/bit-vec",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "bit-vec-0.6.3/LICENSE-APACHE",
+        "bit-vec-0.6.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "bitflags",
+      "version": "1.3.2",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/bitflags/bitflags",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "bitflags-1.3.2/LICENSE-APACHE",
+        "bitflags-1.3.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "bitflags",
+      "version": "2.13.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/bitflags/bitflags",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "dev/test",
+        "runtime candidate"
+      ],
+      "notices": [
+        "bitflags-2.13.2/LICENSE-APACHE",
+        "bitflags-2.13.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "block",
+      "version": "0.1.6",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon"
+      ],
+      "repository": "http://github.com/SSheldon/rust-block",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The release manifest declares MIT and credits Steven Sheldon. The available license text is from a related project; an exact version copyright notice remains to be verified.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt",
+          "license_declaration": "https://raw.githubusercontent.com/SSheldon/rust-block/642ea4a4a5853a21b55b05c34832a5f1bb1af61c/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "name": "block2",
+      "version": "0.5.1",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon",
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "block2",
+      "version": "0.6.2",
+      "license": "MIT",
+      "authors": [
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/b4167b582b2f75f9a1be75495c41b765344fd03c/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "by_address",
+      "version": "1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Matt Brubeck <mbrubeck@limpet.net>"
+      ],
+      "repository": "https://github.com/mbrubeck/by_address",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "by_address-1.2.1/LICENSE-APACHE",
+        "by_address-1.2.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [
+        "Lokathor <zefria@gmail.com>"
+      ],
+      "repository": "https://github.com/Lokathor/bytemuck",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "bytemuck-1.25.2/LICENSE-APACHE",
+        "bytemuck-1.25.2/LICENSE-MIT",
+        "bytemuck-1.25.2/LICENSE-ZLIB"
+      ]
+    },
+    {
+      "name": "bytemuck_derive",
+      "version": "1.12.1",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [
+        "Lokathor <zefria@gmail.com>"
+      ],
+      "repository": "https://github.com/Lokathor/bytemuck",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "bytemuck_derive-1.12.1/LICENSE-APACHE",
+        "bytemuck_derive-1.12.1/LICENSE-MIT",
+        "bytemuck_derive-1.12.1/LICENSE-ZLIB"
+      ]
+    },
+    {
+      "name": "byteorder",
+      "version": "1.5.1",
+      "license": "Unlicense OR MIT",
+      "authors": [
+        "Andrew Gallant <jamslam@gmail.com>"
+      ],
+      "repository": "https://github.com/BurntSushi/byteorder",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "byteorder-1.5.1/COPYING",
+        "byteorder-1.5.1/LICENSE-MIT",
+        "byteorder-1.5.1/UNLICENSE"
+      ]
+    },
+    {
+      "name": "bytes",
+      "version": "1.12.2",
+      "license": "MIT",
+      "authors": [
+        "Carl Lerche <me@carllerche.com>",
+        "Sean McArthur <sean@seanmonstar.com>"
+      ],
+      "repository": "https://github.com/tokio-rs/bytes",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "bytes-1.12.2/LICENSE"
+      ]
+    },
+    {
+      "name": "cc",
+      "version": "1.14.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/cc-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "cc-1.14.0/LICENSE-APACHE",
+        "cc-1.14.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "cfg-if",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/rust-lang/cfg-if",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "dev/test",
+        "runtime candidate"
+      ],
+      "notices": [
+        "cfg-if-1.0.5/LICENSE-APACHE",
+        "cfg-if-1.0.5/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "cfg_aliases",
+      "version": "0.1.1",
+      "license": "MIT",
+      "authors": [
+        "Zicklag <zicklag@katharostech.com>"
+      ],
+      "repository": "https://github.com/katharostech/cfg_aliases",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "cfg_aliases-0.1.1/LICENSE",
+        "cfg_aliases-0.1.1/NOTICES.md"
+      ]
+    },
+    {
+      "name": "cfg_aliases",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [
+        "Zicklag <zicklag@katharostech.com>"
+      ],
+      "repository": "https://github.com/katharostech/cfg_aliases",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build",
+        "dev/test"
+      ],
+      "notices": [
+        "cfg_aliases-0.2.2/LICENSE",
+        "cfg_aliases-0.2.2/NOTICES.md"
+      ]
+    },
+    {
+      "name": "clipboard_macos",
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector0193@gmail.com>"
+      ],
+      "repository": "https://github.com/hecrj/window_clipboard",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "clipboard_macos-0.1.1/LICENSE"
+      ]
+    },
+    {
+      "name": "clipper2-rust",
+      "version": "1.2.0",
+      "license": "BSL-1.0",
+      "authors": [
+        "Lars Brubaker <larsbrubaker@matterhackers.com>"
+      ],
+      "repository": "https://github.com/larsbrubaker/clipper2-rust",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSL-1.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "clipper2-rust-1.2.0/LICENSE"
+      ]
+    },
+    {
+      "name": "codespan-reporting",
+      "version": "0.11.1",
+      "license": "Apache-2.0",
+      "authors": [
+        "Brendan Zabarauskas <bjzaba@yahoo.com.au>"
+      ],
+      "repository": "https://github.com/brendanzab/codespan",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/codespan-reporting-0.11.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "codespan-reporting-0.11.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/brendanzab/codespan/fd389a13f5bb6d625b71e2e4694b26e127f393f9/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "color_quant",
+      "version": "1.1.0",
+      "license": "MIT",
+      "authors": [
+        "nwin <nwin@users.noreply.github.com>"
+      ],
+      "repository": "https://github.com/image-rs/color_quant.git",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "color_quant-1.1.0/LICENSE"
+      ]
+    },
+    {
+      "name": "core-foundation",
+      "version": "0.9.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/core-foundation-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "core-foundation-0.9.4/LICENSE-APACHE",
+        "core-foundation-0.9.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "core-foundation-sys",
+      "version": "0.8.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/core-foundation-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "core-foundation-sys-0.8.7/LICENSE-APACHE",
+        "core-foundation-sys-0.8.7/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "core-graphics",
+      "version": "0.23.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/core-foundation-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "core-graphics-0.23.2/COPYRIGHT",
+        "core-graphics-0.23.2/LICENSE-APACHE",
+        "core-graphics-0.23.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "core-graphics-types",
+      "version": "0.1.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/core-foundation-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "core-graphics-types-0.1.3/LICENSE-APACHE",
+        "core-graphics-types-0.1.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "cosmic-text",
+      "version": "0.12.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Jeremy Soller <jeremy@system76.com>"
+      ],
+      "repository": "https://github.com/pop-os/cosmic-text",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "cosmic-text-0.12.1/LICENSE-APACHE",
+        "cosmic-text-0.12.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "crc32fast",
+      "version": "1.5.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Sam Rijs <srijs@airpost.net>",
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/srijs/rust-crc32fast",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "crc32fast-1.5.6/LICENSE-APACHE",
+        "crc32fast-1.5.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "crossbeam-deque",
+      "version": "0.8.8",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/crossbeam-rs/crossbeam",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "crossbeam-deque-0.8.8/LICENSE-APACHE",
+        "crossbeam-deque-0.8.8/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "crossbeam-epoch",
+      "version": "0.9.21",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/crossbeam-rs/crossbeam",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "crossbeam-epoch-0.9.21/LICENSE-APACHE",
+        "crossbeam-epoch-0.9.21/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "crossbeam-utils",
+      "version": "0.8.23",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/crossbeam-rs/crossbeam",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "crossbeam-utils-0.8.23/LICENSE-APACHE",
+        "crossbeam-utils-0.8.23/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "cursor-icon",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "authors": [
+        "Kirill Chibisov <contact@kchibisov.com>"
+      ],
+      "repository": "https://github.com/rust-windowing/cursor-icon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "cursor-icon-1.2.0/LICENSE-APACHE",
+        "cursor-icon-1.2.0/LICENSE-MIT",
+        "cursor-icon-1.2.0/LICENSE-ZLIB"
+      ]
+    },
+    {
+      "name": "dispatch",
+      "version": "0.2.0",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon"
+      ],
+      "repository": "http://github.com/SSheldon/rust-dispatch",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The release manifest declares MIT and credits Steven Sheldon. The available license text is from a related project; an exact version copyright notice remains to be verified.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt",
+          "license_declaration": "https://raw.githubusercontent.com/SSheldon/rust-dispatch/82d6c7a5b75dc0c71c3f46f87bb6c16a476f7748/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "name": "dispatch2",
+      "version": "0.3.1",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [
+        "Mads Marquart <mads@marquart.dk>",
+        "Mary <mary@mary.zone>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/8852b424193ca41602281b3d7540d7c8ed51e49a/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "dpi",
+      "version": "0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "authors": [],
+      "repository": "https://github.com/rust-windowing/winit",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0 AND MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "dpi-0.1.2/LICENSE",
+        "dpi-0.1.2/LICENSE-LIBM-MIT"
+      ]
+    },
+    {
+      "name": "dyn-stack",
+      "version": "0.13.2",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://codeberg.org/sarah-quinones/dyn-stack",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "dyn-stack-0.13.2/LICENSE"
+      ]
+    },
+    {
+      "name": "dyn-stack-macros",
+      "version": "0.1.3",
+      "license": "MIT",
+      "authors": [
+        "sarah qui\u00f1ones<sarah@veganb.tw>"
+      ],
+      "repository": "https://github.com/kitegi/dynstack/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "dyn-stack-macros-0.1.3/LICENSE"
+      ]
+    },
+    {
+      "name": "either",
+      "version": "1.19.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rayon-rs/either",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "either-1.19.0/LICENSE-APACHE",
+        "either-1.19.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "enum-as-inner",
+      "version": "0.6.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Benjamin Fry <benjaminfry@me.com>"
+      ],
+      "repository": "https://github.com/bluejekyll/enum-as-inner",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "enum-as-inner-0.6.1/LICENSE-APACHE",
+        "enum-as-inner-0.6.1/LICENSE-MIT",
+        "enum-as-inner-0.6.1/copyright.txt"
+      ]
+    },
+    {
+      "name": "equator",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/equator/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/equator-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "equator-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/equator/9d4107bdd6a75598aed4a60fe46200c9e9f4e653/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "equator",
+      "version": "0.6.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/equator/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "equator-0.6.0/LICENSE"
+      ]
+    },
+    {
+      "name": "equator-macro",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/equator/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "upstream/equator-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "equator-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/equator/c9061f3da9a7cc53b0d388f26ab6bb95422823c3/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "equator-macro",
+      "version": "0.6.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/equator/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "equator-macro-0.6.0/LICENSE"
+      ]
+    },
+    {
+      "name": "equivalent",
+      "version": "1.0.3",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/indexmap-rs/equivalent",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "equivalent-1.0.3/LICENSE-APACHE",
+        "equivalent-1.0.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "errno",
+      "version": "0.3.15",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Chris Wong <lambda.fairy@gmail.com>",
+        "Dan Gohman <dev@sunfishcode.online>"
+      ],
+      "repository": "https://github.com/lambda-fairy/rust-errno",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "errno-0.3.15/LICENSE-APACHE",
+        "errno-0.3.15/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "etagere",
+      "version": "0.2.15",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/etagere",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "etagere-0.2.15/LICENSE-APACHE",
+        "etagere-0.2.15/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "euclid",
+      "version": "0.22.14",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/euclid",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "euclid-0.22.14/COPYRIGHT",
+        "euclid-0.22.14/LICENSE-APACHE",
+        "euclid-0.22.14/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "faer",
+      "version": "0.24.4",
+      "license": "MIT",
+      "authors": [
+        "sarah qui\u00f1ones <sarah@veganb.tw>"
+      ],
+      "repository": "https://codeberg.org/sarah-quinones/faer",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "faer-0.24.4/COPYING.EIGEN.MPL2",
+        "faer-0.24.4/COPYING.LAPACK.BSD",
+        "faer-0.24.4/COPYING.SUITE_SPARSE.AMD.BSD",
+        "faer-0.24.4/COPYING.SUITE_SPARSE.COLAMD.BSD"
+      ]
+    },
+    {
+      "name": "faer-traits",
+      "version": "0.24.0",
+      "license": "MIT",
+      "authors": [
+        "sarah qui\u00f1ones <sarah@veganb.tw>"
+      ],
+      "repository": "https://codeberg.org/sarah-quinones/faer",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/faer-traits-0.24.0-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "faer-traits-0.24.0-LICENSE.txt",
+          "source": "https://codeberg.org/sarah-quinones/faer/raw/commit/8dfcceee8eb3d81231366acc9d3f157ac5e7057a/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "fastrand",
+      "version": "2.5.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "Stjepan Glavina <stjepang@gmail.com>"
+      ],
+      "repository": "https://github.com/smol-rs/fastrand",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "fastrand-2.5.0/LICENSE-APACHE",
+        "fastrand-2.5.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "fdeflate",
+      "version": "0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The image-rs Developers"
+      ],
+      "repository": "https://github.com/image-rs/fdeflate",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "fdeflate-0.3.7/LICENSE-APACHE",
+        "fdeflate-0.3.7/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "find-msvc-tools",
+      "version": "0.1.18",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/cc-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "find-msvc-tools-0.1.18/LICENSE-APACHE",
+        "find-msvc-tools-0.1.18/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "flate2",
+      "version": "1.1.11",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>",
+        "Josh Triplett <josh@joshtriplett.org>"
+      ],
+      "repository": "https://github.com/rust-lang/flate2-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "flate2-1.1.11/LICENSE-APACHE",
+        "flate2-1.1.11/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "float_next_after",
+      "version": "1.0.0",
+      "license": "MIT",
+      "authors": [
+        "Bronson Brown-deVost <bronsonbdevost@gmail.com>"
+      ],
+      "repository": "https://gitlab.com/bronsonbdevost/next_afterf",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "float_next_after-1.0.0/LICENSE"
+      ]
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "license": "Zlib",
+      "authors": [
+        "Orson Peters <orsonpeters@gmail.com>"
+      ],
+      "repository": "https://github.com/orlp/foldhash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Zlib",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "foldhash-0.2.0/LICENSE"
+      ]
+    },
+    {
+      "name": "font-types",
+      "version": "0.7.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/googlefonts/fontations",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "font-types-0.7.3/LICENSE-APACHE",
+        "font-types-0.7.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "fontdb",
+      "version": "0.16.2",
+      "license": "MIT",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/fontdb",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "fontdb-0.16.2/LICENSE"
+      ]
+    },
+    {
+      "name": "foreign-types",
+      "version": "0.5.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Steven Fackler <sfackler@gmail.com>"
+      ],
+      "repository": "https://github.com/sfackler/foreign-types",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "foreign-types-0.5.0/LICENSE-APACHE",
+        "foreign-types-0.5.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "foreign-types-macros",
+      "version": "0.2.4",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Steven Fackler <sfackler@gmail.com>"
+      ],
+      "repository": "https://github.com/sfackler/foreign-types",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "foreign-types-macros-0.2.4/LICENSE-APACHE",
+        "foreign-types-macros-0.2.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "foreign-types-shared",
+      "version": "0.3.1",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Steven Fackler <sfackler@gmail.com>"
+      ],
+      "repository": "https://github.com/sfackler/foreign-types",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "foreign-types-shared-0.3.1/LICENSE-APACHE",
+        "foreign-types-shared-0.3.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-0.3.34/LICENSE-APACHE",
+        "futures-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-channel",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-channel-0.3.34/LICENSE-APACHE",
+        "futures-channel-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-core",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-core-0.3.34/LICENSE-APACHE",
+        "futures-core-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-executor",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-executor-0.3.34/LICENSE-APACHE",
+        "futures-executor-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-io",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-io-0.3.34/LICENSE-APACHE",
+        "futures-io-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-macro",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "futures-macro-0.3.34/LICENSE-APACHE",
+        "futures-macro-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-sink",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-sink-0.3.34/LICENSE-APACHE",
+        "futures-sink-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-task",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-task-0.3.34/LICENSE-APACHE",
+        "futures-task-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "futures-util",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/futures-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "futures-util-0.3.34/LICENSE-APACHE",
+        "futures-util-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "gemm",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-c32",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-c32-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-c64",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-c64-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-common",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-common-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-f16",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-f16-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-f32",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-f32-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "gemm-f64",
+      "version": "0.19.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "gemm-f64-0.19.0/LICENSE"
+      ]
+    },
+    {
+      "name": "generativity",
+      "version": "1.2.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/CAD97/generativity",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "generativity-1.2.1/LICENSE-APACHE",
+        "generativity-1.2.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "getrandom",
+      "version": "0.4.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rand Project Developers"
+      ],
+      "repository": "https://github.com/rust-random/getrandom",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "getrandom-0.4.4/LICENSE-APACHE",
+        "getrandom-0.4.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "glam",
+      "version": "0.25.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Cameron Hart <cameron.hart@gmail.com>"
+      ],
+      "repository": "https://github.com/bitshifter/glam-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "glam-0.25.0/LICENSE-APACHE",
+        "glam-0.25.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "glow",
+      "version": "0.13.1",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "authors": [
+        "Joshua Groves <josh@joshgroves.com>",
+        "Dzmitry Malyshau <kvarkus@gmail.com>"
+      ],
+      "repository": "https://github.com/grovesNL/glow",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "glow-0.13.1/LICENSE-APACHE",
+        "glow-0.13.1/LICENSE-MIT",
+        "glow-0.13.1/LICENSE-ZLIB"
+      ]
+    },
+    {
+      "name": "gpu-alloc",
+      "version": "0.6.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <roman@barykin.me>"
+      ],
+      "repository": "https://github.com/zakarumych/gpu-alloc",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/gpu-alloc-0.6.2-APACHE.txt",
+        "upstream/gpu-alloc-0.6.2-COPYING.txt",
+        "upstream/gpu-alloc-0.6.2-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "gpu-alloc-0.6.2-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/license/APACHE"
+        },
+        {
+          "file": "gpu-alloc-0.6.2-COPYING.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/COPYING"
+        },
+        {
+          "file": "gpu-alloc-0.6.2-MIT.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/license/MIT"
+        }
+      ]
+    },
+    {
+      "name": "gpu-alloc-types",
+      "version": "0.3.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <roman@barykin.me>"
+      ],
+      "repository": "https://github.com/zakarumych/gpu-alloc",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/gpu-alloc-0.6.2-COPYING.txt",
+        "upstream/gpu-alloc-0.6.2-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "gpu-alloc-0.6.2-COPYING.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/7ddd1fe576fcfc503347eb97e476a47581479f22/COPYING"
+        },
+        {
+          "file": "gpu-alloc-0.6.2-MIT.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-alloc/61020bdcb4eb04fca6bbf748aeb9570e859236e0/license/MIT"
+        }
+      ]
+    },
+    {
+      "name": "gpu-descriptor",
+      "version": "0.2.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <zakarumych@ya.ru>"
+      ],
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/gpu-descriptor-0.2.4-APACHE.txt",
+        "upstream/gpu-descriptor-0.2.4-COPYING.txt",
+        "upstream/gpu-descriptor-0.2.4-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "gpu-descriptor-0.2.4-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/APACHE"
+        },
+        {
+          "file": "gpu-descriptor-0.2.4-COPYING.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/COPYING"
+        },
+        {
+          "file": "gpu-descriptor-0.2.4-MIT.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/MIT"
+        }
+      ]
+    },
+    {
+      "name": "gpu-descriptor-types",
+      "version": "0.1.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Zakarum <zakarumych@ya.ru>"
+      ],
+      "repository": "https://github.com/zakarumych/gpu-descriptor",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/gpu-descriptor-0.2.4-APACHE.txt",
+        "upstream/gpu-descriptor-0.2.4-COPYING.txt",
+        "upstream/gpu-descriptor-0.2.4-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "gpu-descriptor-0.2.4-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/APACHE"
+        },
+        {
+          "file": "gpu-descriptor-0.2.4-COPYING.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/COPYING"
+        },
+        {
+          "file": "gpu-descriptor-0.2.4-MIT.txt",
+          "source": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/706689f8be1621bd1bc6da363fca43aa1df11f8c/license/MIT"
+        }
+      ]
+    },
+    {
+      "name": "guillotiere",
+      "version": "0.6.2",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/guillotiere",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "guillotiere-0.6.2/LICENSE"
+      ]
+    },
+    {
+      "name": "half",
+      "version": "2.7.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Kathryn Long <squeeself@gmail.com>"
+      ],
+      "repository": "https://github.com/VoidStarKat/half-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "half-2.7.1/LICENSE-APACHE",
+        "half-2.7.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.14.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Amanieu d'Antras <amanieu@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "hashbrown-0.14.5/LICENSE-APACHE",
+        "hashbrown-0.14.5/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/hashbrown",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "hashbrown-0.17.2/LICENSE-APACHE",
+        "hashbrown-0.17.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "heck",
+      "version": "0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/withoutboats/heck",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "heck-0.5.0/LICENSE-APACHE",
+        "heck-0.5.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "hexf-parse",
+      "version": "0.2.1",
+      "license": "CC0-1.0",
+      "authors": [
+        "Kang Seonghoon <public+rust@mearie.org>"
+      ],
+      "repository": "https://github.com/lifthrasiir/hexf",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "CC0-1.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/hexf-parse-0.2.1-CC0-1.0.txt"
+      ],
+      "upstream": [
+        {
+          "file": "hexf-parse-0.2.1-CC0-1.0.txt",
+          "source": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+          "license_declaration": "https://raw.githubusercontent.com/lifthrasiir/hexf/4225763d744183d720f575ae96d04161b4d08ea0/parse/Cargo.toml",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+          "notes": "Exact crate original Cargo.toml and src/lib.rs match this upstream revision; it declares CC0-1.0 and credits Kang Seonghoon."
+        }
+      ]
+    },
+    {
+      "name": "iced",
+      "version": "0.13.1",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "iced-0.13.1/LICENSE"
+      ]
+    },
+    {
+      "name": "iced_core",
+      "version": "0.13.2",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/7ea4da55b7715fd100af73caab6d239691d37977/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_futures",
+      "version": "0.13.2",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/b1c13e285ee6009a3c547ffb12038b0ca91c4d35/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_glyphon",
+      "version": "0.6.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "authors": [],
+      "repository": "https://github.com/hecrj/glyphon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "iced_glyphon-0.6.0/LICENSE-APACHE",
+        "iced_glyphon-0.6.0/LICENSE-MIT",
+        "iced_glyphon-0.6.0/LICENSE-ZLIB"
+      ]
+    },
+    {
+      "name": "iced_graphics",
+      "version": "0.13.0",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": null,
+      "local_patch": "desktop/vendor/iced_graphics-0.13.0/NODALAB-PATCH.md",
+      "upstream_revision": "9458967963411b04dd8d41aa06b6349fbeb7a1f6",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "iced_graphics-0.13.0/LICENSE"
+      ]
+    },
+    {
+      "name": "iced_renderer",
+      "version": "0.13.0",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/9458967963411b04dd8d41aa06b6349fbeb7a1f6/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_runtime",
+      "version": "0.13.2",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/b1c13e285ee6009a3c547ffb12038b0ca91c4d35/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_tiny_skia",
+      "version": "0.13.0",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/9458967963411b04dd8d41aa06b6349fbeb7a1f6/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_wgpu",
+      "version": "0.13.5",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/78f82b7fcfadf0e3f246db484cacb5eeb011ed59/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_widget",
+      "version": "0.13.4",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/dc38af122ea8ecf0f53622e8bfc220b728839117/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "iced_winit",
+      "version": "0.13.0",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector@hecrj.dev>"
+      ],
+      "repository": "https://github.com/iced-rs/iced",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/iced_core-0.13.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "iced_core-0.13.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/iced-rs/iced/9458967963411b04dd8d41aa06b6349fbeb7a1f6/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "version": "0.24.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The image-rs Developers"
+      ],
+      "repository": "https://github.com/image-rs/image",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "image-0.24.9/LICENSE-APACHE",
+        "image-0.24.9/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "indexmap",
+      "version": "2.15.0",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/indexmap-rs/indexmap",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "indexmap-2.15.0/LICENSE-APACHE",
+        "indexmap-2.15.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/itoa",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "itoa-1.0.19/LICENSE-APACHE",
+        "itoa-1.0.19/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "jobserver",
+      "version": "0.1.35",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/rust-lang/jobserver-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "jobserver-0.1.35/LICENSE-APACHE",
+        "jobserver-0.1.35/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "kamadak-exif",
+      "version": "0.5.5",
+      "license": "BSD-2-Clause",
+      "authors": [
+        "KAMADA Ken'ichi <kamada@nanohz.org>"
+      ],
+      "repository": "https://github.com/kamadak/exif-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-2-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/kamadak-exif-0.5.5.txt"
+      ],
+      "upstream": [
+        {
+          "file": "kamadak-exif-0.5.5.txt",
+          "notes": "Copyright and license header from src/lib.rs in the Cargo package.",
+          "source": "https://docs.rs/crate/kamadak-exif/0.5.5/source/src/lib.rs"
+        }
+      ]
+    },
+    {
+      "name": "khronos-egl",
+      "version": "6.0.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Timoth\u00e9e Haudebourg <author@haudebourg.net>",
+        "Sean Kerr <sean@metatomic.io>"
+      ],
+      "repository": "https://github.com/timothee-haudebourg/khronos-egl",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "khronos-egl-6.0.0/LICENSE-APACHE",
+        "khronos-egl-6.0.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "kurbo",
+      "version": "0.10.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Raph Levien <raph.levien@gmail.com>"
+      ],
+      "repository": "https://github.com/linebender/kurbo",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "kurbo-0.10.4/LICENSE-APACHE",
+        "kurbo-0.10.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "libc",
+      "version": "0.2.191",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-lang/libc",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build",
+        "dev/test",
+        "runtime candidate"
+      ],
+      "notices": [
+        "libc-0.2.191/LICENSE-APACHE",
+        "libc-0.2.191/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "libloading",
+      "version": "0.7.4",
+      "license": "ISC",
+      "authors": [
+        "Simonas Kazlauskas <libloading@kazlauskas.me>"
+      ],
+      "repository": "https://github.com/nagisa/rust_libloading/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "ISC",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "libloading-0.7.4/LICENSE"
+      ]
+    },
+    {
+      "name": "libloading",
+      "version": "0.8.9",
+      "license": "ISC",
+      "authors": [
+        "Simonas Kazlauskas <libloading@kazlauskas.me>"
+      ],
+      "repository": "https://github.com/nagisa/rust_libloading/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "ISC",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "libloading-0.8.9/LICENSE"
+      ]
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "license": "MIT",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>",
+        "Amanieu d'Antras <amanieu@gmail.com>",
+        "Jorge Aparicio <japaricious@gmail.com>",
+        "Trevor Gross <tg@trevorgross.com>"
+      ],
+      "repository": "https://github.com/rust-lang/compiler-builtins",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "libm-0.2.16/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "lock_api",
+      "version": "0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Amanieu d'Antras <amanieu@gmail.com>"
+      ],
+      "repository": "https://github.com/Amanieu/parking_lot",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "lock_api-0.4.14/LICENSE-APACHE",
+        "lock_api-0.4.14/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "log",
+      "version": "0.4.35",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-lang/log",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "log-0.4.35/LICENSE-APACHE",
+        "log-0.4.35/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "lru",
+      "version": "0.12.5",
+      "license": "MIT",
+      "authors": [
+        "Jerome Froelich <jeromefroelic@hotmail.com>"
+      ],
+      "repository": "https://github.com/jeromefroe/lru-rs.git",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "lru-0.12.5/LICENSE"
+      ]
+    },
+    {
+      "name": "lyon",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/lyon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/lyon-1.0.19-LICENSE-APACHE.txt",
+        "upstream/lyon-1.0.19-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "lyon-1.0.19-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE"
+        },
+        {
+          "file": "lyon-1.0.19-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "lyon_algorithms",
+      "version": "1.0.22",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/lyon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/lyon-1.0.19-LICENSE-APACHE.txt",
+        "upstream/lyon-1.0.19-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "lyon-1.0.19-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+        },
+        {
+          "file": "lyon-1.0.19-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "lyon_geom",
+      "version": "1.0.20",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/lyon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/lyon-1.0.19-LICENSE-APACHE.txt",
+        "upstream/lyon-1.0.19-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "lyon-1.0.19-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+        },
+        {
+          "file": "lyon-1.0.19-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "lyon_path",
+      "version": "1.0.19",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/lyon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/lyon-1.0.19-LICENSE-APACHE.txt",
+        "upstream/lyon-1.0.19-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "lyon-1.0.19-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE"
+        },
+        {
+          "file": "lyon-1.0.19-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "lyon_tessellation",
+      "version": "1.0.23",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/lyon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/lyon-1.0.19-LICENSE-APACHE.txt",
+        "upstream/lyon-1.0.19-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "lyon-1.0.19-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-APACHE"
+        },
+        {
+          "file": "lyon-1.0.19-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/nical/lyon/db98d26a1a90076a7a894262dcb51117eef643c8/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "malloc_buf",
+      "version": "0.0.6",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon"
+      ],
+      "repository": "https://github.com/SSheldon/malloc_buf",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/malloc_buf-0.0.6-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "malloc_buf-0.0.6-LICENSE.txt",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/SSheldon/malloc_buf/d9a3e539642bd90e07df458d226b19cdfa606863/LICENSE",
+          "license_declaration": "https://raw.githubusercontent.com/SSheldon/malloc_buf/a7811e5f4c6f9685dd57ad9bfe34e9bf6b0ba4f9/Cargo.toml",
+          "notes": "Exact 0.0.6 tag source matches Cargo and declares MIT. The separate license file is from a later repository revision, not 0.0.6."
+        }
+      ]
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.4",
+      "license": "Unlicense OR MIT",
+      "authors": [
+        "Andrew Gallant <jamslam@gmail.com>",
+        "bluss"
+      ],
+      "repository": "https://github.com/BurntSushi/memchr",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "memchr-2.8.4/COPYING",
+        "memchr-2.8.4/LICENSE-MIT",
+        "memchr-2.8.4/UNLICENSE"
+      ]
+    },
+    {
+      "name": "memmap2",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Dan Burkert <dan@danburkert.com>",
+        "Yevhenii Reizner <razrfalcon@gmail.com>",
+        "The Contributors"
+      ],
+      "repository": "https://github.com/RazrFalcon/memmap2-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "memmap2-0.9.12/LICENSE-APACHE",
+        "memmap2-0.9.12/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "metal",
+      "version": "0.27.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/metal-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "metal-0.27.0/LICENSE-APACHE",
+        "metal-0.27.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.8.9",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "authors": [
+        "Frommi <daniil.liferenko@gmail.com>",
+        "oyvindln <oyvindln@users.noreply.github.com>",
+        "Rich Geldreich richgel99@gmail.com"
+      ],
+      "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "miniz_oxide-0.8.9/LICENSE",
+        "miniz_oxide-0.8.9/LICENSE-APACHE.md",
+        "miniz_oxide-0.8.9/LICENSE-MIT.md",
+        "miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+      ]
+    },
+    {
+      "name": "miniz_oxide",
+      "version": "0.9.1",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "authors": [
+        "Frommi <daniil.liferenko@gmail.com>",
+        "oyvindln <oyvindln@users.noreply.github.com>",
+        "Rich Geldreich richgel99@gmail.com"
+      ],
+      "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "miniz_oxide-0.9.1/LICENSE",
+        "miniz_oxide-0.9.1/LICENSE-APACHE.md",
+        "miniz_oxide-0.9.1/LICENSE-MIT.md",
+        "miniz_oxide-0.9.1/LICENSE-ZLIB.md"
+      ]
+    },
+    {
+      "name": "mutate_once",
+      "version": "0.1.2",
+      "license": "BSD-2-Clause",
+      "authors": [
+        "KAMADA Ken'ichi <kamada@nanohz.org>"
+      ],
+      "repository": "https://github.com/kamadak/mutate_once-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-2-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "mutate_once-0.1.2/LICENSE"
+      ]
+    },
+    {
+      "name": "naga",
+      "version": "0.19.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/wgpu/tree/trunk/naga",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/naga-0.19.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "naga-0.19.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/gfx-rs/wgpu/61d779d4d67111bcf34f4b3b8b59e0d2dc6147f4/LICENSE.MIT"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/806b012a6f5ee0615042bf64675180fb97ff2ccc/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-c32",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-c64",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-codegen",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-core",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-f32",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nano-gemm-f64",
+      "version": "0.2.1",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/nano-gemm/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/nano-gemm-0.2.2-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "nano-gemm-0.2.2-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-ek/nano-gemm/d5f1cd77f0af31fb90aa0d128a76e2366c5dabc7/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "nix",
+      "version": "0.29.0",
+      "license": "MIT",
+      "authors": [
+        "The nix-rust Project Developers"
+      ],
+      "repository": "https://github.com/nix-rust/nix",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "dev/test"
+      ],
+      "notices": [
+        "nix-0.29.0/LICENSE"
+      ]
+    },
+    {
+      "name": "num-complex",
+      "version": "0.4.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-complex",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "num-complex-0.4.6/LICENSE-APACHE",
+        "num-complex-0.4.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-num/num-traits",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "num-traits-0.2.19/LICENSE-APACHE",
+        "num-traits-0.2.19/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "objc",
+      "version": "0.2.7",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon"
+      ],
+      "repository": "http://github.com/SSheldon/rust-objc",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "objc-0.2.7/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "objc-sys",
+      "version": "0.3.5",
+      "license": "MIT",
+      "authors": [
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2",
+      "version": "0.5.3",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon",
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/5237cbf081d04ef75a1f6a207b4018e7c1ae7438/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2",
+      "version": "0.6.5",
+      "license": "MIT",
+      "authors": [
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/d7d2fa23ceaa5e6096c923b081040e5d81b3b9df/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-app-kit",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-app-kit",
+      "version": "0.3.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-core-data",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-core-foundation",
+      "version": "0.3.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-core-graphics",
+      "version": "0.3.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-core-image",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-encode",
+      "version": "4.1.0",
+      "license": "MIT",
+      "authors": [
+        "Mads Marquart <mads@marquart.dk>"
+      ],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/8d214f5477365ffcbcbb7de058c86ed9a518efb7/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-foundation",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-foundation",
+      "version": "0.3.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-io-surface",
+      "version": "0.3.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-metal",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-quartz-core",
+      "version": "0.2.2",
+      "license": "MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/e282618be4c3a3b9542957e0c8540e9588472ce8/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc2-quartz-core",
+      "version": "0.3.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/madsmtm/objc2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.6.2-LICENSE.md.txt",
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.6.2-LICENSE.md.txt",
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/7b1abfd750a2cacaea71d6a56ecfb83cb7de560b/LICENSE.md",
+          "sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54"
+        },
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The pinned workspace LICENSE.md is retained and this related historical MIT text is provisional. Complete attribution for this version and review the upstream Apple SDK derivation notice.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "objc_exception",
+      "version": "0.1.2",
+      "license": "MIT",
+      "authors": [
+        "Steven Sheldon"
+      ],
+      "repository": "http://github.com/SSheldon/rust-objc-exception",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/block2-0.5.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "block2-0.5.1-LICENSE.txt",
+          "notes": "The release manifest declares MIT and credits Steven Sheldon. The available license text is from a related project; an exact version copyright notice remains to be verified.",
+          "review": true,
+          "source": "https://raw.githubusercontent.com/madsmtm/objc2/4fc083f1c6d6784577e38b0ee8dbd344481e2fd2/LICENSE.txt",
+          "license_declaration": "https://raw.githubusercontent.com/SSheldon/rust-objc-exception/c86ad3a52984461fc5c63980d12e8ceed847854c/Cargo.toml"
+        }
+      ]
+    },
+    {
+      "name": "once_cell",
+      "version": "1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Aleksey Kladov <aleksey.kladov@gmail.com>"
+      ],
+      "repository": "https://github.com/matklad/once_cell",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "once_cell-1.21.4/LICENSE-APACHE",
+        "once_cell-1.21.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "palette",
+      "version": "0.7.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erik Hedvall <hello@erikhedvall.nu>"
+      ],
+      "repository": "https://github.com/Ogeon/palette",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "palette-0.7.7/LICENSE-APACHE",
+        "palette-0.7.7/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "palette_derive",
+      "version": "0.7.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erik Hedvall <hello@erikhedvall.nu>"
+      ],
+      "repository": "https://github.com/Ogeon/palette",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "palette_derive-0.7.7/LICENSE-APACHE",
+        "palette_derive-0.7.7/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "palette_math",
+      "version": "0.7.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erik Hedvall <hello@erikhedvall.nu>"
+      ],
+      "repository": "https://github.com/Ogeon/palette",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "palette_math-0.7.7/LICENSE-APACHE",
+        "palette_math-0.7.7/LICENSE_MIT"
+      ]
+    },
+    {
+      "name": "parking_lot",
+      "version": "0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Amanieu d'Antras <amanieu@gmail.com>"
+      ],
+      "repository": "https://github.com/Amanieu/parking_lot",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "parking_lot-0.12.5/LICENSE-APACHE",
+        "parking_lot-0.12.5/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "parking_lot_core",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Amanieu d'Antras <amanieu@gmail.com>"
+      ],
+      "repository": "https://github.com/Amanieu/parking_lot",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "parking_lot_core-0.9.12/LICENSE-APACHE",
+        "parking_lot_core-0.9.12/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "paste",
+      "version": "1.0.15",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/paste",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "paste-1.0.15/LICENSE-APACHE",
+        "paste-1.0.15/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "phf",
+      "version": "0.13.1",
+      "license": "MIT",
+      "authors": [
+        "Steven Fackler <sfackler@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-phf/rust-phf",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "phf-0.13.1/LICENSE"
+      ]
+    },
+    {
+      "name": "phf_shared",
+      "version": "0.13.1",
+      "license": "MIT",
+      "authors": [
+        "Steven Fackler <sfackler@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-phf/rust-phf",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "phf_shared-0.13.1/LICENSE"
+      ]
+    },
+    {
+      "name": "pin-project-lite",
+      "version": "0.2.19",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/taiki-e/pin-project-lite",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "pin-project-lite-0.2.19/LICENSE-APACHE",
+        "pin-project-lite-0.2.19/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "pkg-config",
+      "version": "0.3.34",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/rust-lang/pkg-config-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "pkg-config-0.3.34/LICENSE-APACHE",
+        "pkg-config-0.3.34/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "png",
+      "version": "0.17.16",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The image-rs Developers"
+      ],
+      "repository": "https://github.com/image-rs/image-png",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "png-0.17.16/LICENSE-APACHE",
+        "png-0.17.16/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>",
+        "Alex Crichton <alex@alexcrichton.com>"
+      ],
+      "repository": "https://github.com/dtolnay/proc-macro2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "proc-macro2-1.0.107/LICENSE-APACHE",
+        "proc-macro2-1.0.107/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "profiling",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Philip Degarmo <aclysma@gmail.com>"
+      ],
+      "repository": "https://github.com/aclysma/profiling",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/profiling-1.0.18-LICENSE-APACHE.txt",
+        "upstream/profiling-1.0.18-LICENSE-MIT.txt"
+      ],
+      "upstream": [
+        {
+          "file": "profiling-1.0.18-LICENSE-APACHE.txt",
+          "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-APACHE"
+        },
+        {
+          "file": "profiling-1.0.18-LICENSE-MIT.txt",
+          "source": "https://raw.githubusercontent.com/aclysma/profiling/8271551172eb6fa4cba47369aedd93790c623df9/LICENSE-MIT"
+        }
+      ]
+    },
+    {
+      "name": "pulp",
+      "version": "0.22.3",
+      "license": "MIT",
+      "authors": [
+        "sarah qui\u00f1ones <sarah@veganb.tw>"
+      ],
+      "repository": "https://github.com/sarah-quinones/pulp/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "pulp-0.22.3/LICENSE"
+      ]
+    },
+    {
+      "name": "pulp-wasm-simd-flag",
+      "version": "0.1.1",
+      "license": "MIT",
+      "authors": [
+        "sarah qui\u00f1ones <sarah@veganb.tw>"
+      ],
+      "repository": "https://github.com/sarah-quinones/pulp/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/pulp-wasm-simd-flag-0.1.1-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "pulp-wasm-simd-flag-0.1.1-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/sarah-quinones/pulp/5eb07fd7b68edf0a5e19f71737d315f72a510295/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "qd",
+      "version": "0.8.0",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-quinones/qd/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "qd-0.8.0/LICENSE"
+      ]
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/quote",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "quote-1.0.47/LICENSE-APACHE",
+        "quote-1.0.47/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rangemap",
+      "version": "1.9.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Jeff Parsons <jeff@parsons.io>"
+      ],
+      "repository": "https://github.com/jeffparsons/rangemap",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rangemap-1.9.0/LICENSE-APACHE",
+        "rangemap-1.9.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "raw-cpuid",
+      "version": "11.6.0",
+      "license": "MIT",
+      "authors": [
+        "Gerd Zellweger <mail@gerdzellweger.com>"
+      ],
+      "repository": "https://github.com/gz/rust-cpuid",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "raw-cpuid-11.6.0/LICENSE.md"
+      ]
+    },
+    {
+      "name": "raw-window-handle",
+      "version": "0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "authors": [
+        "Osspial <osspial@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-windowing/raw-window-handle",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "raw-window-handle-0.6.2/LICENSE-APACHE.md",
+        "raw-window-handle-0.6.2/LICENSE-MIT.md",
+        "raw-window-handle-0.6.2/LICENSE-ZLIB.md"
+      ]
+    },
+    {
+      "name": "rayon",
+      "version": "1.12.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rayon-rs/rayon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rayon-1.12.0/LICENSE-APACHE",
+        "rayon-1.12.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rayon-core",
+      "version": "1.13.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rayon-rs/rayon",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rayon-core-1.13.0/LICENSE-APACHE",
+        "rayon-core-1.13.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "read-fonts",
+      "version": "0.22.7",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/googlefonts/fontations",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "read-fonts-0.22.7/LICENSE-APACHE",
+        "read-fonts-0.22.7/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "reborrow",
+      "version": "0.5.5",
+      "license": "MIT",
+      "authors": [
+        "sarah <>"
+      ],
+      "repository": "https://github.com/sarah-ek/reborrow/",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "reborrow-0.5.5/LICENSE"
+      ]
+    },
+    {
+      "name": "renderdoc-sys",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Eyal Kalderon <ebkalderon@gmail.com>"
+      ],
+      "repository": "https://github.com/ebkalderon/renderdoc-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "renderdoc-sys-1.1.0/LICENSE-APACHE",
+        "renderdoc-sys-1.1.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rfd",
+      "version": "0.15.4",
+      "license": "MIT",
+      "authors": [
+        "Poly <marynczak.bartlomiej@gmail.com>"
+      ],
+      "repository": "https://github.com/PolyMeilex/rfd",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rfd-0.15.4/LICENSE"
+      ]
+    },
+    {
+      "name": "rustc-hash",
+      "version": "1.1.0",
+      "license": "Apache-2.0/MIT",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-lang-nursery/rustc-hash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rustc-hash-1.1.0/LICENSE-APACHE",
+        "rustc-hash-1.1.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rustc-hash",
+      "version": "2.1.4",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "The Rust Project Developers"
+      ],
+      "repository": "https://github.com/rust-lang/rustc-hash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rustc-hash-2.1.4/LICENSE-APACHE",
+        "rustc-hash-2.1.4/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rustix",
+      "version": "1.1.6",
+      "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+      "authors": [
+        "Dan Gohman <dev@sunfishcode.online>",
+        "Jakub Konka <kubkon@jakubkonka.com>"
+      ],
+      "repository": "https://github.com/bytecodealliance/rustix",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rustix-1.1.6/COPYRIGHT",
+        "rustix-1.1.6/LICENSE-APACHE",
+        "rustix-1.1.6/LICENSE-Apache-2.0_WITH_LLVM-exception",
+        "rustix-1.1.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "rustybuzz",
+      "version": "0.14.1",
+      "license": "MIT",
+      "authors": [
+        "Evgeniy Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/rustybuzz",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "rustybuzz-0.14.1/LICENSE"
+      ]
+    },
+    {
+      "name": "scopeguard",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "bluss"
+      ],
+      "repository": "https://github.com/bluss/scopeguard",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "scopeguard-1.2.0/LICENSE-APACHE",
+        "scopeguard-1.2.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "self_cell",
+      "version": "1.3.0",
+      "license": "Apache-2.0 OR GPL-2.0-only",
+      "authors": [
+        "Lukas Bergdoll <lukas.bergdoll@gmail.com>"
+      ],
+      "repository": "https://github.com/Voultapher/self_cell",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "self_cell-1.3.0/LICENSE-APACHE"
+      ]
+    },
+    {
+      "name": "seq-macro",
+      "version": "0.3.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/seq-macro",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "seq-macro-0.3.6/LICENSE-APACHE",
+        "seq-macro-0.3.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "serde",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "serde-1.0.230/LICENSE-APACHE",
+        "serde-1.0.230/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "serde_core-1.0.230/LICENSE-APACHE",
+        "serde_core-1.0.230/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/serde-rs/serde",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "serde_derive-1.0.230/LICENSE-APACHE",
+        "serde_derive-1.0.230/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/serde-rs/json",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "serde_json-1.0.157/LICENSE-APACHE",
+        "serde_json-1.0.157/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "serial2",
+      "version": "0.2.40",
+      "license": "BSD-2-Clause OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/de-vri-es/serial2-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-2-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "serial2-0.2.40/LICENSE-APACHE",
+        "serial2-0.2.40/LICENSE-BSD"
+      ]
+    },
+    {
+      "name": "shlex",
+      "version": "2.0.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "comex <comexk@gmail.com>",
+        "Fenhl <fenhl@fenhl.net>",
+        "Adrian Taylor <adetaylor@chromium.org>",
+        "Alex Touchet <alextouchet@outlook.com>",
+        "Daniel Parks <dp+git@oxidized.org>",
+        "Garrett Berg <googberg@gmail.com>"
+      ],
+      "repository": "https://github.com/comex/rust-shlex",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "shlex-2.0.1/LICENSE-APACHE",
+        "shlex-2.0.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "simd-adler32",
+      "version": "0.3.10",
+      "license": "MIT",
+      "authors": [
+        "Marvin Countryman <me@maar.vin>"
+      ],
+      "repository": "https://github.com/mcountryman/simd-adler32",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "simd-adler32-0.3.10/LICENSE.md"
+      ]
+    },
+    {
+      "name": "siphasher",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Frank Denis <github@pureftpd.org>"
+      ],
+      "repository": "https://github.com/jedisct1/rust-siphash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "siphasher-1.0.5/COPYING",
+        "siphasher-1.0.5/LICENSE-APACHE",
+        "siphasher-1.0.5/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "skrifa",
+      "version": "0.22.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/googlefonts/fontations",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "skrifa-0.22.3/LICENSE-APACHE",
+        "skrifa-0.22.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "slab",
+      "version": "0.4.12",
+      "license": "MIT",
+      "authors": [
+        "Carl Lerche <me@carllerche.com>"
+      ],
+      "repository": "https://github.com/tokio-rs/slab",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "slab-0.4.12/LICENSE"
+      ]
+    },
+    {
+      "name": "slotmap",
+      "version": "1.1.1",
+      "license": "Zlib",
+      "authors": [
+        "Orson Peters <orsonpeters@gmail.com>"
+      ],
+      "repository": "https://github.com/orlp/slotmap",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Zlib",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "slotmap-1.1.1/LICENSE"
+      ]
+    },
+    {
+      "name": "smallvec",
+      "version": "1.16.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/smallvec/smallvec",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "smallvec-1.16.6/LICENSE-APACHE",
+        "smallvec-1.16.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "smol_str",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Aleksey Kladov <aleksey.kladov@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-analyzer/smol_str",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "smol_str-0.2.2/LICENSE-APACHE",
+        "smol_str-0.2.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "softbuffer",
+      "version": "0.4.8",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/rust-windowing/softbuffer",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "softbuffer-0.4.8/LICENSE-APACHE",
+        "softbuffer-0.4.8/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "spirv",
+      "version": "0.3.0+sdk-1.3.268.0",
+      "license": "Apache-2.0",
+      "authors": [
+        "Lei Zhang <antiagainst@gmail.com>"
+      ],
+      "repository": "https://github.com/gfx-rs/rspirv",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/spirv-0.3.0+sdk-1.3.268.0-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "spirv-0.3.0+sdk-1.3.268.0-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/gfx-rs/rspirv/e91a5debc10c395b36db7721dfff6326d697a1e2/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "static_assertions",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Nikolai Vazquez"
+      ],
+      "repository": "https://github.com/nvzqz/static-assertions-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "static_assertions-1.1.0/LICENSE-APACHE",
+        "static_assertions-1.1.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "strict-num",
+      "version": "0.1.1",
+      "license": "MIT",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/strict-num",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "strict-num-0.1.1/LICENSE"
+      ]
+    },
+    {
+      "name": "svg_fmt",
+      "version": "0.4.5",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Nicolas Silva <nical@fastmail.com>"
+      ],
+      "repository": "https://github.com/nical/rust_debug",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "upstream/svg_fmt-0.4.5-LICENSE.txt"
+      ],
+      "upstream": [
+        {
+          "file": "svg_fmt-0.4.5-LICENSE.txt",
+          "source": "https://raw.githubusercontent.com/nical/rust_debug/93f414cd572b5c2781df93dbdc068ed13443d05a/LICENSE"
+        }
+      ]
+    },
+    {
+      "name": "swash",
+      "version": "0.1.19",
+      "license": "Apache-2.0 OR MIT",
+      "authors": [
+        "Chad Brokaw <cbrokaw@gmail.com>"
+      ],
+      "repository": "https://github.com/dfrg/swash",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "swash-0.1.19/LICENSE-APACHE",
+        "swash-0.1.19/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "2.0.119",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/syn",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "syn-2.0.119/LICENSE-APACHE",
+        "syn-2.0.119/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "syn",
+      "version": "3.0.10",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/syn",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "syn-3.0.10/LICENSE-APACHE",
+        "syn-3.0.10/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "sys-locale",
+      "version": "0.3.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "1Password"
+      ],
+      "repository": "https://github.com/1Password/sys-locale",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "sys-locale-0.3.2/LICENSE-APACHE",
+        "sys-locale-0.3.2/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "sysctl",
+      "version": "0.6.0",
+      "license": "MIT",
+      "authors": [
+        "Johannes Lundberg <johalun0@gmail.com>",
+        "Ivan Temchenko <ivan.temchenko@yandex.ua>",
+        "Fabian Freyer <fabian.freyer@physik.tu-berlin.de>"
+      ],
+      "repository": "https://github.com/johalun/sysctl-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "sysctl-0.6.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "tempfile",
+      "version": "3.27.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Steven Allen <steven@stebalien.com>",
+        "The Rust Project Developers",
+        "Ashley Mannix <ashleymannix@live.com.au>",
+        "Jason White <me@jasonwhite.io>"
+      ],
+      "repository": "https://github.com/Stebalien/tempfile",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tempfile-3.27.0/LICENSE-APACHE",
+        "tempfile-3.27.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "termcolor",
+      "version": "1.4.1",
+      "license": "Unlicense OR MIT",
+      "authors": [
+        "Andrew Gallant <jamslam@gmail.com>"
+      ],
+      "repository": "https://github.com/BurntSushi/termcolor",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "termcolor-1.4.1/COPYING",
+        "termcolor-1.4.1/LICENSE-MIT",
+        "termcolor-1.4.1/UNLICENSE"
+      ]
+    },
+    {
+      "name": "thiserror",
+      "version": "1.0.69",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/thiserror",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "thiserror-1.0.69/LICENSE-APACHE",
+        "thiserror-1.0.69/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "1.0.69",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/thiserror",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "thiserror-impl-1.0.69/LICENSE-APACHE",
+        "thiserror-impl-1.0.69/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "tiny-skia",
+      "version": "0.11.4",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/tiny-skia",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-3-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tiny-skia-0.11.4/LICENSE"
+      ]
+    },
+    {
+      "name": "tiny-skia-path",
+      "version": "0.11.4",
+      "license": "BSD-3-Clause",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/tiny-skia/tree/master/path",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "BSD-3-Clause",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tiny-skia-path-0.11.4/LICENSE"
+      ]
+    },
+    {
+      "name": "tinyvec",
+      "version": "1.13.3",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "authors": [
+        "Lokathor <zefria@gmail.com>"
+      ],
+      "repository": "https://github.com/Lokathor/tinyvec",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tinyvec-1.13.3/LICENSE-APACHE.md",
+        "tinyvec-1.13.3/LICENSE-MIT.md",
+        "tinyvec-1.13.3/LICENSE-ZLIB.md"
+      ]
+    },
+    {
+      "name": "tracing",
+      "version": "0.1.44",
+      "license": "MIT",
+      "authors": [
+        "Eliza Weisman <eliza@buoyant.io>",
+        "Tokio Contributors <team@tokio.rs>"
+      ],
+      "repository": "https://github.com/tokio-rs/tracing",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tracing-0.1.44/LICENSE"
+      ]
+    },
+    {
+      "name": "tracing-attributes",
+      "version": "0.1.32",
+      "license": "MIT",
+      "authors": [
+        "Tokio Contributors <team@tokio.rs>",
+        "Eliza Weisman <eliza@buoyant.io>",
+        "David Barsky <dbarsky@amazon.com>"
+      ],
+      "repository": "https://github.com/tokio-rs/tracing",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "tracing-attributes-0.1.32/LICENSE"
+      ]
+    },
+    {
+      "name": "tracing-core",
+      "version": "0.1.37",
+      "license": "MIT",
+      "authors": [
+        "Tokio Contributors <team@tokio.rs>"
+      ],
+      "repository": "https://github.com/tokio-rs/tracing",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "tracing-core-0.1.37/LICENSE"
+      ]
+    },
+    {
+      "name": "ttf-parser",
+      "version": "0.20.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/ttf-parser",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "ttf-parser-0.20.0/LICENSE-APACHE",
+        "ttf-parser-0.20.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "ttf-parser",
+      "version": "0.21.1",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/ttf-parser",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "ttf-parser-0.21.1/LICENSE-APACHE",
+        "ttf-parser-0.21.1/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-bidi",
+      "version": "0.3.18",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "The Servo Project Developers"
+      ],
+      "repository": "https://github.com/servo/unicode-bidi",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-bidi-0.3.18/COPYRIGHT",
+        "unicode-bidi-0.3.18/LICENSE-APACHE",
+        "unicode-bidi-0.3.18/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-bidi-mirroring",
+      "version": "0.2.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/unicode-bidi-mirroring",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-bidi-mirroring-0.2.0/LICENSE-APACHE",
+        "unicode-bidi-mirroring-0.2.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-ccc",
+      "version": "0.2.0",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Yevhenii Reizner <razrfalcon@gmail.com>"
+      ],
+      "repository": "https://github.com/RazrFalcon/unicode-ccc",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-ccc-0.2.0/LICENSE-APACHE",
+        "unicode-ccc-0.2.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.27",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/unicode-ident",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT AND Unicode-3.0",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "unicode-ident-1.0.27/LICENSE-APACHE",
+        "unicode-ident-1.0.27/LICENSE-MIT",
+        "unicode-ident-1.0.27/LICENSE-UNICODE"
+      ]
+    },
+    {
+      "name": "unicode-linebreak",
+      "version": "0.1.5",
+      "license": "Apache-2.0",
+      "authors": [
+        "Axel Forsman <axelsfor@gmail.com>"
+      ],
+      "repository": "https://github.com/axelf4/unicode-linebreak",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-linebreak-0.1.5/LICENSE"
+      ]
+    },
+    {
+      "name": "unicode-properties",
+      "version": "0.1.5",
+      "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "authors": [
+        "Charles Lew <crlf0710@gmail.com>",
+        "Manish Goregaokar <manishsmail@gmail.com>"
+      ],
+      "repository": "https://github.com/unicode-rs/unicode-properties",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT AND Unicode-3.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-properties-0.1.5/COPYRIGHT",
+        "unicode-properties-0.1.5/LICENSE-APACHE",
+        "unicode-properties-0.1.5/LICENSE-MIT",
+        "unicode-properties-0.1.5/LICENSE-UNICODE"
+      ]
+    },
+    {
+      "name": "unicode-script",
+      "version": "0.5.9",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Manish Goregaokar <manishsmail@gmail.com>"
+      ],
+      "repository": "https://github.com/unicode-rs/unicode-script",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-script-0.5.9/LICENSE-APACHE",
+        "unicode-script-0.5.9/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-segmentation",
+      "version": "1.14.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "kwantam <kwantam@gmail.com>",
+        "Manish Goregaokar <manishsmail@gmail.com>"
+      ],
+      "repository": "https://github.com/unicode-rs/unicode-segmentation",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-segmentation-1.14.0/COPYRIGHT",
+        "unicode-segmentation-1.14.0/LICENSE-APACHE",
+        "unicode-segmentation-1.14.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-width",
+      "version": "0.1.14",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "kwantam <kwantam@gmail.com>",
+        "Manish Goregaokar <manishsmail@gmail.com>"
+      ],
+      "repository": "https://github.com/unicode-rs/unicode-width",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-width-0.1.14/COPYRIGHT",
+        "unicode-width-0.1.14/LICENSE-APACHE",
+        "unicode-width-0.1.14/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "unicode-xid",
+      "version": "0.2.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "erick.tryzelaar <erick.tryzelaar@gmail.com>",
+        "kwantam <kwantam@gmail.com>",
+        "Manish Goregaokar <manishsmail@gmail.com>"
+      ],
+      "repository": "https://github.com/unicode-rs/unicode-xid",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "unicode-xid-0.2.6/COPYRIGHT",
+        "unicode-xid-0.2.6/LICENSE-APACHE",
+        "unicode-xid-0.2.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "version_check",
+      "version": "0.9.5",
+      "license": "MIT/Apache-2.0",
+      "authors": [
+        "Sergio Benitez <sb@sergio.bz>"
+      ],
+      "repository": "https://github.com/SergioBenitez/version_check",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "version_check-0.9.5/LICENSE-APACHE",
+        "version_check-0.9.5/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "web-time",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "authors": [],
+      "repository": "https://github.com/daxpedda/web-time",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "web-time-1.1.0/LICENSE-APACHE",
+        "web-time-1.1.0/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "wgpu",
+      "version": "0.19.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/wgpu",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "wgpu-0.19.4/LICENSE.APACHE",
+        "wgpu-0.19.4/LICENSE.MIT"
+      ]
+    },
+    {
+      "name": "wgpu-core",
+      "version": "0.19.4",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/wgpu",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "wgpu-core-0.19.4/LICENSE.APACHE",
+        "wgpu-core-0.19.4/LICENSE.MIT"
+      ]
+    },
+    {
+      "name": "wgpu-hal",
+      "version": "0.19.5",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/wgpu",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "wgpu-hal-0.19.5/LICENSE.APACHE",
+        "wgpu-hal-0.19.5/LICENSE.MIT"
+      ]
+    },
+    {
+      "name": "wgpu-types",
+      "version": "0.19.2",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "gfx-rs developers"
+      ],
+      "repository": "https://github.com/gfx-rs/wgpu",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "wgpu-types-0.19.2/LICENSE.APACHE",
+        "wgpu-types-0.19.2/LICENSE.MIT"
+      ]
+    },
+    {
+      "name": "window_clipboard",
+      "version": "0.4.1",
+      "license": "MIT",
+      "authors": [
+        "H\u00e9ctor Ram\u00f3n Jim\u00e9nez <hector0193@gmail.com>"
+      ],
+      "repository": "https://github.com/hecrj/window_clipboard",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "window_clipboard-0.4.1/LICENSE"
+      ]
+    },
+    {
+      "name": "winit",
+      "version": "0.30.13",
+      "license": "Apache-2.0",
+      "authors": [
+        "The winit contributors",
+        "Pierre Krieger <pierre.krieger1708@gmail.com>"
+      ],
+      "repository": "https://github.com/rust-windowing/winit",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Apache-2.0",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "winit-0.30.13/LICENSE"
+      ]
+    },
+    {
+      "name": "yazi",
+      "version": "0.1.6",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Chad Brokaw <cbrokaw@gmail.com>"
+      ],
+      "repository": "https://github.com/dfrg/yazi",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "yazi-0.1.6/LICENSE-APACHE",
+        "yazi-0.1.6/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "zeno",
+      "version": "0.2.3",
+      "license": "MIT OR Apache-2.0",
+      "authors": [
+        "Chad Brokaw <cbrokaw@gmail.com>"
+      ],
+      "repository": "https://github.com/dfrg/zeno",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "zeno-0.2.3/LICENSE-APACHE",
+        "zeno-0.2.3/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "zerocopy",
+      "version": "0.8.66",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/google/zerocopy",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "zerocopy-0.8.66/LICENSE-APACHE",
+        "zerocopy-0.8.66/LICENSE-BSD",
+        "zerocopy-0.8.66/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "zerocopy-derive",
+      "version": "0.8.66",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "authors": [],
+      "repository": "https://github.com/google/zerocopy",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "build"
+      ],
+      "notices": [
+        "zerocopy-derive-0.8.66/LICENSE-APACHE",
+        "zerocopy-derive-0.8.66/LICENSE-BSD",
+        "zerocopy-derive-0.8.66/LICENSE-MIT"
+      ]
+    },
+    {
+      "name": "zlib-rs",
+      "version": "0.6.9",
+      "license": "Zlib",
+      "authors": [],
+      "repository": "https://github.com/trifectatechfoundation/zlib-rs",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "Zlib",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "zlib-rs-0.6.9/LICENSE"
+      ]
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "license": "MIT",
+      "authors": [
+        "David Tolnay <dtolnay@gmail.com>"
+      ],
+      "repository": "https://github.com/dtolnay/zmij",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "license_selected": "MIT",
+      "dependency_scope": [
+        "runtime candidate"
+      ],
+      "notices": [
+        "zmij-1.0.23/LICENSE-MIT"
+      ]
+    }
+  ],
+  "lock_sha256": "a9b78f1b894f039c16c206a0ce4cbead8c7fd77c969026050de4d127652a7d65",
+  "artifact_kind": "local verification; notice paths relative to generated Licenses/",
+  "runtime_scope": "host-target Cargo graph, not a linked-binary attestation",
+  "project_code": "MIT",
+  "embedded_control_font": {
+    "legacy_source_sha256": "89ce457409339061b0333d2ed374e4e3666a3c673304505963078d67b61efb77",
+    "replacement_resource": "desktop/vendor/iced_graphics-0.13.0/fonts/Nodalab-Controls.ttf",
+    "glyphs": [
+      "U+E800 downChevron",
+      "U+F00C checkStroke"
+    ],
+    "original_font_license": "OFL-1.1",
+    "replacement_license": "MIT",
+    "replacement_sha256": "16972197b1602a729c6fdb1a85e9a13c08fac583c5829beb0b20d779bf45e6e7",
+    "uses_vetted_vendor_source": true,
+    "binary_sha256": "bc091a135704cc02036914adbdcedb00b01246a1ae6a5b21aad319898c7286c3",
+    "contains_original_font": false,
+    "contains_vetted_replacement": true
+  },
+  "no_distribution": true,
+  "release_blockers": [
+    "Attribution needs review; see pending_attribution_review."
+  ],
+  "unreviewed_expressions": [],
+  "pending_upstream_notices": [],
+  "pending_attribution_review": [
+    "block-0.1.6",
+    "block2-0.6.2",
+    "dispatch-0.2.0",
+    "dispatch2-0.3.1",
+    "malloc_buf-0.0.6",
+    "objc2-0.6.5",
+    "objc2-app-kit-0.3.2",
+    "objc2-core-foundation-0.3.2",
+    "objc2-core-graphics-0.3.2",
+    "objc2-encode-4.1.0",
+    "objc2-foundation-0.3.2",
+    "objc2-io-surface-0.3.2",
+    "objc2-quartz-core-0.3.2",
+    "objc_exception-0.1.2"
+  ]
+}

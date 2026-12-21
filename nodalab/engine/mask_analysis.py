@@ -38,19 +38,28 @@ def read_pex(path):
     return mask_job('pex', netlist=raw.decode('ascii'))
 
 
-def simulate_pex(model, source, output, ground, supply, voltage, period, corner="tt", temp=27, seed=1):
+def simulate_pex(model, source, output, ground, supply, voltage, period, corner="tt", temp=27, seed=1, *, backend="native"):
     from .components import Resistor, Capacitor, VoltageSource, VoltageSourceAC
     from .mna import MNASolver
     pins = [source, output, ground] + ([supply] if supply else [])
     if len(set(pins)) != len(pins) or set(pins) != set(model['ports']) or '0' in pins and ground != '0':
         raise ValueError('Select distinct input, output, ground and optional supply for all ports.')
-    if any(card[0].startswith('X') for card in model['devices']):
-        from .native_eda_jobs import _tool
+    if backend not in ('native', 'psp'):
+        raise ValueError('Unknown MOS backend')
+    if any(card[0].startswith(('X', 'M')) for card in model['devices']):
+        if backend == 'native':
+            import numpy as np
+            stimulus = dict(pins=pins, seed=seed, corner=corner, temp=temp,
+                            voltage=voltage, period=period)
+            return tuple(np.asarray(v) for v in mask_job('cmos', model=model, stimulus=stimulus))
+        # Only explicitly requested external characterization uses the local PDK.
+        from nodalab.mos_runtime import prepare
         import numpy as np
         with TemporaryDirectory() as work:
+            binary, modules = prepare(work)
             sim = dict(devices=model['devices'], pins=pins, seed=seed, corner=corner, temp=temp,
                        voltage=voltage, period=period, work=work,
-                       ngspice=_tool('ngspice',{},Path.home()),eda=str(Path.home()/'.nodalab/eda'))
+                       ngspice=binary, modules=modules)
             return tuple(np.asarray(v) for v in mask_job('psp', simulation=sim))
     def node(pin):
         return '0' if pin == ground else pin

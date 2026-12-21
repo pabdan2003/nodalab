@@ -3,14 +3,26 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 use std::slice;
 
-#[derive(Serialize)]
-struct Signal {
-    names: Vec<String>,
-    width: usize,
-    transitions: Vec<(u64, String)>,
+pub const MAX_VCD_BYTES: usize = 64 * 1024 * 1024;
+
+#[derive(Debug, Serialize)]
+pub struct Signal {
+    pub names: Vec<String>,
+    pub width: usize,
+    pub transitions: Vec<(u64, String)>,
 }
 
-fn vcd(bytes: &[u8]) -> Result<Value, String> {
+#[derive(Debug, Serialize)]
+pub struct Vcd {
+    pub seconds_per_tick: f64,
+    pub end_tick: u64,
+    pub signals: Vec<Signal>,
+}
+
+pub(crate) fn vcd(bytes: &[u8]) -> Result<Vcd, String> {
+    if bytes.len() > MAX_VCD_BYTES {
+        return Err("VCD exceeds 64 MiB".into());
+    }
     let text = std::str::from_utf8(bytes).map_err(|_| "VCD is not UTF-8 text")?;
     let mut tokens = text.trim_start_matches('\u{feff}').split_ascii_whitespace();
     let mut scopes = Vec::new();
@@ -20,6 +32,7 @@ fn vcd(bytes: &[u8]) -> Result<Value, String> {
     let mut ready = false;
     let mut transitions = 0;
     let mut expanded_bytes = 0;
+    let mut alias_bytes = 0;
     while let Some(token) = tokens.next() {
         match token {
             "$dumpvars" | "$dumpall" | "$dumpon" | "$dumpoff" | "$end" if ready => {}
@@ -30,10 +43,20 @@ fn vcd(bytes: &[u8]) -> Result<Value, String> {
                     if field == "$end" {
                         break;
                     }
-                    fields.push(field);
+                    if !matches!(directive, "$comment" | "$date" | "$version") {
+                        if fields.len() >= 256 {
+                            return Err("VCD directive has too many fields".into());
+                        }
+                        fields.push(field);
+                    }
                 }
                 match (directive, fields.as_slice()) {
-                    ("$scope", [_, name]) if !ready => scopes.push(*name),
+                    ("$scope", [_, name]) if !ready => {
+                        if scopes.len() >= 128 || name.len() > 1024 {
+                            return Err("VCD hierarchy exceeds its size limit".into());
+                        }
+                        scopes.push(*name);
+                    }
                     ("$upscope", []) if !ready && scopes.pop().is_some() => {}
                     ("$enddefinitions", []) if !ready && scopes.is_empty() => ready = true,
                     ("$timescale", _) if !ready => {
@@ -67,6 +90,15 @@ fn vcd(bytes: &[u8]) -> Result<Value, String> {
                             .ok()
                             .filter(|n| (1..=8192).contains(n))
                             .ok_or("Invalid VCD signal width")?;
+                        let size = name.len()
+                            + scopes.iter().map(|s| s.len() + 1).sum::<usize>()
+                            + indices.iter().map(|s| s.len() + 1).sum::<usize>();
+                        alias_bytes += size.max(1);
+                        if size > 8192 || alias_bytes > 8 * 1024 * 1024
+                            || (signals.len() >= 8192 && !signals.contains_key(code))
+                        {
+                            return Err("VCD declarations exceed their size limit".into());
+                        }
                         let path = scopes
                             .iter()
                             .copied()
@@ -149,10 +181,11 @@ fn vcd(bytes: &[u8]) -> Result<Value, String> {
     if !ready || signals.is_empty() {
         return Err("VCD has no complete logic signal declarations".into());
     }
-    Ok(
-        json!({"seconds_per_tick": seconds.ok_or("VCD is missing its timescale")?,
-              "end_tick": time, "signals": signals.into_values().collect::<Vec<_>>() }),
-    )
+    Ok(Vcd {
+        seconds_per_tick: seconds.ok_or("VCD is missing its timescale")?,
+        end_tick: time,
+        signals: signals.into_values().collect(),
+    })
 }
 
 #[derive(Default)]
@@ -204,7 +237,7 @@ fn gds_short(data: &[u8]) -> Result<u16, String> {
     ))
 }
 
-fn gds(mut bytes: &[u8], geometry: bool) -> Result<Value, String> {
+pub(crate) fn gds(mut bytes: &[u8], geometry: bool) -> Result<Value, String> {
     let mut point_count = 0usize;
     let mut shape_count = 0usize;
     let (mut library, mut unit, mut cells, mut cell, mut element, mut complete) = (
@@ -464,7 +497,7 @@ pub unsafe extern "C" fn nodalab_inspect_exchange_v1(
         return stream.len() as isize;
     }
     let result = match format {
-        0 => vcd(bytes),
+        0 => vcd(bytes).map(|trace| json!(trace)),
         1 => gds(bytes, false),
         2 => gds(bytes, true),
         _ => return -1,

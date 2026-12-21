@@ -1,6 +1,15 @@
 # Registro de cambios
 
-## 0.1.10 · Sin publicar
+## 0.1.11 · Sin publicar
+
+- **Escritorio Rust 39.** Selección rectangular y transformaciones de grupo en Microelectrónica. El flujo EDA incorpora jerarquía GDSII, VCD, seguimiento de proyectos y acceso al esquemático RTL con historial de muestras. El paquete conserva Metal y excluye los programas de síntesis y enrutado externos.
+
+- **Escritorio Rust 38.** Edición de celdas y geometrías GDSII con historial, rutas de terminales Metal1–5, diagnósticos navegables y referencia LVS editable. La verificación SG13G2 externa conecta la extracción al simulador genérico. El paquete comprueba que las atribuciones coincidan con los archivos preparados antes de la firma.
+
+- **Microelectrónica.** Simulación local de NMOS y PMOS con un modelo genérico MIT de nivel 1. El escritorio Rust admite redes ya extraídas, gráficas, CSV, marcadores de terminales y reparación reversible de implantes pSD antiguos.
+- **Distribución.** Los paquetes nuevos excluyen el simulador y los modelos externos. El paquete Rust verifica el inversor con `--check-mos` y comprueba el origen de la demostración. Consulta la [guía de los modelos](docs/mos-runtime.md).
+
+## 0.1.10
 
 - **Microelectrónica.** Resultados de verificación resaltados por gravedad, navegación por errores y advertencias, detalles de reglas DRC y comparación de densidad con los límites del proceso.
 

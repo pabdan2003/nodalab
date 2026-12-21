@@ -7,22 +7,22 @@ const UNITS_PER_MM: f64 = 1_000_000.0;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct PlotPoint {
-    x: f64,
-    y: f64,
+    pub x: f64,
+    pub y: f64,
 }
 
 #[repr(C)]
 pub struct PlotShape {
-    offset: usize,
-    count: usize,
+    pub offset: usize,
+    pub count: usize,
     // Zero denotes a filled region. Positive values are round pen diameters.
-    width_mm: f64,
+    pub width_mm: f64,
 }
 
 #[repr(C)]
 pub struct Drill {
-    center: PlotPoint,
-    diameter_mm: f64,
+    pub center: PlotPoint,
+    pub diameter_mm: f64,
 }
 
 const LAYERS: [(&str, &str); 9] = [
@@ -60,7 +60,7 @@ fn metric(value: i64) -> String {
     )
 }
 
-fn gerber(layer: usize, shapes: &[PlotShape], points: &[PlotPoint]) -> Option<String> {
+pub fn gerber(layer: usize, shapes: &[PlotShape], points: &[PlotPoint]) -> Option<String> {
     let dynamic;
     let (function, polarity) = match layer {
         9..=22 => {
@@ -122,7 +122,7 @@ fn gerber(layer: usize, shapes: &[PlotShape], points: &[PlotPoint]) -> Option<St
     Some(out)
 }
 
-fn excellon(drills: &[Drill], plating: u8) -> Option<String> {
+pub fn excellon(drills: &[Drill], plating: u8) -> Option<String> {
     let mut tools = BTreeMap::<_, BTreeSet<_>>::new();
     for drill in drills {
         tools
@@ -256,7 +256,7 @@ struct MechanicalDrawing {
     drills: BTreeMap<String, Vec<[f64; 3]>>,
 }
 
-fn mechanical_dxf(data: &[u8]) -> Option<String> {
+pub fn mechanical_dxf(data: &[u8]) -> Option<String> {
     let board: MechanicalDrawing = serde_json::from_slice(data).ok()?;
     let [w, h] = [diameter(board.size[0])?, diameter(board.size[1])?];
     let mut out = String::from(

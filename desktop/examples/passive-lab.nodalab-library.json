@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "passive-lab",
+  "name": "Passive lab",
+  "components": [
+    {
+      "id": "divider",
+      "block": {
+        "name": "Voltage divider",
+        "ports": [
+          {
+            "name": "IN",
+            "dir": "in"
+          },
+          {
+            "name": "OUT",
+            "dir": "out"
+          },
+          {
+            "name": "REF",
+            "dir": "bidir"
+          }
+        ],
+        "components": [
+          {
+            "name": "R1",
+            "type": "R",
+            "value": 2000
+          },
+          {
+            "name": "R2",
+            "type": "R",
+            "value": 1000
+          }
+        ],
+        "internal_nets": {
+          "R1__p1": "vin",
+          "R1__p2": "tap",
+          "R2__p1": "tap",
+          "R2__p2": "ref"
+        },
+        "port_nets": {
+          "IN": "vin",
+          "OUT": "tap",
+          "REF": "ref"
+        }
+      }
+    },
+    {
+      "id": "rc-low-pass",
+      "block": {
+        "name": "RC low-pass",
+        "ports": [
+          {
+            "name": "IN",
+            "dir": "in"
+          },
+          {
+            "name": "OUT",
+            "dir": "out"
+          },
+          {
+            "name": "REF",
+            "dir": "bidir"
+          }
+        ],
+        "components": [
+          {
+            "name": "R1",
+            "type": "R",
+            "value": 1000
+          },
+          {
+            "name": "C1",
+            "type": "C",
+            "value": 1e-06
+          }
+        ],
+        "internal_nets": {
+          "R1__p1": "vin",
+          "R1__p2": "tap",
+          "C1__p1": "tap",
+          "C1__p2": "ref"
+        },
+        "port_nets": {
+          "IN": "vin",
+          "OUT": "tap",
+          "REF": "ref"
+        }
+      }
+    }
+  ]
+}

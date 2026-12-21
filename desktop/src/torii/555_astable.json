@@ -1,0 +1,11 @@
+[
+  ["V", "V1", -400, -200, 5, "V", ["GND", "VCC"]],
+  ["IC555", "U555", 0, -200, null, "", ["GND", "TIMING", "OUT", "VCC", "CONTROL", "TIMING", "DISCH", "VCC"]],
+  ["R", "RA", -400, 0, 1000, "Ω", ["VCC", "DISCH"]],
+  ["R", "RB", -400, 120, 68000, "Ω", ["DISCH", "TIMING"]],
+  ["C", "CT", 0, 0, 1e-05, "F", ["TIMING", "GND"]],
+  ["C", "CC", 0, 120, 1e-08, "F", ["CONTROL", "GND"]],
+  ["GND", "GND1", 0, 240, null, "", ["GND"]],
+  ["R", "RLED", 400, -200, 470, "Ω", ["OUT", "ANODE"]],
+  ["LED", "LED1", 400, -80, null, "", ["ANODE", "GND"]]
+]

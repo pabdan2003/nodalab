@@ -396,7 +396,7 @@ impl CoSim {
     }
 }
 
-struct Session {
+pub(crate) struct Session {
     config: CoSim,
     child: Child,
     lines: Receiver<String>,
@@ -415,6 +415,9 @@ impl Drop for Session {
 }
 
 impl Session {
+    pub(crate) fn next_edge(&self) -> Option<u64> {
+        (!self.failed).then(|| self.schedule.next_time())
+    }
     fn terminate(&mut self) {
         if !self.terminated {
             stop(&mut self.child);
@@ -432,7 +435,7 @@ impl Session {
             })
     }
 
-    fn start(input: &str) -> Result<Self, String> {
+    pub(crate) fn start(input: &str) -> Result<Self, String> {
         let mut config: CoSim = serde_json::from_str(input).map_err(|e| e.to_string())?;
         config.validate()?;
         let source = config.design.work.join("nodalab_rtl_host.sv");
@@ -500,7 +503,7 @@ impl Session {
         Ok(session)
     }
 
-    fn step(&mut self, input: &str, cycle: bool) -> Result<Value, String> {
+    pub(crate) fn step(&mut self, input: &str, cycle: bool) -> Result<Value, String> {
         let nets = serde_json::from_str(input).map_err(|e| e.to_string())?;
         if !cycle {
             return self.edge(&nets);
@@ -630,8 +633,8 @@ pub unsafe extern "C" fn nodalab_rtl_step_v1(
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn nodalab_rtl_next_v1(handle: *mut std::ffi::c_void) -> u64 {
     unsafe { handle.cast::<Session>().as_ref() }
-        .filter(|s| !s.failed)
-        .map_or(0, |s| s.schedule.next_time())
+        .and_then(Session::next_edge)
+        .unwrap_or_default()
 }
 
 #[unsafe(no_mangle)]

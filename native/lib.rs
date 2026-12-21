@@ -36,3 +36,8 @@ mod spice_subckt;
 mod stamp;
 mod transient;
 mod uart;
+pub mod desktop;
+pub mod desktop_spice;
+
+pub mod pcb_step_mesh;
+pub use pcb_stack::{validate_json as validate_physical_pcb_stack, via_span as physical_pcb_via_span};
