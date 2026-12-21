@@ -118,7 +118,7 @@ mod tests {
         let (reply, _read) = std::sync::mpsc::sync_channel(1);
         let call = || Call {
             data: json!({"action":"create_rc_741"}),
-            reply,
+            reply: reply.clone(),
             active: Arc::new(AtomicBool::new(true)),
             deadline: Instant::now() + Duration::from_secs(90),
         };
