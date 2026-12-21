@@ -1,9 +1,0 @@
-{
-  "pdk": "~/.nodalab/eda/ihp-open-pdk/ihp-sg13g2",
-  "revision": "e73adb4045731ddec21634146d536380057f6a26",
-  "top": "tt_um_alu_dgarciag44",
-  "stage": "lvs",
-  "drc": "full",
-  "layout": "alu.gds",
-  "schematic": "physical-ref.cdl"
-}
