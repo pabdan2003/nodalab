@@ -1,0 +1,958 @@
+{
+  "name": "LOGICA",
+  "ports": [
+    {
+      "name": "A",
+      "dir": "in"
+    },
+    {
+      "name": "B",
+      "dir": "in"
+    },
+    {
+      "name": "C",
+      "dir": "in"
+    },
+    {
+      "name": "Y",
+      "dir": "out"
+    },
+    {
+      "name": "X",
+      "dir": "out"
+    },
+    {
+      "name": "Z",
+      "dir": "out"
+    }
+  ],
+  "port_nets": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "Y": "Y",
+    "X": "X",
+    "Z": "Z"
+  },
+  "appearance": {
+    "label": "LOGICA",
+    "pins": [
+      {
+        "name": "A",
+        "side": "left"
+      },
+      {
+        "name": "B",
+        "side": "left"
+      },
+      {
+        "name": "C",
+        "side": "left"
+      },
+      {
+        "name": "Y",
+        "side": "right"
+      },
+      {
+        "name": "X",
+        "side": "right"
+      },
+      {
+        "name": "Z",
+        "side": "right"
+      }
+    ],
+    "body_color": "",
+    "text_color": ""
+  },
+  "internal_nets": {
+    "NOT_A__p1": "net_NOT_A__p1",
+    "NOT_A__p2": "A",
+    "NOT_B__p1": "net_NOT_B__p1",
+    "NOT_B__p2": "B",
+    "NOT_C__p1": "net_NOT_C__p1",
+    "NOT_C__p2": "C",
+    "Y_T1_AND__p1": "net_Y_OUT_OR__p2",
+    "Y_T1_AND__p2": "net_NOT_A__p1",
+    "Y_T1_AND__p3": "C",
+    "Y_T2_AND__p1": "net_Y_OUT_OR__p3",
+    "Y_T2_AND__p2": "net_NOT_A__p1",
+    "Y_T2_AND__p3": "net_NOT_B__p1",
+    "Y_T3_AND__p1": "net_Y_OUT_OR__p4",
+    "Y_T3_AND__p2": "A",
+    "Y_T3_AND__p3": "B",
+    "Y_T3_AND__p4": "net_NOT_C__p1",
+    "Y_OUT_OR__p1": "Y",
+    "Y_OUT_OR__p2": "net_Y_OUT_OR__p2",
+    "Y_OUT_OR__p3": "net_Y_OUT_OR__p3",
+    "Y_OUT_OR__p4": "net_Y_OUT_OR__p4",
+    "X_T1_AND__p1": "net_X_OUT_OR__p2",
+    "X_T1_AND__p2": "B",
+    "X_T1_AND__p3": "C",
+    "X_T2_AND__p1": "net_X_OUT_OR__p3",
+    "X_T2_AND__p2": "net_NOT_A__p1",
+    "X_T2_AND__p3": "C",
+    "X_T3_AND__p1": "net_X_OUT_OR__p4",
+    "X_T3_AND__p2": "net_NOT_A__p1",
+    "X_T3_AND__p3": "B",
+    "X_T4_AND__p1": "net_X_OUT_OR__p5",
+    "X_T4_AND__p2": "A",
+    "X_T4_AND__p3": "net_NOT_B__p1",
+    "X_T4_AND__p4": "net_NOT_C__p1",
+    "X_OUT_OR__p1": "X",
+    "X_OUT_OR__p2": "net_X_OUT_OR__p2",
+    "X_OUT_OR__p3": "net_X_OUT_OR__p3",
+    "X_OUT_OR__p4": "net_X_OUT_OR__p4",
+    "X_OUT_OR__p5": "net_X_OUT_OR__p5",
+    "Z_T1_AND__p1": "net_Z_OUT_OR__p2",
+    "Z_T1_AND__p2": "B",
+    "Z_T1_AND__p3": "C",
+    "Z_T2_AND__p1": "net_Z_OUT_OR__p3",
+    "Z_T2_AND__p2": "A",
+    "Z_T2_AND__p3": "B",
+    "Z_OUT_OR__p1": "Z",
+    "Z_OUT_OR__p2": "net_Z_OUT_OR__p2",
+    "Z_OUT_OR__p3": "net_Z_OUT_OR__p3"
+  },
+  "components": [
+    {
+      "type": "NOT",
+      "name": "NOT_A",
+      "value": 1.0,
+      "unit": "",
+      "node1": "NOT_A",
+      "node2": "A",
+      "node3": "",
+      "x": -360.0,
+      "y": 0.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 1,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "NOT",
+      "name": "NOT_B",
+      "value": 1.0,
+      "unit": "",
+      "node1": "NOT_B",
+      "node2": "B",
+      "node3": "",
+      "x": -360.0,
+      "y": 120.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 1,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "NOT",
+      "name": "NOT_C",
+      "value": 1.0,
+      "unit": "",
+      "node1": "NOT_C",
+      "node2": "C",
+      "node3": "",
+      "x": -360.0,
+      "y": 240.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 1,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "Y_T1_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Y_T1",
+      "node2": "NOT_A",
+      "node3": "C",
+      "x": -100.0,
+      "y": 440.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "Y_T2_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Y_T2",
+      "node2": "NOT_A",
+      "node3": "NOT_B",
+      "x": -100.0,
+      "y": 560.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "Y_T3_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Y_T3",
+      "node2": "A",
+      "node3": "B",
+      "x": -100.0,
+      "y": 680.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 3,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": [
+        "NOT_C"
+      ]
+    },
+    {
+      "type": "OR",
+      "name": "Y_OUT_OR",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Y",
+      "node2": "Y_T1",
+      "node3": "Y_T2",
+      "x": 100.0,
+      "y": 560.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 3,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": [
+        "Y_T3"
+      ]
+    },
+    {
+      "type": "AND",
+      "name": "X_T1_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "X_T1",
+      "node2": "B",
+      "node3": "C",
+      "x": -100.0,
+      "y": 1040.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "X_T2_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "X_T2",
+      "node2": "NOT_A",
+      "node3": "C",
+      "x": -100.0,
+      "y": 1160.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "X_T3_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "X_T3",
+      "node2": "NOT_A",
+      "node3": "B",
+      "x": -100.0,
+      "y": 1280.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "X_T4_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "X_T4",
+      "node2": "A",
+      "node3": "NOT_B",
+      "x": -100.0,
+      "y": 1400.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 3,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": [
+        "NOT_C"
+      ]
+    },
+    {
+      "type": "OR",
+      "name": "X_OUT_OR",
+      "value": 1.0,
+      "unit": "",
+      "node1": "X",
+      "node2": "X_T1",
+      "node3": "X_T2",
+      "x": 100.0,
+      "y": 1220.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 4,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": [
+        "X_T3",
+        "X_T4"
+      ]
+    },
+    {
+      "type": "AND",
+      "name": "Z_T1_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Z_T1",
+      "node2": "B",
+      "node3": "C",
+      "x": -100.0,
+      "y": 1760.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "AND",
+      "name": "Z_T2_AND",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Z_T2",
+      "node2": "A",
+      "node3": "B",
+      "x": -100.0,
+      "y": 1880.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    },
+    {
+      "type": "OR",
+      "name": "Z_OUT_OR",
+      "value": 1.0,
+      "unit": "",
+      "node1": "Z",
+      "node2": "Z_T1",
+      "node3": "Z_T2",
+      "x": 100.0,
+      "y": 1820.0,
+      "angle": 0,
+      "flip_x": false,
+      "flip_y": false,
+      "dig_inputs": 2,
+      "dig_bits": 1,
+      "dig_bits_adc": 8,
+      "dig_vref": 3.3,
+      "dig_clk": "CLK",
+      "dig_tpd_ns": 1.0,
+      "dig_analog_node": "",
+      "dig_input_nodes": []
+    }
+  ],
+  "wires": [
+    {
+      "x1": -525.0,
+      "y1": 0.0,
+      "x2": -500.0,
+      "y2": 0.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 0.0,
+      "x2": -500.0,
+      "y2": 660.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 660.0,
+      "x2": -500.0,
+      "y2": 1380.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 1380.0,
+      "x2": -500.0,
+      "y2": 1870.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 0.0,
+      "x2": -400.0,
+      "y2": 0.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 660.0,
+      "x2": -140.0,
+      "y2": 660.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 1380.0,
+      "x2": -140.0,
+      "y2": 1380.0
+    },
+    {
+      "x1": -500.0,
+      "y1": 1870.0,
+      "x2": -140.0,
+      "y2": 1870.0
+    },
+    {
+      "x1": -320.0,
+      "y1": 0.0,
+      "x2": -300.0,
+      "y2": 0.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 0.0,
+      "x2": -300.0,
+      "y2": 430.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 430.0,
+      "x2": -300.0,
+      "y2": 550.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 550.0,
+      "x2": -300.0,
+      "y2": 1150.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 1150.0,
+      "x2": -300.0,
+      "y2": 1270.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 430.0,
+      "x2": -140.0,
+      "y2": 430.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 550.0,
+      "x2": -140.0,
+      "y2": 550.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 1150.0,
+      "x2": -140.0,
+      "y2": 1150.0
+    },
+    {
+      "x1": -300.0,
+      "y1": 1270.0,
+      "x2": -140.0,
+      "y2": 1270.0
+    },
+    {
+      "x1": -525.0,
+      "y1": 120.0,
+      "x2": -480.0,
+      "y2": 120.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 120.0,
+      "x2": -480.0,
+      "y2": 680.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 680.0,
+      "x2": -480.0,
+      "y2": 1030.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1030.0,
+      "x2": -480.0,
+      "y2": 1290.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1290.0,
+      "x2": -480.0,
+      "y2": 1750.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1750.0,
+      "x2": -480.0,
+      "y2": 1890.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 120.0,
+      "x2": -400.0,
+      "y2": 120.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 680.0,
+      "x2": -140.0,
+      "y2": 680.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1030.0,
+      "x2": -140.0,
+      "y2": 1030.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1290.0,
+      "x2": -140.0,
+      "y2": 1290.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1750.0,
+      "x2": -140.0,
+      "y2": 1750.0
+    },
+    {
+      "x1": -480.0,
+      "y1": 1890.0,
+      "x2": -140.0,
+      "y2": 1890.0
+    },
+    {
+      "x1": -320.0,
+      "y1": 120.0,
+      "x2": -280.0,
+      "y2": 120.0
+    },
+    {
+      "x1": -280.0,
+      "y1": 120.0,
+      "x2": -280.0,
+      "y2": 570.0
+    },
+    {
+      "x1": -280.0,
+      "y1": 570.0,
+      "x2": -280.0,
+      "y2": 1400.0
+    },
+    {
+      "x1": -280.0,
+      "y1": 570.0,
+      "x2": -140.0,
+      "y2": 570.0
+    },
+    {
+      "x1": -280.0,
+      "y1": 1400.0,
+      "x2": -140.0,
+      "y2": 1400.0
+    },
+    {
+      "x1": -525.0,
+      "y1": 240.0,
+      "x2": -460.0,
+      "y2": 240.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 240.0,
+      "x2": -460.0,
+      "y2": 450.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 450.0,
+      "x2": -460.0,
+      "y2": 1050.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 1050.0,
+      "x2": -460.0,
+      "y2": 1170.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 1170.0,
+      "x2": -460.0,
+      "y2": 1770.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 240.0,
+      "x2": -400.0,
+      "y2": 240.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 450.0,
+      "x2": -140.0,
+      "y2": 450.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 1050.0,
+      "x2": -140.0,
+      "y2": 1050.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 1170.0,
+      "x2": -140.0,
+      "y2": 1170.0
+    },
+    {
+      "x1": -460.0,
+      "y1": 1770.0,
+      "x2": -140.0,
+      "y2": 1770.0
+    },
+    {
+      "x1": -320.0,
+      "y1": 240.0,
+      "x2": -260.0,
+      "y2": 240.0
+    },
+    {
+      "x1": -260.0,
+      "y1": 240.0,
+      "x2": -260.0,
+      "y2": 700.0
+    },
+    {
+      "x1": -260.0,
+      "y1": 700.0,
+      "x2": -260.0,
+      "y2": 1420.0
+    },
+    {
+      "x1": -260.0,
+      "y1": 700.0,
+      "x2": -140.0,
+      "y2": 700.0
+    },
+    {
+      "x1": -260.0,
+      "y1": 1420.0,
+      "x2": -140.0,
+      "y2": 1420.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 440.0,
+      "x2": 0.0,
+      "y2": 440.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 440.0,
+      "x2": 0.0,
+      "y2": 540.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 540.0,
+      "x2": 60.0,
+      "y2": 540.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 560.0,
+      "x2": 60.0,
+      "y2": 560.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 680.0,
+      "x2": 0.0,
+      "y2": 680.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 580.0,
+      "x2": 0.0,
+      "y2": 680.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 580.0,
+      "x2": 60.0,
+      "y2": 580.0
+    },
+    {
+      "x1": 140.0,
+      "y1": 560.0,
+      "x2": 260.0,
+      "y2": 560.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 440.0,
+      "x2": 260.0,
+      "y2": 560.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 440.0,
+      "x2": 365.0,
+      "y2": 440.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1040.0,
+      "x2": 30.0,
+      "y2": 1040.0
+    },
+    {
+      "x1": 30.0,
+      "y1": 1040.0,
+      "x2": 30.0,
+      "y2": 1190.0
+    },
+    {
+      "x1": 30.0,
+      "y1": 1190.0,
+      "x2": 60.0,
+      "y2": 1190.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1160.0,
+      "x2": 0.0,
+      "y2": 1160.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1160.0,
+      "x2": 0.0,
+      "y2": 1210.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1210.0,
+      "x2": 60.0,
+      "y2": 1210.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1280.0,
+      "x2": 0.0,
+      "y2": 1280.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1230.0,
+      "x2": 0.0,
+      "y2": 1280.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1230.0,
+      "x2": 60.0,
+      "y2": 1230.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1400.0,
+      "x2": 30.0,
+      "y2": 1400.0
+    },
+    {
+      "x1": 30.0,
+      "y1": 1250.0,
+      "x2": 30.0,
+      "y2": 1400.0
+    },
+    {
+      "x1": 30.0,
+      "y1": 1250.0,
+      "x2": 60.0,
+      "y2": 1250.0
+    },
+    {
+      "x1": 140.0,
+      "y1": 1220.0,
+      "x2": 260.0,
+      "y2": 1220.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 1040.0,
+      "x2": 260.0,
+      "y2": 1220.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 1040.0,
+      "x2": 365.0,
+      "y2": 1040.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1760.0,
+      "x2": 0.0,
+      "y2": 1760.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1760.0,
+      "x2": 0.0,
+      "y2": 1810.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1810.0,
+      "x2": 60.0,
+      "y2": 1810.0
+    },
+    {
+      "x1": -60.0,
+      "y1": 1880.0,
+      "x2": 0.0,
+      "y2": 1880.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1830.0,
+      "x2": 0.0,
+      "y2": 1880.0
+    },
+    {
+      "x1": 0.0,
+      "y1": 1830.0,
+      "x2": 60.0,
+      "y2": 1830.0
+    },
+    {
+      "x1": 140.0,
+      "y1": 1820.0,
+      "x2": 260.0,
+      "y2": 1820.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 1760.0,
+      "x2": 260.0,
+      "y2": 1820.0
+    },
+    {
+      "x1": 260.0,
+      "y1": 1760.0,
+      "x2": 365.0,
+      "y2": 1760.0
+    }
+  ]
+}
