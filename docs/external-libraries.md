@@ -1,52 +1,11 @@
 # Librerías externas
 
-NODALAB mantiene los simuladores opcionales fuera de sus dependencias base.
-Se instalan en:
+El escritorio Rust e Iced abre y simula los circuitos básicos sin instalar un intérprete. En **Ajustes** puedes cargar [bibliotecas de componentes](../desktop/COMPONENT_LIBRARIES.md) en formato `.nodalab-library.json`. Estos archivos contienen datos.
 
-```text
-~/.nodalab/libraries/
-```
+## Simulación opcional de microcontroladores
 
-Desde **Settings → External libraries** se puede abrir la carpeta, instalar
-un paquete y recargar la lista. La instalación usa `pip` con `--target`, sin
-modificar el entorno global de Python.
+NODALAB admite paquetes locales de Python para los perfiles RP2040 y AVR. Instala un archivo wheel de confianza desde **Ajustes** o sigue las [instrucciones para los complementos de simulación](microcontroller-simulation.md). Los paquetes se guardan en `~/.nodalab/libraries`. Puedes indicar un intérprete mediante la ruta absoluta en `NODALAB_PYTHON`.
 
-## Backends de simulación
+La interfaz, el catálogo y los controles de las placas se implementan en Rust. El [adaptador RP2040](../desktop/src/dialogs/serial/rp2040.py) busca el punto de entrada `rp2040` del grupo `nodalab.backends` y ejecuta el firmware en un proceso separado. AVR requiere además el auxiliar de simavr.
 
-Una librería que quiera exponer un simulador a NODALAB debe publicar un entry
-point en el grupo `nodalab.backends`:
-
-```toml
-[project.entry-points."nodalab.backends"]
-pic16f887 = "mi_backend.pic16f887:create_backend"
-```
-
-NODALAB descubre ese backend y lo carga bajo demanda. El núcleo solo conoce
-contratos genéricos: `schematic_components()`, `create_runtime()` y, de forma
-opcional, `create_component_controller(component, context)`. El backend puede
-publicar la definición visual, propiedades, controles y simulación sin añadir
-ramas específicas al programa principal.
-
-El primer backend de desarrollo de NODALAB se encuentra en
-`backends/nodalab-rp2040-backend`. Se puede instalar localmente con:
-
-```bash
-./.venv/bin/python -m pip install --target ~/.nodalab/libraries \
-  ./backends/nodalab-rp2040-backend
-```
-
-Al recargar Settings debe aparecer como `rp2040`. Al reiniciar NODALAB, el
-backend publica el símbolo de la placa en una categoría separada del catálogo;
-solo entonces se puede colocar en el esquemático. Incluye una definición de 40
-pines, su runtime, el controlador de interfaz y la carga de firmware. El núcleo
-solo aloja ese controlador y conecta sus eventos con la simulación; no contiene
-reglas específicas de esta placa.
-
-Para una instalación reproducible también se puede usar la terminal:
-
-```bash
-./.venv/bin/python -m pip install --target ~/.nodalab/libraries nombre-del-backend
-```
-
-Las librerías externas ejecutan código con los permisos del usuario. Instala
-solo paquetes de confianza.
+Los complementos externos ejecutan código con los permisos del usuario. Instala solo paquetes de confianza.

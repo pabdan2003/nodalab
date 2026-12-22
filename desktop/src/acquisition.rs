@@ -18,7 +18,7 @@ impl Trace {
                 .fold((v, v), |(lo, hi), &(_, v)| (lo.min(v), hi.max(v))),
         )
     }
-    // PyQt measures the median crossing interval of the visible trace,
+    // Measure the median crossing interval of the visible trace,
     // rather than substituting the generator setting for the measurement.
     pub fn frequency(&self, time_div: f64) -> Option<f64> {
         let (lo, hi) = self.range()?;

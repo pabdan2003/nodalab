@@ -54,7 +54,7 @@ Puedes indicar explícitamente los ejecutables `klayout` y `kpex`. El campo `sta
 
 El modo por proyecto verifica un archivo GDSII. El editor permite verificar directamente la celda activa. La cobertura de los decks y el cierre de fabricación se documentan por separado en la [ruta de NODALAB](eda-roadmap.md). [Modo por lotes de KLayout](https://www.klayout.de/command_args.html) · [Extracción con KPEX](https://iic-jku.github.io/kpex-website/doc/doc.html)
 
-Para automatizar los trabajos, ejecuta `python -m nodalab.engine.native_eda_jobs testbench testbench.json resultados` o usa `asic`, `synthesis`, `physical` o `power` con el proyecto correspondiente. El comando devuelve 1 si falla una comprobación o existe una infracción de DRC, y 2 si falla la configuración.
+Consulta los trabajos y sus resultados desde **Flujo EDA…**.
 
 ### Diseño interactivo en Microelectrónica
 
@@ -69,17 +69,6 @@ Para automatizar los trabajos, ejecuta `python -m nodalab.engine.native_eda_jobs
 
 En el inversor de ejemplo, **Reparar PMOS · pSD** eliminó dos infracciones de cobertura y dejó nueve de densidad. Ambos diseños pasaron LVS y produjeron 26 resistencias y 67 capacitancias. KPEX trató el pozo N como conexión ideal al faltar la resistencia de hoja. Estos resultados no certifican fabricación.
 
-#### Interfaz anterior en Qt
-
-Abre **Microelectrónica** con ⇧⌘I en macOS o Ctrl+Mayús+I en Linux. Para repetir la prueba abre [INV.gds](../examples/asic/mask-inverter/INV.gds) y elige la celda INV. El editor trabaja con el PDK instalado en `~/.nodalab/eda/ihp-open-pdk/ihp-sg13g2` y comprueba la revisión `e73adb4045731ddec21634146d536380057f6a26`. El flujo por proyecto permite indicar otras rutas.
-
-- **MOS** crea una instancia de una celda reutilizable de baja tensión. W es el ancho por dedo. L, W y las coordenadas usan una cuadrícula de 5 nm en diseños con unidad de 1 nm. El contacto de cuerpo queda a la izquierda, la compuerta común arriba y los contactos de fuente y drenador se alternan. Cablea explícitamente el cuerpo y las columnas que deban unirse. Comprueba la distancia a los contactos de pozo en dispositivos anchos.
-- En Metal1–5 selecciona el tipo 0 y pulsa **Autorruteo**. Marca dos puntos de la misma red. La búsqueda Manhattan evita las cajas de los otros conductores de esa capa y penaliza los codos. No deduce la conectividad de un esquema ni inserta vías. **Terminal** añade texto de puerto de tipo 25 sobre el metal.
-- **DRC en vivo** anticipa anchos mínimos al dibujar y lanza el deck base de KLayout tras 350 ms de inactividad. Elige una marca para centrarla. Se muestran hasta 500 marcas localizables. El botón **DRC** ejecuta los cuatro decks sobre una copia del estado actual.
-- Para **LVS** selecciona [INV.cdl](../examples/asic/mask-inverter/INV.cdl). **PEX** extrae la red RC. En los resultados pulsa **Simular PEX**. Con A como entrada, Y como salida, VDD a 1,2 V, VSS a tierra y período de 1 ns, Y invierte A. El ejemplo pasó el deck base y LVS, con 26 resistencias y 67 capacitancias extraídas. Es una celda aislada sin relleno global.
-- **Escritorio Rust.** En Microelectrónica abre **Simular PEX…** y selecciona un archivo ya extraído. Admite un subcircuito plano de tres o cuatro puertos con R y C, o de cuatro puertos con MOS. Presupuesto de 512 KiB, 128 posiciones de nodo y 4096 dispositivos. Las etiquetas SG13G2 se interpretan por polaridad y geometría. Se utiliza el modelo genérico de NODALAB.
-- **Flujo de diseño** permite ejecutar los proyectos de banco RTL, síntesis y colocación y ruteo descritos en esta guía.
-
 ### Ruteo multicapa y caracterización externa de referencia
 
 Abre [INV-open.gds](../examples/asic/multilayer/INV-open.gds), elige INV y pulsa **Rutear redes** con ancho de 200 nm. Las etiquetas de **Terminal** del mismo nombre en la celda activa definen una red. La herramienta comprueba qué terminales ya están unidos, busca rutas entre islas por Metal1–5 y genera Via1–4 con metal de aterrizaje. Revisa continuidad y conflictos de nombres antes de guardar el cambio como una operación de deshacer. Comprueba los resultados con DRC y LVS usando [INV.cdl](../examples/asic/mask-inverter/INV.cdl). El [segundo ejemplo](../examples/asic/multilayer/ports.gds) incluye dos redes de tres terminales.
@@ -88,7 +77,7 @@ El ruteador de celdas usa obstáculos rectangulares conservadores y orden secuen
 
 **Demostración independiente.** Abre **Verificación → Inversor CMOS genérico → Simular** en la versión Rust. El ejemplo integrado tiene dos transistores, dos resistencias y dos condensadores. La opción `--check-mos` comprueba cinco variantes y una muestra estadística sin modelos externos. El ejemplo extraído con 26 R y 67 C se utiliza en las pruebas. [Alcance y licencias](mos-runtime.md).
 
-**Caracterización opcional para desarrollo.** Este puente queda excluido del escritorio Rust. Para probarlo desde el código fuente, usa `python scripts/build_native.py --external-psp` y la revisión del PDK indicada arriba con los directorios `ihp-sg13g2/libs.tech/ngspice` y `ihp-sg13g2/libs.tech/verilog-a`. Instala ngspice con OSDI y OpenVAF-Reloaded. Desde `ihp-sg13g2/libs.tech/verilog-a` compila para la arquitectura local. Después de la prueba vuelve a compilar con `python scripts/build_native.py`.
+**Caracterización opcional para desarrollo.** Este puente queda excluido del escritorio Rust. Para probarlo desde el código fuente, usa `cargo build --locked --manifest-path native/Cargo.toml --features external-psp` y la revisión del PDK indicada arriba con los directorios `ihp-sg13g2/libs.tech/ngspice` y `ihp-sg13g2/libs.tech/verilog-a`. Instala ngspice con OSDI y OpenVAF-Reloaded. Desde `ihp-sg13g2/libs.tech/verilog-a` compila para la arquitectura local. Después de la prueba vuelve a compilar con `cargo build --locked --manifest-path native/Cargo.toml`.
 
 ```sh
 mkdir -p "$HOME/.nodalab/eda/psp"
@@ -97,7 +86,7 @@ for model in psp103 psp103_nqs; do
 done
 ```
 
-**Validación reproducible.** Desde la raíz del proyecto ejecuta `NODALAB_TEST_PSP=1 python -m pytest tests/test_multilayer.py`. El inversor ruteado conectó cuatro redes con dos vías. DRC básico limpio, LVS coincidente y 21 resistencias y 56 capacitancias extraídas. En ngspice 47 a 27 °C y 1,2 V se midió el cruce de 0,6 V del segundo ciclo con período de 1 ns, flancos de 10 ps y sin carga externa. Se contrastó con ngspice usando directamente el subcircuito extraído y el mismo parámetro poslayout.
+**Validación histórica.** El inversor ruteado conectó cuatro redes con dos vías. DRC básico limpio, LVS coincidente y 21 resistencias y 56 capacitancias extraídas. En ngspice 47 a 27 °C y 1,2 V se midió el cruce de 0,6 V del segundo ciclo con período de 1 ns, flancos de 10 ps y sin carga externa. Se contrastó con ngspice usando directamente el subcircuito extraído y el mismo parámetro poslayout.
 
 | Esquina | Salida descendente (ps) | Salida ascendente (ps) |
 |---|---:|---:|
@@ -166,7 +155,7 @@ El caso sintético recupera τ = 2 s, Ea = 0,72 eV y n = 1,8. La prueba contrast
 
 #### Referencias externas de la entrega 6
 
-Con datos del proveedor se puede sustituir `fit` en `transient.package` por `foster`, una lista de 1 a 64 pares [resistencia térmica en K/W, constante de tiempo en segundos]. Se suman las respuestas de los polos a la potencia común. La suma de resistencias debe concordar con `theta_ja_k_per_w` dentro de `max_error_k_per_w`. Si se incluyen muestras `check`, también se exige esa tolerancia para cada tiempo. Con cero muestras de control solo se comprueba el límite estacionario. Ver [pruebas reproducibles](../tests/test_power_references.py).
+Con datos del proveedor se puede sustituir `fit` en `transient.package` por `foster`, una lista de 1 a 64 pares [resistencia térmica en K/W, constante de tiempo en segundos]. Se suman las respuestas de los polos a la potencia común. La suma de resistencias debe concordar con `theta_ja_k_per_w` dentro de `max_error_k_per_w`. Si se incluyen muestras `check`, también se exige esa tolerancia para cada tiempo. Con cero muestras de control solo se comprueba el límite estacionario. Ver [pruebas de referencia](../native/power_grid/references.rs).
 
 | Referencia | Resultado | Alcance |
 |---|---|---|
@@ -174,7 +163,7 @@ Con datos del proveedor se puede sustituir `fit` en `transient.package` por `fos
 | [onsemi AND8380/D, tabla 6](https://www.onsemi.com/download/application-notes/pdf/and8380-d.pdf) | WDFN6 506AP, cobre de 2 oz. Dos redes de diez polos dan 69,669 y 186,369 K/W frente a 69,7 y 186,3 K/W publicados. Se comprueban también el calentamiento y el enfriamiento por superposición analítica. | Referencia externa para el algoritmo térmico. |
 | [Zhang et al., fig. 10](https://doi.org/10.3390/mi16040458) | Ajuste con cuatro condiciones de AlCu. A 225 °C ambiente y 2,40 mA, la condición reservada da 52,22 h frente a 57,6 h experimentales (−9,33 %). Umbral de fallo de +10 % de resistencia. | Banco de prueba externo con temperatura ambiente. Los parámetros ajustados no se aplican a SG13G2. |
 
-Reproducir con `cargo test --manifest-path native/Cargo.toml --release independent_alcu_benchmark -- --nocapture` y, tras compilar la biblioteca, `python -m pytest tests/test_power_references.py`.
+Reproducir con `cargo test --manifest-path native/Cargo.toml --release independent_alcu_benchmark -- --nocapture`.
 
 El [bloque de referencia](../examples/asic/register/config.mk) define el área de diseño. [IHP ofrece varios encapsulados](https://github.com/IHP-GmbH/TO_Apr2025#packaging-options-and-bonding-plan). Para cerrar la validación física se requiere identificar el dado, encapsulado, montaje y PCB, obtener la respuesta unión-ambiente de esa configuración y usar cargas representativas. Solicitar al [servicio de prototipado de IHP](https://www.ihp-microelectronics.com/services/research-services/mpw-prototyping-service) las series de vida por geometría con temperatura del conductor, corriente, criterio de fallo y percentil coherentes, reservando condiciones independientes de control.
 

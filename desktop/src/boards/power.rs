@@ -468,8 +468,8 @@ mod tests {
         }
     }
     #[test]
-    fn usb_rails_and_loaded_gpio_match_pyqt_reference_within_ten_microvolts() {
-        // Physical Qt reference (tests/test_board_power.py): actual MNA
+    fn usb_rails_and_loaded_gpio_match_reference_within_ten_microvolts() {
+        // Board power regression: actual MNA
         // operating point with the board driving HIGH into 1 kΩ to ground.
         for k in boards::TYPES {
             let (s, _) = fixture(k, "auto", &[], 1000., 1.);

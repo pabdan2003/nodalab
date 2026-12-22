@@ -2,7 +2,7 @@
 
 ## Built-in model
 
-Rust desktop build 37 uses the project's [Level 1 channel](../native/mosfet.rs)
+The desktop uses the project's [Level 1 channel](../native/mosfet.rs)
 and [four-terminal transient solver](../native/mask/cmos.rs) under [MIT](../LICENSE).
 The [inverter](../nodalab/assets/cmos-demo.spice) uses two transistors and an
 explicit RC load. No downloads, subprocesses or foundry libraries are needed.
@@ -62,15 +62,11 @@ their own licenses. They are not covered by the NODALAB MIT license.
   The executable is in `src`. You may replace it with a compatible rebuild.
 - OpenVAF-Reloaded v24.0.2mob is a build tool, not shipped in the application.
   To regenerate the two modules, run `openvaf-r --target_cpu generic -D__NGSPICE__ -o psp/NAME.osdi sources/psp103/NAME.va`
-  for NAME equal to psp103 and psp103_nqs. The packaging script also handles
-  macOS signatures. See [compiler releases](https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v24.0.2mob).
+  for NAME equal to psp103 and psp103_nqs. See [compiler releases](https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v24.0.2mob).
 
-For a local reference build only, `scripts/package_mos.py` stages third-party
-sources, notices and modules separately. Keep that output out of installers.
-Compiling the optional bridge via `python scripts/build_native.py --external-psp`
-does not install any third-party tools. Use an independently installed toolchain
-and explicitly request `backend="psp"` when calling `simulate_pex`. Rebuild with
-the default options when finished. See [local setup](rtl-asic.md).
+For local development, `cargo build --locked --manifest-path native/Cargo.toml --features external-psp`
+builds the optional bridge. Install reference tools separately and keep them
+out of desktop installers. See [local setup](rtl-asic.md).
 
 KLayout and KPEX are external layout tools. No permission to redistribute
 them or a process kit is inferred from this project's license.

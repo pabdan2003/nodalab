@@ -1031,10 +1031,7 @@ mod tests {
     }
 
     #[test]
-    fn footprint_properties_qt_reference_optional() {
-        let Some(python) = std::env::var_os("NODALAB_QA_FOOTPRINT_PYTHON") else {
-            return;
-        };
+    fn footprint_properties_survive_serialization() {
         let original = fixture(
             footprint("R", "R_Axial_P10.16mm", &["SIG", "GND"]),
             json!([]),
@@ -1047,92 +1044,50 @@ mod tests {
             side: Some("B.Cu".into()),
         };
         let mut w = workspace(&original);
-        let dir = tempfile::tempdir().unwrap();
-        let old = dir.path().join("initial.kpcb");
-        let changed = dir.path().join("changed.kpcb");
-        std::fs::write(&old, serde_json::to_vec(&original).unwrap()).unwrap();
         w.edit_footprint_properties(0, &patch, false).unwrap();
-        std::fs::write(&changed, w.bytes().unwrap()).unwrap();
-        let script = r#"import json,sys
-from PyQt6.QtWidgets import QApplication
-from nodalab.pcb import PcbBoard
-from nodalab.ui.pcb_editor import PcbEditorWidget
-app=QApplication([])
-raw=lambda p:json.load(open(p))["board"]
-board=PcbBoard.from_dict(raw(sys.argv[1]))
-editor=PcbEditorWidget(board=board)
-f=board.footprints[0]
-assert not editor.property_names(f).__contains__("reference")
-assert editor.apply_properties(f,dict(footprint_name="R_0805",x_mm=25.3125,y_mm=18.875,angle=-43.8125,value="3.3 kΩ",side="B.Cu"))
-qt=board.to_dict()["footprints"][0]; rust=raw(sys.argv[2])["footprints"][0]
-for key in ("reference","component_type","footprint_name","x_mm","y_mm","angle","value","side","pads","silkscreen"):
-    assert qt[key]==rust[key],(key,qt[key],rust[key])
-print("Qt Properties matches atomic footprint, exact coordinate/angle, PCB value, side, pads and nets.")
-"#;
-        let run = std::process::Command::new(python)
-            .args(["-c", script])
-            .arg(old)
-            .arg(changed)
-            .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap())
-            .env("QT_QPA_PLATFORM", "offscreen")
-            .env("XDG_CONFIG_HOME", dir.path())
-            .env("PYTHONDONTWRITEBYTECODE", "1")
-            .output()
-            .unwrap();
-        assert!(
-            run.status.success(),
-            "{}",
-            String::from_utf8_lossy(&run.stderr)
+        let saved: Value = serde_json::from_slice(&w.bytes().unwrap()).unwrap();
+        let fp = &saved["board"]["footprints"][0];
+        assert_eq!(fp["footprint_name"], "R_0805");
+        assert_eq!(pcb::mm(fp), (25.3125, 18.875));
+        assert_eq!(fp["angle"], -43.8125);
+        assert_eq!(fp["value"], "3.3 kΩ");
+        assert_eq!(fp["side"], "B.Cu");
+        assert_eq!(fp["pads"][0]["net"], "SIG");
+        assert_eq!(fp["pads"][1]["net"], "GND");
+        assert_eq!(
+            workspace(&saved).effective_board().unwrap()["footprints"][0],
+            *fp
         );
-        println!("{}", String::from_utf8_lossy(&run.stdout));
     }
 
     #[test]
-    fn footprint_replacement_qt_reference_optional() {
-        let Some(python) = std::env::var_os("NODALAB_QA_FOOTPRINT_PYTHON") else {
-            return;
-        };
+    fn footprint_replacement_maps_reversed_pads_by_number() {
         let mut f = footprint("R", "R_Axial_P10.16mm", &["SIG", "0"]);
         f["side"] = json!("B.Cu");
         f["angle"] = json!(90.);
         f["pads"].as_array_mut().unwrap().reverse();
         let original = fixture(f, json!([]));
         let mut w = workspace(&original);
-        let dir = tempfile::tempdir().unwrap();
-        let src = dir.path().join("source.kpcb");
-        let dest = dir.path().join("changed.kpcb");
-        std::fs::write(&src, serde_json::to_vec(&original).unwrap()).unwrap();
         w.replace_footprint(0, "R_0805").unwrap();
-        std::fs::write(&dest, w.bytes().unwrap()).unwrap();
-        let script = r#"import json,sys
-from PyQt6.QtWidgets import QApplication
-from nodalab.pcb import PcbBoard
-from nodalab.ui.pcb_editor import PcbEditorWidget
-app=QApplication([])
-raw=lambda name: json.load(open(name))['board']
-board=PcbBoard.from_dict(raw(sys.argv[1]))
-editor=PcbEditorWidget(board=board)
-assert editor.apply_properties(board.footprints[0], {'footprint_name':'R_0805'})
-qt=board.to_dict()['footprints'][0]
-rust=raw(sys.argv[2])['footprints'][0]
-for key in ('reference','component_type','value','x_mm','y_mm','angle','width_mm','height_mm','side','pads','silkscreen'):
-    assert qt[key]==rust[key], (key,qt[key],rust[key])
-print('Legacy Qt agrees on THT→0805 named nets, reversed source order, mirrored/rotated geometry and kept placement')"#;
-        let out = std::process::Command::new(python)
-            .args(["-c", script])
-            .arg(src)
-            .arg(dest)
-            .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap())
-            .env("QT_QPA_PLATFORM", "offscreen")
-            .env("XDG_CONFIG_HOME", dir.path())
-            .env("PYTHONDONTWRITEBYTECODE", "1")
-            .output()
-            .unwrap();
-        assert!(
-            out.status.success(),
-            "{}",
-            String::from_utf8_lossy(&out.stderr)
+        let saved: Value = serde_json::from_slice(&w.bytes().unwrap()).unwrap();
+        let fp = &saved["board"]["footprints"][0];
+        assert_eq!(fp["footprint_name"], "R_0805");
+        for key in [
+            "reference",
+            "component_type",
+            "value",
+            "x_mm",
+            "y_mm",
+            "angle",
+            "side",
+        ] {
+            assert_eq!(fp[key], original["board"]["footprints"][0][key]);
+        }
+        assert_eq!(fp["pads"][0]["net"], "SIG");
+        assert_eq!(fp["pads"][1]["net"], "0");
+        assert_eq!(
+            workspace(&saved).effective_board().unwrap()["footprints"][0],
+            *fp
         );
-        println!("{}", String::from_utf8_lossy(&out.stdout));
     }
 }

@@ -160,7 +160,7 @@ Q1 C B 0 APT
         "device fixture: A={a:.12} V, ID={id:.12} A, MOS ID={mos_current:.12} A, BJT IC={bjt_current:.12} A"
     );
     // The operating point includes the solver's tiny node shunt. Also
-    // compare the exact circuit to the measured PyQt6 fixture independently.
+    // compare the exact circuit to the measured fixture independently.
     assert!((id - 4e-9 * ((a - 15. * id) / (1.7 * 0.02585)).exp_m1()).abs() < 1e-8);
     assert!((a - 0.6395833696038193).abs() < 1e-6);
     assert!((mos_current - 0.0005000005).abs() < 1e-9);

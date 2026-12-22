@@ -77,10 +77,6 @@ class AvrBackend:
         from .firmware import load_firmware
         return load_firmware(path)
 
-    def create_component_controller(self, component, context):
-        from .component_controller import AvrComponentController
-        return AvrComponentController(component, context)
-
 
 def create_standard() -> AvrBackend:
     return AvrBackend("avr-328p-standard")

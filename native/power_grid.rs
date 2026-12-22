@@ -1,5 +1,7 @@
 //! Static and transient analysis of power grids with ideal supply pads.
 mod calibration;
+#[cfg(test)]
+mod references;
 mod transient;
 use crate::eda_jobs::{dir, file, write_new};
 use crate::spice_expression::Parameters;

@@ -9,10 +9,10 @@ permissions:
   contents: read
 
 jobs:
-  preview:
+  desktop:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Set up Rust
         run: |
           rustup update stable
@@ -25,6 +25,13 @@ jobs:
           rustfmt --edition 2024 --check native/desktop.rs
           cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets
           cargo test --manifest-path desktop/Cargo.toml --locked
+      - name: Test optional RP2040 runtime with the desktop
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pico-env"
+          export NODALAB_PYTHON="$RUNNER_TEMP/pico-env/bin/python"
+          export NODALAB_TEST_RP2040_LIBRARY="$RUNNER_TEMP/pico-library"
+          "$NODALAB_PYTHON" -m pip install --target "$NODALAB_TEST_RP2040_LIBRARY" ./backends/nodalab-rp2040-backend
+          cargo test --locked --manifest-path desktop/Cargo.toml serial::pico:: -- --ignored
       - name: Verify STEP geometry and macOS adapters
         run: |
           cargo test --locked --manifest-path native/Cargo.toml mask::cmos

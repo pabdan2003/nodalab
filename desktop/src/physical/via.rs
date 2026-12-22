@@ -895,18 +895,9 @@ mod tests {
         assert!(w.through_via_edit("A", (21., 17.)).is_err());
     }
 
-    // Explicit opt-in comparison with the old app. PyQt is never an application dependency.
     #[test]
-    fn through_via_qt_reference_optional() {
-        let Some(python) = std::env::var_os("NODALAB_QA_VIA_PYTHON") else {
-            return;
-        };
-        let dir = tempfile::tempdir().unwrap();
-        let src = dir.path().join("source.kpcb");
-        let out = dir.path().join("copy.kpcb");
-        let orig = board();
-        std::fs::write(&src, serde_json::to_vec(&orig).unwrap()).unwrap();
-        let mut w = ws(&orig);
+    fn through_via_edit_serializes_valid_placements_only() {
+        let mut w = ws(&board());
         w.handle(Event::BeginThroughVia).unwrap();
         let clicks = [
             (5., 3.),
@@ -929,42 +920,14 @@ mod tests {
         w.handle(Event::Via(Action::Edit(Field::Drill, "0.5".into())))
             .unwrap();
         w.handle(Event::MoveThroughVia(0, (11., 13.))).unwrap();
-        std::fs::write(&out, w.bytes().unwrap()).unwrap();
-        let py = r#"import json,sys
-from PyQt6.QtWidgets import QApplication
-from PyQt6.QtCore import QPointF
-from nodalab.pcb import PcbBoard
-from nodalab.ui.pcb_editor import PcbEditorWidget
-app=QApplication([])
-def read(p):
-    with open(p) as f: return PcbBoard.from_dict(json.load(f)["board"])
-b=read(sys.argv[1]); editor=PcbEditorWidget(board=b)
-result=[]
-for p in json.loads(sys.argv[3]):
-    if editor._pending_via is None: editor._pending_via=("A",("F.Cu","B.Cu"),"mechanical")
-    result.append(editor._place_pending_via(QPointF(*p)))
-assert result==json.loads(sys.argv[4]),(result,sys.argv[4])
-assert editor.apply_properties(b.vias[0],{"diameter_mm":1.0,"drill_mm":0.5,"x_mm":11.0,"y_mm":13.0})
-assert b.to_dict()["vias"]==read(sys.argv[2]).to_dict()["vias"],(b.to_dict()["vias"],read(sys.argv[2]).to_dict()["vias"])
-print("Qt offscreen:",result,b.to_dict()["vias"])"#;
-        let out = std::process::Command::new(python)
-            .args(["-c", py])
-            .arg(&src)
-            .arg(&out)
-            .arg(serde_json::to_string(&clicks).unwrap())
-            .arg(serde_json::to_string(&rust).unwrap())
-            .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap())
-            .env("QT_QPA_PLATFORM", "offscreen")
-            .env("QT_LOGGING_RULES", "*.debug=false")
-            .env("XDG_CONFIG_HOME", dir.path())
-            .env("PYTHONDONTWRITEBYTECODE", "1")
-            .output()
-            .unwrap();
-        assert!(
-            out.status.success(),
-            "{}",
-            String::from_utf8_lossy(&out.stderr)
+        assert_eq!(rust, [true, false, false, false, false, false, true]);
+        let saved: Value = serde_json::from_slice(&w.bytes().unwrap()).unwrap();
+        let vias = &saved["board"]["vias"];
+        assert_eq!(vias.as_array().unwrap().len(), 2);
+        assert_eq!(
+            vias[0],
+            json!({"x_mm":11.,"y_mm":13.,"net":"A","drill_mm":0.5,"diameter_mm":1.,"layers":["F.Cu","B.Cu"],"technology":"mechanical"})
         );
-        println!("{}", String::from_utf8_lossy(&out.stdout));
+        assert_eq!(ws(&saved).effective_board().unwrap()["vias"], *vias);
     }
 }

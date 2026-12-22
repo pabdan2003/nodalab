@@ -1,10 +1,10 @@
-# NODALAB en Rust
+# Escritorio de NODALAB
 
-Vista previa del escritorio en Iced. Enlaza el motor de `native/` como biblioteca de Rust. El escritorio actual sigue usando la interfaz C de ese motor. La vista previa se ejecuta sin Python ni Qt y se distribuye localmente con un identificador de aplicación independiente.
+La interfaz usa Iced y enlaza directamente el motor de simulación como biblioteca de Rust. Consulta la [arquitectura](../docs/architecture.md).
 
 Consulta la [comparación por interfaz](PARITY.md) para ver las diferencias y las herramientas pendientes.
 
-## Probar la migración
+## Ejecutar desde el código fuente
 
 Ejecuta estos comandos desde la raíz del repositorio con Rust estable actualizado.
 
@@ -17,13 +17,13 @@ cargo run --manifest-path desktop/Cargo.toml --locked -- --es examples/light-cyc
 
 En macOS, `sh scripts/build_rust_macos.sh` genera `dist/rust-preview/NODALAB.app` con firma local. El empaquetado usa Python 3 para recopilar avisos y las herramientas de desarrollo de Apple para comprobar el paquete. La app no cambia el programa predeterminado para abrir documentos.
 
-- **Esquema.** Abre o arrastra un archivo `.csin`. Selecciona componentes, gira con R, conecta con W y restablece el zoom con F. Usa las pestañas para cambiar de hoja. La simulación incluye la hoja activa y las hojas enlazadas por etiquetas de red. Guarda una copia y comprueba los resultados en el editor actual antes de sustituir un original.
+- **Esquema.** Abre o arrastra un archivo `.csin`. Selecciona componentes, gira con R, conecta con W y restablece el zoom con F. Usa las pestañas para cambiar de hoja. La simulación incluye la hoja activa y las hojas enlazadas por etiquetas de red.
 - **Sensores.** En el ejemplo del divisor de luz, selecciona R2. Ajusta los lux o el porcentaje y define la iluminación correspondiente al 100 %. En *Propiedades* puedes definir un perfil temporal, el retardo y, para los modelos térmicos compatibles, el autocalentamiento.
 - **Análisis.** En *Herramientas* puedes calcular CC, CA a una frecuencia, un barrido o un transitorio. Configura el intervalo en *Configurar simulación*. Selecciona un componente y arrastra el cursor de la gráfica para consultar las lecturas. *Archivo* permite exportar las muestras a CSV.
 - **PCB.** En *Espacios* genera una placa a partir de la hoja activa o abre un archivo `.kpcb`. Comprueba las huellas y las redes. Puedes medir, filtrar capas, añadir pistas entre pads de una misma red y colocar imágenes PNG, JPEG y BMP en la serigrafía delantera o trasera.
 - **Microelectrónica.** Crea una biblioteca GDSII o abre `examples/asic/mask-inverter/INV.gds`. En **Geometría** selecciona, desplaza o transforma figuras. Termina cada polígono o trazo con el botón del panel. En **Geometría → Celda** usa **+** para crear una celda. **Instancia…** permite elegir una celda y colocarla en el lienzo. **Enrutar redes** conecta terminales por nombre. Puedes deshacer y rehacer entre celdas. El editor conserva los registros originales al escribir una copia.
 
-## Edición común en la compilación 40
+## Edición común
 
 Selecciona los componentes, huellas o figuras que quieras girar. En macOS usa **⌘+** o **⌘=** para girar 90° a la derecha y **⌘−** para girar 90° a la izquierda. En los demás sistemas usa Ctrl. **R** gira a la derecha, **F** encuadra el diseño y los signos **+** y **−** solos controlan el zoom. Los campos de texto y los controles de simulación conservan sus propias teclas mientras están activos.
 
@@ -78,7 +78,7 @@ El intérprete nativo admite registros de 1 a 32 bits, operaciones lógicas acot
 
 Al abrir un archivo se muestra la última hoja. **Ver → Encuadrar circuito** muestra todos los componentes. F o ⌘0 restauran la vista inicial. Antes de cambiar de hoja corrige cualquier campo de instrumento marcado como inválido.
 
-En **Subcircuitos → Importar .sub.json** puedes guardar un bloque de datos de hasta 4 MB con 1 a 128 puertos. Importa primero los bloques que use internamente. Si ya existe otro bloque con el mismo nombre, se conserva el anterior. Los paquetes Python listados en Ajustes se ejecutan en la edición PyQt6.
+En **Subcircuitos → Importar .sub.json** puedes guardar un bloque de datos de hasta 4 MB con 1 a 128 puertos. Importa primero los bloques que use internamente. Si ya existe otro bloque con el mismo nombre, se conserva el anterior.
 
 El osciloscopio permite elegir la fuente de hardware en una ventana separada. Si se interrumpe la conexión, confirma la configuración al reconectar. Una nueva adquisición descarta los fragmentos de la anterior. En el monitor AVR puedes usar las referencias del puerto o de la placa, por ejemplo D13 corresponde a PB5 en ATmega328P y a PB7 en ATmega2560.
 
@@ -188,7 +188,7 @@ Las ocho pruebas `pcb34` y las once pruebas `pcb35` se ejecutan en Rust. Para gu
 
 ## Alcance
 
-**Bode / Función de transferencia** usa una copia de la hoja, con la fuente seleccionada a 1 V RMS y las otras excitaciones de CA anuladas. Elige salida y referencia, de 10 a 5000 puntos y escala lineal o logarítmica. La ganancia está en dB. El cruce de −3 dB se mide respecto al primer punto, como en el diálogo de Qt. Para un pasaaltas o pasabanda activa **−3 dB desde la ganancia máxima**. Incluye toda la banda de paso en el barrido. El máximo corresponde a los puntos calculados y solo se muestran cortes con cruce dentro del intervalo. El modo de zoom por área permite delimitar una región de la gráfica y el desplazamiento permite arrastrar los dos ejes. El pellizco sobre las curvas ajusta la escala de frecuencia. Usa el margen izquierdo para ajustar el eje vertical de cada gráfica. El cálculo de ruido admite una resistencia de fuente y una carga de salida. **Barrido de fuente CC** permite recorrer una fuente V o I en ambos sentidos y exportar la tabla. Ambos análisis dejan intacto el circuito.
+**Bode / Función de transferencia** usa una copia de la hoja, con la fuente seleccionada a 1 V RMS y las otras excitaciones de CA anuladas. Elige salida y referencia, de 10 a 5000 puntos y escala lineal o logarítmica. La ganancia está en dB. El cruce de −3 dB se mide respecto al primer punto. Para un pasaaltas o pasabanda activa **−3 dB desde la ganancia máxima**. Incluye toda la banda de paso en el barrido. El máximo corresponde a los puntos calculados y solo se muestran cortes con cruce dentro del intervalo. El modo de zoom por área permite delimitar una región de la gráfica y el desplazamiento permite arrastrar los dos ejes. El pellizco sobre las curvas ajusta la escala de frecuencia. Usa el margen izquierdo para ajustar el eje vertical de cada gráfica. El cálculo de ruido admite una resistencia de fuente y una carga de salida. **Barrido de fuente CC** permite recorrer una fuente V o I en ambos sentidos y exportar la tabla. Ambos análisis dejan intacto el circuito.
 
 En el ejemplo de factor de potencia, abre **Resultados → Ver triángulo de potencias** o **Herramientas → Triángulo de potencias**. El análisis toma una instantánea de las fuentes senoidales de la hoja sin iniciar ni detener la simulación. Con una sola fuente, la corrección se calcula para su tensión eficaz real y también muestra el valor normalizado a 1 V RMS. Este análisis usa fasores para una frecuencia común y no mide el FP verdadero de señales con distorsión.
 
@@ -208,9 +208,9 @@ cargo clippy --manifest-path desktop/Cargo.toml --locked --all-targets
 cargo test --manifest-path desktop/Cargo.toml --locked
 ```
 
-Para comprobar la compatibilidad con la aplicación actual, instala sus dependencias en un entorno de desarrollo, ejecuta `python scripts/build_native.py` y después `python scripts/check_rust_interop.py`. La prueba compara los valores de inserción, la tabla del subcircuito LOGICA y cuatro variantes de lógica generada al reabrirlas en Qt, los barridos en ambos filtros activos contra el diálogo de Bode original, la respuesta RC, el ruido integrado, el barrido de CC, la corrección de potencia y la captura SPI sincronizada. Abre las copias generadas por Rust con los lectores del proyecto y comprueba sondas, configuración de hardware, huellas, redes, serigrafía y geometría GDSII. En Unix también envía las mismas tramas a los dos lectores mediante pares de puertos virtuales. Compara tiempos, voltajes calibrados, disparo, puntos visibles, frecuencia, Vpp, media y RMS. El ensayo con puertos virtuales no valida los controladores USB, el reloj ni la precisión del ADC de una placa física.
+Las pruebas con puertos virtuales permiten validar tramas y lecturas. Para comprobar los controladores USB, el reloj y la precisión del ADC se necesita una placa física.
 
-Al actualizar la biblioteca de componentes, ejecuta `python scripts/export_rust_catalog.py` en ese entorno y revisa los cambios en los cuatro archivos JSON de `desktop/src/`.
+El catálogo del escritorio se mantiene en los archivos JSON de `desktop/src/`. Revisa los modelos, etiquetas, huellas y vistas previas al modificarlo y ejecuta las pruebas del escritorio.
 
 ## Distribución
 
@@ -228,11 +228,3 @@ cargo test --locked --release --manifest-path desktop/Cargo.toml
 cargo test --locked --release --manifest-path desktop/Cargo.toml bode_curves_metal -- --ignored
 cargo test --locked --release --manifest-path desktop/Cargo.toml real_avr -- --ignored
 ```
-
-Las pruebas de Python verifican la aplicación de referencia y las funciones del motor que esa aplicación usa. Para incluir las pruebas de HDL cuando las herramientas están instaladas en las carpetas locales de NODALAB, ejecuta desde el entorno de desarrollo de PyQt6 lo siguiente.
-
-```sh
-PATH="$HOME/.nodalab/eda/icarus/bin:$HOME/.nodalab/eda/verilator/bin:$PATH" QT_QPA_PLATFORM=offscreen python -m pytest -q
-```
-
-La comparación directa entre Qt y Rust se ejecuta por separado con `python scripts/check_rust_interop.py`. La aplicación Rust instalada funciona sin abrir el entorno de Python.

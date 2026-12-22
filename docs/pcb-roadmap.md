@@ -1,5 +1,7 @@
 # Ruta para un editor PCB utilizable en NODALAB
 
+> Plan histórico de la migración. Para consultar las funciones actuales, revisa la [guía de PCB](../desktop/README.md#herramientas-de-pcb) y la [arquitectura](architecture.md).
+
 ## Cómo usar la referencia
 
 La imagen sólo marca un nivel de acabado visual: colocación ordenada,
@@ -12,14 +14,14 @@ No hace falta recrear KiCad completo.
 
 NODALAB ya tiene una base útil:
 
-- `nodalab/pcb.py`: modelo en milímetros, capas `F.Cu`/`B.Cu`, pads THT/SMD,
+- `desktop/src/physical/pcb.rs`: modelo en milímetros, capas `F.Cu`/`B.Cu`, pads THT/SMD,
   footprints, pistas, vías, reglas básicas y serialización `.kpcb`.
-- `nodalab/ui/pcb_editor.py`: cuadrícula, zoom/pan, colocación y rotación de
+- `desktop/src/physical/`: cuadrícula, zoom/pan, colocación y rotación de
   footprints, contorno rectangular, ratsnest, ruteo manual, cambio de capa,
   vías, undo/redo y guardado visual.
-- `main.py` y `nodalab/ui/document_controller.py`: pestaña PCB, regeneración
+- `desktop/src/main.rs` y `desktop/src/workspaces.rs`: pestaña PCB, regeneración
   desde el esquemático y persistencia del `.kpcb` junto al `.csin`.
-- `tests/test_pcb.py` y `tests/test_editor_scene.py`: pruebas de transferencia
+- `desktop/src/physical/chrome_tests.rs`: pruebas de transferencia
   desde esquemático, geometría, persistencia y acciones básicas.
 
 Las brechas que impiden entregar una placa fiable son: DRC inexistente,
@@ -54,8 +56,8 @@ Cerrar primero los huecos de interacción sobre el modelo actual:
 6. conservar el contorno rectangular actual; los contornos arbitrarios pueden
    esperar.
 
-**Archivos principales:** `nodalab/pcb.py`, `nodalab/ui/pcb_editor.py`,
-`main.py` y las dos suites de pruebas existentes.
+**Archivos principales:** `desktop/src/physical/pcb.rs`, `desktop/src/physical/`,
+`desktop/src/main.rs` y las dos suites de pruebas existentes.
 
 **Criterio de salida:** se puede construir manualmente un diseño PCB completo
 sin tocar JSON a mano.
@@ -97,7 +99,7 @@ Añadir una acción **Run DRC**, una lista de errores/advertencias y navegación
 al objeto infractor. El núcleo debe devolver datos estructurados; la UI sólo los
 presenta.
 
-**Archivos:** mantener la lógica pequeña en `nodalab/pcb.py` mientras quepa; crear
+**Archivos:** mantener la lógica pequeña en `desktop/src/physical/pcb.rs` mientras quepa; crear
 un módulo separado sólo si el DRC deja de ser legible allí.
 
 **Criterio de salida:** el tablero de aceptación termina con cero errores DRC,

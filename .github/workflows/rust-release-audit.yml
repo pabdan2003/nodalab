@@ -1,7 +1,8 @@
 name: Rust release Linux packages
 on:
+  workflow_dispatch:
   push:
-    branches: [release-build-rust-0.1.11]
+    tags: ["v*"]
 permissions:
   contents: read
 jobs:
@@ -16,7 +17,13 @@ jobs:
             arch: arm64
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Resolve Debian version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' desktop/Cargo.toml | head -1)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version="${GITHUB_REF_NAME#v}"; fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+          echo "NODALAB_VERSION=$version" >> "$GITHUB_ENV"
       - name: Install Rust and native build prerequisites
         run: |
           rustup update stable
@@ -48,8 +55,8 @@ jobs:
         run: bash scripts/build_rust_deb_release.sh
       - name: Install package and test desktop launch in Xvfb
         run: |
-          sudo apt-get install -y "$PWD/release-output/NODALAB-0.1.11-Linux-${{ matrix.arch }}.deb"
-          test "$(dpkg-query -W -f='${Version}' nodalab)" = 0.1.11
+          sudo apt-get install -y "$PWD/release-output/NODALAB-$NODALAB_VERSION-Linux-${{ matrix.arch }}.deb"
+          test "$(dpkg-query -W -f='${Version}' nodalab)" = "$NODALAB_VERSION"
           /usr/bin/nodalab --check-mos
           ldd /usr/bin/nodalab | tee audit/installed-ldd.txt
           ! grep -Ei 'not found|libpython|libQt' audit/installed-ldd.txt

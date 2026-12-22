@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://github.com/pabdan2003/nodalab/releases/latest"><img src="https://img.shields.io/github/v/release/pabdan2003/nodalab" alt="Latest release"></a>
   <a href="https://github.com/pabdan2003/nodalab/releases"><img src="https://img.shields.io/github/downloads/pabdan2003/nodalab/total" alt="Total downloads"></a>
-  <a href="https://github.com/pabdan2003/nodalab/actions/workflows/ci.yml"><img src="https://github.com/pabdan2003/nodalab/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/pabdan2003/nodalab/actions/workflows/rust-desktop.yml"><img src="https://github.com/pabdan2003/nodalab/actions/workflows/rust-desktop.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/pabdan2003/nodalab" alt="MIT license"></a>
-  <a href="native/Cargo.toml"><img src="https://img.shields.io/badge/rust-1.85%2B-orange" alt="Rust 1.85+"></a>
+  <a href="desktop/Cargo.toml"><img src="https://img.shields.io/badge/rust-stable-orange" alt="Rust stable"></a>
 </p>
 
 # NODALAB
@@ -21,7 +21,7 @@ NODALAB is an open-source **EDA (electronic design automation)** application for
   <a href="docs/README.es.md">Documentación en español</a>
 </p>
 
-The schematic editor integrates a multimeter, two-channel oscilloscope, and function generator. NODALAB uses Python and PyQt6 for the interface and Rust for analog, digital, and mixed-signal simulation.
+The desktop uses Rust and Iced. Open a circuit, start live simulation and adjust a sensor while watching the oscilloscope. Use the same workspace to move from a schematic to a PCB.
 
 ![Rotating view of the 16-LED ring in NODALAB](docs/img/ring.gif)
 
@@ -40,13 +40,30 @@ The schematic editor integrates a multimeter, two-channel oscilloscope, and func
 - **Mixed signal** — internal bridges couple shared analog and digital nodes during co-simulation.
 - **Optional MCU simulation** — [RP2040 scripts and four AVR board profiles](docs/microcontroller-simulation.md).
 
+### Schematics and analysis
+
+- Link sheets with matching net labels. Save a selection or an entire sheet as a reusable subcircuit. Share its custom `.sub.json` definitions alongside the project.
+- Open [active filters](examples/active-filters.csin) and select a source and output in **Bode**. For a high-pass or band-pass filter, measure the −3 dB crossings relative to the maximum gain and include the passband in the sweep.
+- Inspect live pin probes, export samples to CSV or capture serial data using the [hardware protocol](firmware/README.md). The oscilloscope supports Fourier analysis and UART, I²C and SPI decoding.
+- Edit truth tables and Karnaugh maps, then generate a gate schematic. Use ideal 1–24 bit ADCs and DACs for mixed-signal experiments.
+
 ### Microelectronics
 
-**Try the CMOS inverter in the Rust desktop.** Open **Microelectronics → Verification → Generic CMOS inverter → Simulate**. Use **Simulate PEX…** for a flat, previously extracted RC or CMOS netlist. The built-in MIT-licensed Level 1 model runs offline. Its parameters are illustrative. Process-specific timing and extraction from GDS require separate tools and data. See [the model and its limits](docs/mos-runtime.md).
+**Reusable cells.** Open the [four-instance GDSII example](examples/asic/mask-cells/CMOS-cells.gds). In **Geometry → Instance…**, choose a CMOS gate (**NOT**, **AND2**, **OR2**, **XOR2**, **XNOR2**, **NAND2** or **NOR2**). Open the cell to edit all instances of that definition. Return to TOP with the cell selector.
+
+- **Create a cell** with **Cell from selection…**. The new instance replaces the selected geometry and references in place.
+- **Import GDS…** copies the selected cell and its dependencies, renaming conflicts. The copy is independent of the source file.
+- Both files must use the same database unit. Import supports unscaled individual references and rejects arrays, element properties and specially formatted text. CMOS templates require 1 nm per DBU.
+
+The example gates are separate. Route A and B on Metal2 and Y, VDD and VSS on Metal1. NOT has only input A. Before editing, open the cell and choose **Verification → LVS reference… → CMOS template**.
+
+Use compact cells for integration. The [SG13G2 GDSII and CDL examples](examples/asic/mask-cells/sg13g2/) include `_FILL` variants for checking density on isolated gates. Repeat verification after placing, routing and filling the complete layout.
+
+**Try the CMOS inverter.** Open **Microelectronics → Verification → Generic CMOS inverter → Simulate**. Use **Simulate PEX…** for a flat, previously extracted RC or CMOS netlist. The built-in MIT-licensed Level 1 model runs offline. Its parameters are illustrative. Process-specific timing and extraction from GDS require separate tools and data. See [the model and its limits](docs/mos-runtime.md).
 
 In **Select** mode, drag on empty space to select a group. Shift-click toggles individual items. Pan with two fingers on macOS or drag with the right mouse button. **EDA flow…** opens GDSII hierarchy inspection, VCD traces, RTL stepping and the [job monitor](docs/rtl-asic.md#flujo-eda-en-el-escritorio-rust). External toolchains are installed separately.
 
-The Rust editor supports GDSII cell instances, named-terminal routing on Metal1–5 and clickable diagnostics. With a local SG13G2 setup, load an LVS reference, run DRC, LVS and PEX, then simulate the extracted circuit. See the [workflow and requirements](docs/rtl-asic.md#diseño-interactivo-en-microelectrónica).
+The editor supports GDSII cell instances, named-terminal routing on Metal1–5 and clickable diagnostics. With a local SG13G2 setup, load an LVS reference, run DRC, LVS and PEX, then simulate the extracted circuit. See the [workflow and requirements](docs/rtl-asic.md#diseño-interactivo-en-microelectrónica).
 
 Open **Microelectronics** with ⌘⇧I on macOS or Ctrl+Shift+I elsewhere. Pick **Material · Ge**, choose **1 nm**, then **Zoom to grid**. Draw a rectangle or a path and save the GDSII file. The cursor shows coordinates and displacement in nanometers. New files use a 1 nm database unit. Imported files keep their original resolution.
 
@@ -54,7 +71,7 @@ The 14 material layers include Si, Ge, SiGe, GaAs, GaN, SiC, InP, dielectrics an
 
 ### Components available from the editor
 
-Version 0.1.7 adds a force-sensitive resistor, a switching PTC and a current shunt. Search within a category by part number, voltage or footprint. Try `Zener 15 DO-41` to select a 1N4744A. Hover over a result to see its packages. See [model assumptions and pinouts](docs/component-library.md).
+The library includes a force-sensitive resistor, a switching PTC and a current shunt. Search within a category by part number, voltage or footprint. Try `Zener 15 DO-41` to select a 1N4744A. Hover over a result to see its packages. See [model assumptions and pinouts](docs/component-library.md).
 
 | Category | Components |
 |---|---|
@@ -65,11 +82,7 @@ Version 0.1.7 adds a force-sensitive resistor, a switching PTC and a current shu
 | Sensors | LDR, NTC, linear PTC, strain gauge, PT100, PT1000, LM35, TMP36, TMP37 |
 | Converters | Ideal and center-tapped transformers, diode bridge rectifier |
 | Digital | AND, OR, NOT, NAND, NOR, XOR, DFF, JKFF, TFF, SRFF, binary counter, 2:1 MUX, NE555, logic state and clock |
-| Mixed signal | Automatic internal CMOS-level bridges; ADC/DAC are not canvas components |
-
-The engine API additionally exposes digital models such as XNOR, buffers,
-registers, memories and standalone A/D bridge classes. They are not all wired
-into the schematic editor.
+| Mixed signal | CMOS bridges, comparator, ADC and DAC |
 
 ### Dynamic sensors
 
@@ -77,11 +90,15 @@ Open [cyclic illumination](examples/light-cycle.csin) or the [self-heating PTC](
 
 ### Virtual instruments
 
+Use [Protoboard 3D](docs/protoboard.md) to place jumpers, move parts and run a DC simulation with the MB102 set to 3.3 V or 5 V.
+
 - **Multimeter** — DC/AC voltage, current and resistance readings between two schematic pins.
 - **Oscilloscope** — two differential channels with configurable time base and vertical scale; it can also read the optional serial hardware stream.
 - **Function generator** — sine, square and triangle waveforms with amplitude, frequency and offset controls.
 
 ### PCB layout
+
+Import a BGA ball map from CSV and fan out with short tracks or via-in-pad. Configure blind, buried or laser vias, run DRC and review the Gerber and Excellon files before fabrication. Inspect imported STEP models in the 3D viewer.
 
 Under **Board elements → Import silkscreen image…**, open a PNG, JPEG or BMP. Choose the side, width in mm and cell size. Adjust the threshold or invert the ink in the preview. Transparent pixels stay clear. Drag to place the image and use its properties to rotate or resize it. The `.kpcb` file stores the geometry. Check `F.SilkS.gbr` or `B.SilkS.gbr` after Gerber export. Bottom artwork is mirrored automatically. Check pad clearance and your manufacturer’s minimum line width.
 
@@ -93,99 +110,22 @@ Transfer a `.csin` schematic to a `.kpcb` board. Select footprints, route tracks
 - **Resistor calculator** — color code ↔ value conversion and E12/E24/E96 series.
 - **Power triangle** — P, Q, S, and power factor for AC analysis.
 - **SPICE interchange** — import and export passives, independent sources, diodes and supported BJT/MOSFET models. Review parser warnings for unsupported parameters and expressions.
-- **Themes** — support for customizable JSON themes. See [`themes/README.md`](themes/README.md) to create your own.
-
----
-
-## 📦 Installation
-
-A separate [Rust desktop preview](desktop/README.md) runs without Python or Qt. Try it with `cargo run --locked --manifest-path desktop/Cargo.toml` using current stable Rust. The preview supports a subset of schematic, PCB and GDSII workflows. The instructions below cover the full application.
-
-**Source build requirements.** Python 3.10 or later and Cargo with Rust 1.85 or later on Windows, Linux, or macOS.
-
-```bash
-git clone https://github.com/pabdan2003/nodalab.git
-cd NODALAB
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux/macOS
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/build_native.py
-python main.py
-```
-
-### Touchscreen in Kubuntu
-
-Turn on **View → Touch Mode** for a bottom toolbar with larger controls and a
-collapsible inspector. NODALAB remembers the preference.
-
-- Tap to select, place components, or mark wire and track points. In **Select**
-  mode, drag to move an item and double-tap it for its usual action.
-- Pinch to zoom and drag with two fingers to pan. Use **Pan** and **Zoom − / +**
-  if the system delivers touch as mouse input.
-- Choose **Select** to cancel an in-progress wire or track. On the PCB, tap a
-  pad and a track point, then choose **Edit → Place Via** to continue on the
-  opposite layer.
-- Open **Inspector** to see properties, layers, or simulation results.
-
-### macOS application
-
-To create the distributable macOS application, install the optional build
-tool and run:
-
-```bash
-python -m pip install ".[build,models3d]"
-sh scripts/build_macos.sh
-```
-
-This produces `dist/NODALAB.app` and `dist/NODALAB-<version>-macOS.dmg`. The DMG
-includes an **Applications** shortcut. Drag
-**NODALAB.app** onto it to install. For each new release, build it with a
-higher `version` in `pyproject.toml`. Replace the existing application in Applications to upgrade.
-New installations store user preferences and custom themes in `~/.nodalab`.
-
-With Xcode installed, the macOS build uses an Icon Composer icon with a blue gradient background and a transparent character layer.
-Pass `--app-only` to build the app without creating a DMG.
-
-Before distributing outside a small trusted group, sign and notarize the app
-with an Apple Developer certificate; otherwise macOS will show a security
-warning on first launch.
-
-### Windows installer (testing)
-
-On Windows x64, install [Inno Setup](https://jrsoftware.org/isinfo.php) and the
-optional build tool, then run PowerShell:
-
-```powershell
-py -m pip install ".[build,models3d]"
-.\scripts\build_windows.ps1
-```
-
-This produces `dist\NODALAB-<version>-Windows-x64-Setup.exe` with Start menu and
-optional desktop shortcuts.
-
-### Differential pairs and component models
-
-- In the PCB toolbar, choose **Pair** and set the copper gap. Pick two source pads on different nets, add waypoints in free space, then pick the two destination pads in the same net order. The pair stays on the active copper layer. Backspace removes the last point and Esc cancels.
-- Select a PCB footprint and choose **Edit → 3D model…** to attach a STEP or STP model. Adjust the XYZ offsets and rotations and open **3D View** to inspect the result. The tessellated model is stored with the project. Source installations can enable STEP import with `pip install ".[models3d]"`.
 
 ## Downloads
 
-Build NODALAB using the platform instructions above. Downloadable builds are available from [GitHub Releases](https://github.com/pabdan2003/nodalab/releases) when published.
-
----
+Choose a package for your platform from [GitHub Releases](https://github.com/pabdan2003/nodalab/releases/latest). This guide describes the source tree. Breadboards and reusable CMOS cells may be newer than the published packages.
 
 ## Quick start
 
-1. Start NODALAB with `python main.py`.
-2. Choose a category and component, then click the canvas to place it.
-3. Connect pins by clicking one pin and then another.
-4. Double-click a component to edit its value.
-5. Click **▶ SIMULATE**; NODALAB automatically detects DC, AC, digital, or mixed-signal mode.
+With current stable Rust and Cargo, run from the repository root.
 
-## 🧪 Examples
+```sh
+cargo run --locked --manifest-path desktop/Cargo.toml -- examples/light-divider.csin
+```
+
+Press **Simulate** to start. Double-click an instrument to open its controls. Use **W** to wire, **R** to rotate and **F** to fit the design.
+
+## Examples
 
 Open any project in [`examples/`](examples/) with **File → Open**. They are
 small, working circuits intended both for learning the editor and checking
@@ -213,109 +153,19 @@ Right-click a component and choose **Probes → Voltage** or **Current into pin*
 
 A 400 Hz square wave (±1.5 V) drives 1 kΩ in series with 470 nF. Compare the yellow input edges with the cyan capacitor voltage at 1 ms per division. The time constant is 470 µs.
 
-### Minimal example (Rust engine through the Python API)
+## Architecture
 
-This example calls NODALAB's Rust circuit solver through the `nodalab.engine` Python API.
+The [Iced desktop](desktop/src/) manages documents, instruments and editors. It links [nodalab_engine](native/) directly as a Rust library. The [architecture guide](docs/architecture.md) traces simulation, board fabrication and GDSII verification. See the [desktop guide](desktop/README.md) for shortcuts and hardware setup.
 
-```python
-from nodalab.engine import Resistor, VoltageSource, MNASolver
+## Testing and packaging
 
-solver = MNASolver()
-circuit = [
-    VoltageSource("V1", "in", "0", 10.0),
-    Resistor("R1", "in", "out", 1000.0),
-    Resistor("R2", "out", "0", 1000.0),
-]
-result = solver.solve_dc(circuit)
-print(result["voltages"]["out"])  # 5.0 V
+```sh
+cargo test --locked --manifest-path desktop/Cargo.toml
+cargo test --locked --manifest-path native/Cargo.toml
 ```
 
----
+On macOS, `sh scripts/build_rust_macos.sh --check-release` builds the Metal app and checks dependency notices. Packaging uses Apple developer tools and Python 3 to collect notices. Running the packaged desktop requires no Python installation.
 
-## 🗂️ Project structure
+## License
 
-```
-NODALAB/
-├── main.py                  # Entrypoint (opens the main window)
-├── nodalab/                  # Main package
-│   ├── circuit_analyzer.py  # Simulation-mode classification and mixed-boundary detection
-│   ├── spice.py             # Basic SPICE import/export
-│   ├── theme_manager.py     # Theme loading and persistence
-│   ├── engine/
-│   │   ├── mna.py           # MNA solver (DC, AC, transient)
-│   │   ├── components.py    # Analog component models
-│   │   ├── digital_engine.py# Event-driven digital simulator
-│   │   ├── bridges.py       # Analog ↔ digital converters
-│   │   └── mixed_signal.py  # Mixed-signal simulation coordinator
-│   └── ui/
-│       ├── scene.py         # QGraphics scene and netlist construction
-│       ├── items/           # ComponentItem, WireItem
-│       ├── dialogs/         # Instruments and configuration dialogs
-│       └── style.py         # Theme, fonts, and visual constants
-├── themes/                  # JSON themes (data)
-├── examples/                 # Ready-to-open .csin circuits
-├── firmware/                # Protocol and firmware examples for a physical probe
-├── docs/external-libraries.md # Optional backend installation
-└── tests/                   # pytest suite (engine, editor, SPICE, and project I/O)
-```
-
----
-
-## ✅ Testing
-
-```bash
-pip install -r requirements-dev.txt
-python scripts/build_native.py
-pytest -v
-```
-
-Pushes to `main` and pull requests run the suite on Python 3.10, 3.11 and 3.12 through GitHub Actions (see `.github/workflows/ci.yml`).
-
----
-
-## 🛣️ Roadmap
-
-See the [changelog](CHANGELOG.md) for changes in the working version.
-
-- [x] Migrate tests to `pytest` + GitHub Actions CI.
-- [x] Bode plots (magnitude and phase) for the existing AC analysis.
-- [ ] FFT in the oscilloscope.
-- [x] Basic SPICE netlist import/export (R, C, L, V, I, D).
-- [x] Reusable subcircuits (selection encapsulation).
-- [x] Undo changes using snapshots.
-- [x] Redo, duplicate, alignment/distribution, grid snap, and manual wire corners.
-- [ ] Optional migration from snapshots to `QUndoStack`.
-
-To save a reusable block, select its components and click **＋ Create Subckt**.
-Nets shared with components outside the selection become bidirectional pins.
-Include connected input/output Net Labels to name pins and set their directions.
-Ground stays global. With no selection, the action packages the whole sheet
-using its Net Labels. Place the saved block from **⊞ Subcircuits**.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome. Before opening a pull request:
-
-1. Read [`docs/architecture.md`](docs/architecture.md) to understand the separation between engines and global conventions (signs, units, node names).
-2. Run the existing tests and add the ones relevant to your change.
-3. For engine changes, include a validation case against a known analytical solution.
-4. For visual changes, attach before-and-after screenshots.
-
-Quick package maps:
-
-- [`nodalab/engine/README.md`](nodalab/engine/README.md) — purpose of each engine file.
-- [`nodalab/ui/README.md`](nodalab/ui/README.md) — purpose of each UI file.
-- [`themes/README.md`](themes/README.md) — JSON theme format and how to create one.
-- [`firmware/README.md`](firmware/README.md) — binary protocol for the physical oscilloscope probe.
-
----
-
-## 📄 License
-
-NODALAB's original source is available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency and asset attributions and the location of the notices shipped with the app.
-The macOS and Windows builds packaged with GPL PyQt6 are distributed under
-GPLv3 as combined applications. Their `Licenses` folder includes the terms and
-source locations for the bundled PyQt6 and Qt versions. See
-[publishing Qt builds](docs/qt-distribution.md) for the release steps.
+NODALAB’s original code is licensed under [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency licenses and the package inventory.

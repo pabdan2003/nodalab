@@ -1,55 +1,17 @@
-name: Build Windows artifacts
-
+name: Windows desktop build
 on:
   workflow_dispatch:
   push:
-    tags:
-      - "v*"
-
+    tags: ["v*"]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install build tools
+      - uses: actions/checkout@v5
+      - name: Compile desktop and test the engine
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install ".[build,models3d]"
-          python -m PyInstaller --version
-          choco install innosetup --no-progress --yes
-
-      - name: Update Rust
-        run: rustup update stable && rustup default stable
-
-      - name: Build installer
-        shell: pwsh
-        run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          .\scripts\build_windows.ps1 -Python "python" -ISCC $iscc
-
-      - name: Create portable archive
-        shell: pwsh
-        run: |
-          $version = ([regex]::Match((Get-Content "pyproject.toml" -Raw), '(?m)^\s*version\s*=\s*"([^"]+)"\s*$')).Groups[1].Value
-          if (-not $version -or -not (Test-Path "dist\NODALAB\NODALAB.exe")) { throw "Windows build output is incomplete." }
-          Compress-Archive -Path "dist\NODALAB" -DestinationPath "dist\NODALAB-$version-Windows-x64-portable.zip" -Force
-          Copy-Item "dist\NODALAB\Licenses\README.txt" "dist\NODALAB-$version-Windows-x64-source-and-licenses.txt"
-
-      - name: Upload Windows artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: NODALAB-Windows-x64
-          path: |
-            dist/NODALAB-*-Windows-x64-Setup.exe
-            dist/NODALAB-*-Windows-x64-portable.zip
-            dist/NODALAB-*-Windows-x64-source-and-licenses.txt
-          if-no-files-found: error
-          retention-days: 14
+          cargo test --locked --manifest-path native/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo build --locked --release --manifest-path desktop/Cargo.toml

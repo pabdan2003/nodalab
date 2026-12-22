@@ -1,6 +1,6 @@
 # Comparación del escritorio de NODALAB
 
-El escritorio original en Qt es la referencia para la migración a Rust. **La vista previa aún no lo sustituye.** Esta matriz separa las funciones que se pueden probar de las que solo existen en el original. Una fila puede incluir varios controles que intervienen en la misma tarea.
+Registro histórico de las pruebas de migración. Las comparaciones con la interfaz anterior corresponden a las versiones indicadas. Para ejecutar la aplicación actual consulta el [manual](README.md).
 
 - **Disponible** indica que se puede realizar la tarea descrita. Puede haber diferencias visuales o de interacción.
 - **Parcial** indica que falta parte del flujo o hay restricciones de uso.
@@ -35,7 +35,7 @@ Pasaron 414 pruebas de escritorio, incluidas las opcionales, y las ocho pruebas 
 
 Se verificaron el lanzador, la firma local, el hash del ejecutable y las 135 entradas del manifiesto de la 32 antes de continuar. Las tablas de esquemático de la 11 se mantienen como referencia histórica. Para el avance de software consulta las candidatas 12 a 19. La integración de Torii con su aplicación externa, las mediciones físicas, la impresión en papel y la respuesta táctil en el dispositivo siguen sin validación. Las pruebas locales del puente y los osciladores se ejecutan sin contactar a Torii.
 
-En PCB, **Herramientas** reúne las reglas por red, el apilado, la impedancia y la serigrafía. La prueba cruzada de [interoperabilidad](../scripts/check_rust_interop.py) abre en PyQt6 placas guardadas por Rust. Compara los rectángulos y la transformación por cara de una imagen de prueba, comprueba la separación y la permitividad guardadas y coteja ocho casos de impedancia. La coincidencia en esas muestras no garantiza resultados idénticos con toda imagen o geometría. Se comprobaron los controles con el renderizador fuera de pantalla.
+En PCB, **Herramientas** reúne las reglas por red, el apilado, la impedancia y la serigrafía. La prueba cruzada de interoperabilidad abre en PyQt6 placas guardadas por Rust. Compara los rectángulos y la transformación por cara de una imagen de prueba, comprueba la separación y la permitividad guardadas y coteja ocho casos de impedancia. La coincidencia en esas muestras no garantiza resultados idénticos con toda imagen o geometría. Se comprobaron los controles con el renderizador fuera de pantalla.
 
 [Prueba local 33](../dist/rust-preview/prueba-local-33/) · [Capturas y registros](../dist/rust-preview/prueba-local-33/evidencia/)
 
@@ -337,13 +337,13 @@ Para repetir una familia de pruebas desde la raíz: `CARGO_INCREMENTAL=0 cargo t
 
 ## Cómo comprobar la comparación
 
-1. Ejecuta `python3 scripts/check_desktop_parity.py`. Recorre `main.py` y `nodalab/ui` buscando clases de interfaz y diálogos creados en funciones. Comprueba que cada nombre figure aquí. Esta prueba detecta omisiones del inventario. La equivalencia visual y de comportamiento requiere pruebas aparte.
-2. Abre `examples/light-divider.csin` con la simulación detenida. Edita R1, modifica los lux de R2 y coloca una sonda por terminal desde el menú contextual. Prueba deshacer, rehacer y guardar una copia.
+1. Ejecuta `python3 scripts/check_desktop_parity.py` para contrastar los totales con el inventario histórico. Ejecuta `cargo test --locked --manifest-path desktop/Cargo.toml` para verificar el escritorio actual.
+2. Abre `examples/light-divider.csin` con la simulación detenida. Edita R1, modifica los lux de R2 y coloca una sonda con **Sonda V** o **Sonda I**. Prueba deshacer, rehacer y guardar una copia.
 3. Abre `examples/active-filters.csin`. Con el esquema a pantalla completa, abre LED1 y cancela. Abre FGEN1 y XSC1. El esquema debe seguir a la vista sin agruparse en pestañas. Pulsa Simular en el esquema y compara frecuencia, amplitud y tiempo por división. Cambia FGEN1 sin detener la simulación y observa el reloj de XSC1. Prueba pausa y cursores. Comprueba que Fourier mantiene la captura hasta cerrar el análisis.
-4. Abre la misma placa y el mismo GDSII en ambos editores. Compara redes, pistas, serigrafía, celda, capas y dimensiones. Guarda en copias. Ejecuta `python scripts/check_rust_interop.py` como explica el [manual](README.md#validación).
+4. Abre una placa y un GDSII en sus respectivos editores. Compara redes, pistas, serigrafía, celda, capas y dimensiones. Guarda en copias. Consulta las [pruebas actuales](README.md#validación).
 5. Verifica por separado los gestos físicos, los distintos tamaños de pantalla y los accesos rápidos en macOS. Las capturas de referencia no cubren esas interacciones.
 6. Con el esquema detenido, abre **Hardware…** en XSC1. Elige **Dispositivo de prueba** a 1 kHz y 50 kS/s, comprueba los dos canales y pulsa **Desconectar**. Vuelve a conectar con una placa que envíe el [protocolo de NODALAB](../firmware/README.md#binary-protocol). Compara una señal conocida con el mismo ajuste de tiempo, voltaje y disparo en ambas aplicaciones, una cada vez. Comprueba la pérdida del enlace y la reapertura del puerto tras cerrar el instrumento.
-7. En **Herramientas → Bode**, usa el ejemplo de filtros activos. Selecciona FGEN1 y la red de salida de U1A. Repite con FGEN2 y U2B. La prueba de interoperabilidad ejecuta el diálogo de PyQt6 con esos mismos canales y compara las dos curvas complejas con Rust.
+7. En **Herramientas → Bode**, usa el ejemplo de filtros activos. Selecciona FGEN1 y la red de salida de U1A. Repite con FGEN2 y U2B. Comprueba los puntos de corte con las pruebas Rust de Bode.
 8. Abre el ejemplo de factor de potencia y pulsa Ver triángulo de potencias desde Resultados, sin ejecutar antes el análisis CA. A 60 Hz y 200 V RMS debe dar 5 kW, −8.660 kVAr, 10 kVA y FP 0.500. En modo Auto, objetivo 1, propone un inductor en paralelo de 12.2518 mH. Prueba también los modos inductivo y capacitivo y repite mientras corre Simular.
 
 9. Abre `examples/subcircuit.csin`. Antes de simular, LS1, LS2 y LS3 deben mantener el valor guardado. Simula y conmuta las entradas. Para 111, las salidas Y, X y Z deben indicar 0, 1 y 1. Edita X1, cambia el lado de un pin y deshaz la operación. En `examples/sheets-net-labels.csin` prueba los enlaces entre hojas.

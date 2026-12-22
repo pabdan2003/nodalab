@@ -192,7 +192,7 @@ pub fn labels() -> &'static Value {
     LABELS.get_or_init(|| serde_json::from_str(include_str!("labels.json")).unwrap())
 }
 
-/// Built-in picker rows use the same localized text and ordering as PyQt6.
+/// Built-in picker rows use the catalog’s localized text and ordering.
 /// Keep the visible label separate from the stable type used to place a part.
 pub fn picker_items(category: &str, english: bool) -> Vec<(&'static str, &'static str)> {
     static PICKER: std::sync::OnceLock<serde_json::Map<String, Value>> = std::sync::OnceLock::new();

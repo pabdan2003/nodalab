@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 arch="$(dpkg --print-architecture)"
-version=0.1.11
+version=${NODALAB_VERSION:-$(sed -n 's/^version = "\(.*\)"$/\1/p' desktop/Cargo.toml | head -1)}
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
 root="$PWD"
 out="$root/release-output"
 audit="$root/audit"

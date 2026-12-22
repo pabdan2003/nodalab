@@ -66,11 +66,6 @@ class Rp2040Backend:
         from .runner import MicroPythonRunner
         return MicroPythonRunner(runtime or self.create_runtime())
 
-    def create_component_controller(self, component, context):
-        """Publica el panel del componente para que NODALAB solo lo aloje."""
-        from .component_controller import Rp2040ComponentController
-        return Rp2040ComponentController(component, context)
-
     def load_firmware(self, path):
         """Carga y valida firmware .py o .uf2 para este backend."""
         from .firmware import load_firmware

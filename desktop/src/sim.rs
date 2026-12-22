@@ -418,7 +418,7 @@ fn resistance(c: &Value, x: f64) -> Option<f64> {
 }
 
 pub(crate) fn rms_mode(c: &Value) -> bool {
-    // Legacy VAC files omitted ac_mode; PyQt6 opens those as RMS.
+    // Legacy VAC files omitted ac_mode; read those as RMS.
     c["ac_mode"]
         .as_str()
         .map_or(kind(c) == "VAC", |mode| mode == "rms")

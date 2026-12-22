@@ -9,7 +9,7 @@ Instalá el archivo desde el administrador de bibliotecas de componentes y abrí
 | Voltage divider | 6 V CC entre IN y REF. Conectá REF a tierra y no cargués OUT. | 2 V entre OUT y REF (2 kΩ en serie, 1 kΩ a REF). |
 | RC low-pass | 6 V RMS de CA entre IN y REF; barré la frecuencia con REF a tierra. | A unos 159,15 Hz, OUT entrega 4,24 V RMS y está a −45° respecto de IN (1 kΩ, 1 µF). |
 
-**Para probar la portabilidad:** guardá el esquemático como `.csin`. Si después lo abrís en otro perfil sin esta biblioteca, las instancias colocadas conservan sus conexiones y valores. La biblioteca se necesita para colocar componentes nuevos desde el catálogo, no para simular los que están guardados. Esto requiere la prueba 17 de Rust o una versión posterior que entienda la definición incorporada. No asumás que PyQt6 o la prueba 16 simularán estos bloques.
+**Para probar la portabilidad:** guardá el esquemático como `.csin`. Si después lo abrís en otro perfil sin esta biblioteca, las instancias colocadas conservan sus conexiones y valores. La biblioteca se necesita para colocar componentes nuevos desde el catálogo, no para simular los que están guardados. Esto requiere la prueba 17 de Rust o una versión posterior que entienda la definición incorporada.
 
 ## Qué admite el formato 1
 

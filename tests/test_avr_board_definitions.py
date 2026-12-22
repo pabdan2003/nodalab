@@ -3,8 +3,6 @@ from pathlib import Path
 import importlib.util
 import unittest
 
-from nodalab.external_libraries import ExternalLibraryManager
-
 
 PACKAGE = Path(__file__).resolve().parents[1] / "backends" / "nodalab-avr-backend"
 MODULE = PACKAGE / "src" / "nodalab_avr_backend" / "__init__.py"
@@ -76,15 +74,12 @@ class AvrBoardDefinitionsTest(unittest.TestCase):
 
     def test_package_entry_points_discover_all_four_distinct_schematic_types(self):
         m = load_module()
-        manager = ExternalLibraryManager()
         factories = {"avr-328p-standard": m.create_standard, "avr-328p-compact": m.create_compact,
                      "avr-2560-extended": m.create_extended, "avr-32u4-usb": m.create_usb}
         spec = (PACKAGE/"pyproject.toml").read_text(encoding="utf-8")
         for name, factory in factories.items():
             self.assertIn(f'{name} = "nodalab_avr_backend:{factory.__name__}"', spec)
-        manager.list_backends = lambda: [{"name": name} for name in factories]
-        manager.load_backend = factories.__getitem__
-        parts = manager.list_schematic_components()
+        parts = [part for factory in factories.values()
+                 for part in factory().schematic_components()]
         self.assertEqual(len({entry["type"] for entry in parts}), 4)
-        self.assertEqual({entry["backend"] for entry in parts}, set(factories))
         self.assertTrue(all("footprint" not in entry for entry in parts))

@@ -84,7 +84,7 @@ mod tests {
         let m = measure("create_555_astable", &s).unwrap().unwrap();
         println!("NE555: {m:?}");
         assert_eq!(s, before);
-        // PyQt6 make_555_astable, 2 ms: 1.03519669 Hz, 6.00323691 mA.
+        // Reference make_555_astable, 2 ms: 1.03519669 Hz, 6.00323691 mA.
         assert!((m.frequency_hz / 1.03519669 - 1.).abs() < 0.005);
         assert!((m.peak_ma / 6.00323691 - 1.).abs() < 0.005);
         assert!((m.stop_seconds - 5.).abs() < 1e-8);

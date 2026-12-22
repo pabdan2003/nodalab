@@ -3,7 +3,6 @@
 import json
 import subprocess
 import sys
-from types import SimpleNamespace
 import unittest
 
 from nodalab_rp2040_backend import create_backend
@@ -64,26 +63,6 @@ class PicoSmokeTests(unittest.TestCase):
         self.assertNotIn("value", mode)
         self.assertEqual(runtime.set_input(11, 1)["source"], "schematic")
         self.assertEqual(runtime.read_gpio(11), 1)
-
-    def test_restored_script_stays_unapproved_until_explicit_selection(self):
-        try:
-            from PyQt6.QtWidgets import QApplication
-        except ImportError:
-            self.skipTest("PyQt6 unavailable")
-        app = QApplication.instance() or QApplication([])
-        backend = create_backend()
-        component = SimpleNamespace(external_firmware_path="main.py")
-        image = SimpleNamespace(path="main.py", format="py")
-        controller = backend.create_component_controller(component, {
-            "load_firmware": lambda path: image,
-            "open_file": lambda *_: "main.py",
-        })
-        self.assertFalse(getattr(component, "external_firmware_approved", False))
-        self.assertIn("reselect", controller.firmware_status.text())
-        controller.load_firmware()
-        self.assertTrue(component.external_firmware_approved)
-        self.assertIn("SIMULATE", controller.firmware_status.text())
-        app.processEvents()
 
     def test_wait_and_stop_can_be_reused(self):
         runner = create_backend().create_micropython_runner()

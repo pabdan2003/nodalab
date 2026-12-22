@@ -105,7 +105,7 @@ fn assembly(b: &Value) -> Result<Value, String> {
     ]);
     let stack = b.get("stackup").unwrap_or(&default_stack);
     let layers = stack.as_array().ok_or("Invalid PCB stack")?;
-    // Same native validation as PyQt; sum in the original layer order.
+    // Validate the stack and sum in the original layer order.
     nodalab_engine::validate_physical_pcb_stack(&to_bytes(stack)?).ok_or("Invalid PCB stack")?;
     let thickness = layers.iter().map(|l| num(l, "thickness", 0.)).sum::<f64>();
     let half = thickness / 2.;
