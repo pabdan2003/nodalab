@@ -212,6 +212,11 @@ fn page_layout(s: &Value, points: Pt) -> (Point, f64) {
     for p in wires(s).iter().flat_map(wire) {
         include(p, 2.);
     }
+    for m in probes::markers(s) {
+        if let Some((x, y)) = m.target.point(s) {
+            include((x + m.offset.0, y + m.offset.1), 55.);
+        }
+    }
     let scale = (points.0 / (high.0 - low.0)).min(points.1 / (high.1 - low.1));
     (Point::new(-low.0 as f32, -low.1 as f32), scale)
 }

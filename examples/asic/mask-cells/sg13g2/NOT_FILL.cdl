@@ -1,0 +1,4 @@
+.SUBCKT NOT_FILL Y A VDD VSS
+MN0A Y A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP0A Y A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+.ENDS

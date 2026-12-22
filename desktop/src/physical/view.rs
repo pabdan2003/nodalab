@@ -1144,6 +1144,19 @@ impl Workspace {
                         .align_y(Center),
                     )
                     .push(
+                        row![
+                            action(
+                                tr("Instance…", "Instancia…"),
+                                Msg::Show(crate::dialogs::Kind::Instance)
+                            ),
+                            action(
+                                tr("Import GDS…", "Importar GDS…"),
+                                Msg::Show(crate::dialogs::Kind::ImportCell)
+                            )
+                        ]
+                        .spacing(5),
+                    )
+                    .push(
                         text(format!("1 DBU = {:.5} nm", self.nm))
                             .size(12)
                             .style(super::pcb_toolbar::muted_text),
@@ -1332,7 +1345,7 @@ impl Workspace {
                         .on_press(event(E::Hide(layer.to_owned())));
                     layers = layers.push(row![toggle].align_y(Center).spacing(4));
                 }
-                right = right.push(scrollable(layers).height(Fill)).push(
+                right = right.push(layers).push(
                     row![
                         action(tr("All", "Todas"), event(E::Isolate(false))),
                         action(tr("Isolate", "Aislar"), event(E::Isolate(true))),
@@ -1373,7 +1386,11 @@ impl Workspace {
                     }),
                 );
             }
-            right.into()
+            if self.inspector == Inspector::Layers {
+                scrollable(right).width(324).height(Fill).into()
+            } else {
+                right.into()
+            }
         };
         let drawing = container(
             canvas(Drawing(self, CanvasInk::new(self.mask, appearance)))

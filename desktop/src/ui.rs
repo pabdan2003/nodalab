@@ -1787,6 +1787,21 @@ impl App {
                 self.tool == Tool::Wire
             ),
             key(
+                "V",
+                Msg::Tool(Tool::Probe(probes::Quantity::Voltage)),
+                self.tool == Tool::Probe(probes::Quantity::Voltage)
+            ),
+            key(
+                "I",
+                Msg::Tool(Tool::Probe(probes::Quantity::Current)),
+                self.tool == Tool::Probe(probes::Quantity::Current)
+            ),
+            key(
+                tr("Plot", "Graficar"),
+                Msg::ProbePlot(probe_plot::Action::Toggle),
+                self.probe_plot.open
+            ),
+            key(
                 tr("Pan", "Desplazar"),
                 Msg::Tool(if self.tool == Tool::Pan {
                     Tool::Select
@@ -1866,6 +1881,21 @@ impl App {
                 self.tool == Tool::Wire
             )
             .width(72),
+            choice(
+                tr("V probe", "Sonda V"),
+                Msg::Tool(Tool::Probe(probes::Quantity::Voltage)),
+                self.tool == Tool::Probe(probes::Quantity::Voltage)
+            ),
+            choice(
+                tr("I probe", "Sonda I"),
+                Msg::Tool(Tool::Probe(probes::Quantity::Current)),
+                self.tool == Tool::Probe(probes::Quantity::Current)
+            ),
+            choice(
+                tr("Probe plot", "Graficar sondas"),
+                Msg::ProbePlot(probe_plot::Action::Toggle),
+                self.probe_plot.open
+            ),
             tool(
                 if running {
                     tr("STOP", "PARAR")
@@ -2073,7 +2103,7 @@ impl App {
         if let Some(r) = self
             .report
             .as_ref()
-            .filter(|r| r.rows.len() > 1 && self.requested.is_some())
+            .filter(|r| !self.probe_plot.open && r.rows.len() > 1 && self.requested.is_some())
         {
             let duration = match r.mode {
                 Analysis::Transient(t) => t,
@@ -2259,6 +2289,14 @@ impl App {
                 .push(right);
         }
         let status = match self.tool {
+            Tool::Probe(q) => format!(
+                "{} · {}",
+                q.symbol(),
+                tr(
+                    "Click a pin or wire. Esc cancels.",
+                    "Pulsa en un pin o cable. Esc cancela."
+                )
+            ),
             Tool::Wire => tr(
                 "Wire  ·  Select both ends. Esc cancels.",
                 "Cable  ·  Selecciona ambos extremos. Esc cancela.",
@@ -2283,7 +2321,13 @@ impl App {
         ]
         .align_y(Center)
         .padding([3, 6]);
-        let mut layout = column![self.workspace_bar(), self.toolbar(), middle];
+        let mut layout = column![self.workspace_bar(), self.toolbar()];
+        if !self.probe_plot.open || !self.probe_plot.expanded {
+            layout = layout.push(middle);
+        }
+        if self.probe_plot.open {
+            layout = layout.push(self.probe_plot_view());
+        }
         if self.touch_mode {
             layout = layout.push(self.touch_toolbar());
         }

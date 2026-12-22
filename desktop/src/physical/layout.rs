@@ -430,6 +430,26 @@ impl Workspace {
         {
             return Err("DBU 1 nm · CMOS".into());
         }
+        let shapes = self.local(&self.root)?;
+        if shapes.iter().any(|s| s["label"] == "Y") {
+            let shapes = shapes
+                .iter()
+                .filter(|s| s["layer"][1] != 22)
+                .collect::<Vec<_>>();
+            for key in mask_cells::GATES {
+                let expected = mask_cells::gate(key)?;
+                if expected.len() == shapes.len()
+                    && shapes.iter().zip(expected).all(|(s, e)| {
+                        s["layer"] == e["layer"]
+                            && s["xy"] == e["xy"]
+                            && s["label"] == e["label"]
+                            && s.get("width").is_none()
+                    })
+                {
+                    return Ok(mask_cells::reference(&self.root, key));
+                }
+            }
+        }
         let mut sizes = [None; 2];
         let mut labels = BTreeMap::new();
         for s in self.local(&self.root)? {

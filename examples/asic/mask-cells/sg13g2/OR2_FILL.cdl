@@ -1,0 +1,8 @@
+.SUBCKT OR2_FILL Y A B VDD VSS
+MN0A Z A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN0B Z B VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP0A P0 A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP0B Z B P0 VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MN1A Y Z VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP1A Y Z VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+.ENDS

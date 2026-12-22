@@ -58,11 +58,19 @@ impl Reading {
                 .then_some((self.difference, self.phase_deg))
         }
     }
+    #[cfg(test)]
     pub fn probe(&self, key: &str) -> Option<f64> {
         let n = key.get(1..)?.parse::<usize>().ok()?.checked_sub(1)?;
-        if key.starts_with('V') {
+        match key.as_bytes().first()? {
+            b'V' => self.pin_value(n, false),
+            b'I' => self.pin_value(n, true),
+            _ => None,
+        }
+    }
+    pub fn pin_value(&self, n: usize, current: bool) -> Option<f64> {
+        if !current {
             self.volts.get(n).copied().filter(|_| self.measured(n))
-        } else if key.starts_with('I') && n < 2 {
+        } else if n < 2 {
             self.current.map(|i| if self.ac || n == 0 { i } else { -i })
         } else {
             None

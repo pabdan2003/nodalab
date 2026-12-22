@@ -1,0 +1,6 @@
+.SUBCKT NOR2_FILL Y A B VDD VSS
+MN0A Y A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN0B Y B VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP0A P0 A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP0B Y B P0 VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+.ENDS

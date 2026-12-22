@@ -33,7 +33,35 @@ El editor integra un multímetro, un osciloscopio de dos canales y un generador 
 - **Señal mixta** — puentes internos acoplan nodos analógicos y digitales compartidos durante la co-simulación.
 - **Microcontroladores opcionales** — [RP2040 y cuatro perfiles AVR](microcontroller-simulation.md).
 
+### Esquemáticos y análisis
+
+**Sondas en el lienzo.** Elige **Sonda V** o **Sonda I** y pulsa sobre un terminal o cualquier punto de un cable. La punta se ajusta al conductor sin dividirlo. Esc cancela la colocación. Pulsa **Simular** para ver las lecturas. También puedes añadir y mover sondas durante la simulación.
+
+- Arrastra la punta a otra conexión para cambiar el punto medido. Arrastra el recuadro para mover solo la lectura. Haz clic derecho en el recuadro para quitar la sonda.
+- El voltaje se mide respecto a tierra. En un cable, la flecha indica el sentido positivo de la corriente. En un terminal se mide la corriente entrante. En análisis de CA se muestra la magnitud eficaz.
+- **N/D** indica que la simulación no permite obtener esa medida. Por ejemplo, la corriente por un camino entre cables ideales en paralelo puede ser indeterminada. En CA, si haría falta sumar corrientes sin información de fase, coloca la sonda en un terminal de la rama.
+
+![Sondas de corriente y voltaje en el divisor de tensión](img/sondas-esquematico.png)
+
+**Comparar sondas en el tiempo.** Abre el [ejemplo RC](../examples/probe-rc.csin) y pulsa **Graficar sondas**. Marca las señales que quieras superponer. Lee el voltaje en el eje izquierdo y la corriente en el derecho. Arrastra el cursor vertical para comparar las lecturas en el mismo instante.
+
+- Para cambiar la duración, escribe por ejemplo `20m` (20 ms) y pulsa **Transitorio**. Usa **+** y **−** para acercar o alejar la vista alrededor del cursor y **Ajustar** para ver todo el intervalo.
+- En vivo, **Congelar** mantiene la gráfica y las lecturas de las sondas mientras la simulación continúa. Mover el cursor o cambiar el zoom también congela la vista. Pulsa **Reanudar** para volver a seguir la simulación.
+- **CSV** exporta las señales marcadas durante toda la captura, incluso si ampliaste solo un tramo. Las muestras sin lectura quedan vacías.
+
+![Voltajes de entrada y salida y corriente de un circuito RC durante 20 ms](img/graficas-sondas.png)
+
 ### Microelectrónica
+
+**Celdas reutilizables.** En **Geometría → Instancia…** elige una puerta CMOS (**NOT**, **AND2**, **OR2**, **XOR2**, **XNOR2**, **NAND2** o **NOR2**) y pulsa en el lienzo. La primera colocación añade la definición al GDSII. Para repetirla, selecciona su nombre en **Instancia…**. Para modificar todas sus instancias, selecciona una, pulsa **Abrir celda** y vuelve a **TOP** con el selector de celda. [Abrir el ejemplo con cuatro instancias](../examples/asic/mask-cells/CMOS-cells.gds).
+
+- **Crear**. Selecciona los polígonos, terminales e instancias que forman el bloque y pulsa **Celda desde selección…**. Dale un nombre único de hasta 32 caracteres. La selección queda sustituida en su sitio por una instancia. El botón **+** permite empezar con una celda vacía.
+- **Reutilizar en otro diseño**. Guarda el GDSII y, desde el diseño de destino, pulsa **Importar GDS…**. Elige la celda y pulsa en el lienzo. La copia incluye sus dependencias, añade sufijos a nombres repetidos y queda independiente del archivo original. Esc cancela antes de colocar. Deshacer revierte toda la inserción.
+- **Compatibilidad**. Los archivos deben usar la misma unidad de base de datos (DBU). La copia admite referencias individuales sin escala. Rechaza matrices, propiedades de elementos y texto con formato especial. Las plantillas CMOS requieren 1 nm por DBU.
+
+Cablea A y B en Metal2 e Y, VDD y VSS en Metal1. NOT solo tiene la entrada A. Para comprobar una puerta, abre la celda y usa **Verificación → Referencia LVS… → Plantilla CMOS** antes de editarla.
+
+Usa las versiones compactas para integrar circuitos. Las variantes **_FILL** añaden una zona de relleno para verificar la densidad de cada puerta aislada. Consulta los [ejemplos GDSII y CDL de SG13G2](../examples/asic/mask-cells/sg13g2/). Verifica de nuevo el diseño completo tras colocar, conectar y rellenar las celdas.
 
 **Prueba el inversor CMOS en el escritorio Rust.** Abre **Microelectrónica → Verificación → Inversor CMOS genérico → Simular**. Con **Simular PEX…** puedes cargar una red plana RC o CMOS previamente extraída. El modelo de nivel 1 de NODALAB tiene licencia MIT y funciona sin conexión. Los parámetros son ilustrativos. La extracción desde GDS y la caracterización del proceso requieren datos y herramientas aparte. Consulta [la guía de simulación](../desktop/README.md#simulación-cmos).
 

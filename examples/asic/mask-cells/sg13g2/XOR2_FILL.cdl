@@ -1,0 +1,18 @@
+.SUBCKT XOR2_FILL Y A B VDD VSS
+MN0A N0 A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN0B Z B N0 VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP0A Z A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP0B Z B VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MN1A N1 A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN1B U Z N1 VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP1A U A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP1B U Z VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MN2A N2 Z VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN2B V B N2 VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP2A V Z VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP2B V B VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MN3A N3 U VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN3B Y V N3 VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP3A Y U VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP3B Y V VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+.ENDS

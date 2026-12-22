@@ -1,0 +1,6 @@
+.SUBCKT NAND2_FILL Y A B VDD VSS
+MN0A N0 A VSS VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MN0B Y B N0 VSS sg13_lv_nmos m=1 w=1u l=130n ng=1
+MP0A Y A VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+MP0B Y B VDD VDD sg13_lv_pmos m=1 w=1u l=130n ng=1
+.ENDS

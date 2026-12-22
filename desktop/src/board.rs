@@ -18,6 +18,7 @@ use ink::Ink;
 mod keypad_view;
 mod passives;
 mod switches;
+mod test_points;
 
 #[derive(Debug, Clone, Copy)]
 pub struct Viewport {
@@ -409,6 +410,8 @@ struct DragPreview {
 
 #[derive(Default)]
 pub struct Interaction {
+    probe_drag: Option<test_points::Drag>,
+    probe_cache: std::cell::RefCell<test_points::Cache>,
     drag: Option<(usize, Pt)>,
     wire_drag: Option<(usize, Pt)>,
     last_click: Option<(Selection, Point, std::time::Instant)>,
@@ -424,6 +427,7 @@ pub struct Interaction {
 }
 impl Interaction {
     fn cancel_pick(&mut self) {
+        self.probe_drag = None;
         self.drag = None;
         self.wire_drag = None;
         self.marquee = None;
@@ -559,6 +563,29 @@ impl canvas::Program<Msg> for Board<'_> {
             return idle;
         };
         let p = map.world(point);
+        if app.tool == Tool::Select && state.pan.is_none() {
+            match ev {
+                ButtonPressed(button @ (Left | Right)) => {
+                    if let Some((drag, msg)) = test_points::press(s, &map, point, button == Right) {
+                        state.cancel_pick();
+                        state.probe_drag = drag;
+                        return (Captured, Some(msg));
+                    }
+                }
+                ButtonReleased(Left) if state.probe_drag.is_some() => {
+                    return (
+                        Captured,
+                        Some(state.probe_drag.take().unwrap().finish(s, &map, point)),
+                    );
+                }
+                CursorMoved { .. } if state.probe_drag.is_some() => {
+                    return (Captured, Some(Msg::Refresh));
+                }
+                _ => (),
+            }
+        } else {
+            state.probe_drag = None;
+        }
         let additive = state.modifiers.shift() || state.modifiers.command();
         let hit = || {
             parts(s).iter().enumerate().rev().find(|(_, c)| {
@@ -615,6 +642,13 @@ impl canvas::Program<Msg> for Board<'_> {
                         state.pan = Some((Left, point));
                         Msg::Refresh
                     }
+                    Tool::Probe(q) => probes::snap(s, p, map.scale).map_or(Msg::Refresh, |t| {
+                        Msg::TestPoint(probes::Edit::Add(
+                            t,
+                            q,
+                            test_points::placement(&map, map.pt(t.point(s).unwrap()), q),
+                        ))
+                    }),
                     Tool::Wire => Msg::Connect(attach(s, p, map.scale), state.modifiers.shift()),
                     Tool::Place(k) => Msg::Place(k, placement_point(s, p)),
                     Tool::Select => {
@@ -972,6 +1006,7 @@ impl canvas::Program<Msg> for Board<'_> {
                 _ => (),
             }
         }
+        test_points::draw(&mut f, app, state, &map, drawing, cursor);
         if let Some(rect) = marquee {
             let accent = scheme.color("comp_sel");
             f.fill_rectangle(rect.position(), rect.size(), Color { a: 0.12, ..accent });
@@ -2098,95 +2133,6 @@ fn paint_part(
             };
             f.fill(&Path::circle(a, pin_radius), pin_color);
         }
-        if z < 0.34 {
-            continue;
-        }
-        let mut index = 0;
-        for key in list(c, "probes").iter().filter_map(Value::as_str) {
-            if key.get(1..).and_then(|s| s.parse::<usize>().ok()) != Some(n + 1) {
-                continue;
-            }
-            let current = key.starts_with('I');
-            let unit = if current { "A" } else { "V" };
-            let text = reading
-                .and_then(|r| r.probe(key))
-                .map(|x| {
-                    if current && (1e-6..1e-3).contains(&x.abs()) {
-                        format!("{:.1}µA", x * 1e6)
-                    } else {
-                        si(x, unit).replace(' ', "")
-                    }
-                })
-                .unwrap_or_else(|| "—".into());
-            let pin = if matches!(k, "V" | "VAC" | "FGEN") {
-                if n == 1 { "+" } else { "-" }.to_owned()
-            } else {
-                (n + 1).to_string()
-            };
-            let id = format!("{}({pin})", name(c));
-            let val = if let Some(r) = reading.filter(|r| r.logic) {
-                format!("bit = {}", r.volts[n])
-            } else {
-                format!("{} = {text}", if current { "I" } else { "V" })
-            };
-            let side = if p.1 > pos(c).1 + 0.1 { 1. } else { -1. };
-            let dx = if p.0 < pos(c).0 - 0.1 { -1. } else { 1. };
-            let z = z.clamp(0.82, 2.);
-            let tip = Point::new(
-                a.x + dx * 30. * z,
-                a.y + side * (44. + index as f32 * 38.) * z,
-            );
-            let ink = if current { base_wire } else { part };
-            let width = 1.35 * z;
-            let point = |t: f32| Point::new(a.x + (tip.x - a.x) * t, a.y + (tip.y - a.y) * t);
-            stroke(f, a, point(0.8), ink, width);
-            let tri = Path::new(|path| {
-                let b = point(0.78);
-                path.move_to(tip);
-                path.line_to(Point::new(b.x + 4.5 * z, b.y - 3. * dx * side * z));
-                path.line_to(Point::new(b.x - 4.5 * z, b.y + 3. * dx * side * z));
-                path.close();
-            });
-            f.fill(&tri, background);
-            f.stroke(&tri, Stroke::default().with_color(ink).with_width(width));
-            if current {
-                let mid = point(0.5);
-                let ring = Path::circle(mid, 8. * z);
-                f.fill(&ring, part_body);
-                f.stroke(&ring, Stroke::default().with_color(ink).with_width(width));
-                let arrow = |x: f32, y: f32| Point::new(mid.x + x * z, mid.y + y * z);
-                stroke(f, arrow(-5., 0.), arrow(5., 0.), ink, width);
-                for y in [-4., 4.] {
-                    stroke(f, arrow(5., 0.), arrow(1., y), ink, width);
-                }
-            }
-            let size = 10. * z;
-            let width = (id.chars().count().max(val.chars().count()) as f32 * 6.05 + 14.) * z;
-            let left = if dx > 0. {
-                tip.x + 4. * z
-            } else {
-                tip.x - width - 4. * z
-            };
-            let block = Path::rounded_rectangle(
-                Point::new(left, tip.y - 16. * z),
-                Size::new(width, 32. * z),
-                (4. * z).into(),
-            );
-            f.fill(&block, panel);
-            f.stroke(&block, Stroke::default().with_color(edge).with_width(1.));
-            for (y, content, color) in [(-6.5, id, ink), (6.5, val, foreground)] {
-                f.fill_text(canvas::Text {
-                    content,
-                    position: Point::new(left + 7. * z, tip.y + y * z),
-                    color,
-                    size: size.into(),
-                    font: iced::Font::MONOSPACE,
-                    vertical_alignment: alignment::Vertical::Center,
-                    ..Default::default()
-                });
-            }
-            index += 1;
-        }
     }
 }
 
@@ -2493,6 +2439,32 @@ mod marquee_tests {
             b,
         );
         send(app, state, canvas::Event::Mouse(ButtonReleased(Left)), b);
+    }
+
+    #[test]
+    fn probes_snap_drag_reattach_and_remove_with_history() {
+        let mut app = fixture();
+        let mut state = Interaction::default();
+        let _ = app.update(Msg::Tool(Tool::Probe(probes::Quantity::Voltage)));
+        gesture(&mut app, &mut state, (0., -37.), (0., -37.));
+        let marker = |app: &App| probes::markers(app.sheet()).next().unwrap();
+        assert_eq!(marker(&app).target.point(app.sheet()), Some((0., -40.)));
+        gesture(&mut app, &mut state, (62., -82.), (102., -92.));
+        assert_eq!(marker(&app).offset, (102., -52.));
+        gesture(&mut app, &mut state, (0., -40.), (40., 50.));
+        assert_eq!(marker(&app).target.owner, Selection::Wire(1));
+        gesture(&mut app, &mut state, (40., 50.), (-40., -40.));
+        assert_eq!(marker(&app).target.owner, Selection::Part(0));
+        let p = point(&app, (62., -92.));
+        send(
+            &mut app,
+            &mut state,
+            canvas::Event::Mouse(ButtonPressed(Right)),
+            p,
+        );
+        assert_eq!(probes::markers(app.sheet()).count(), 0);
+        let _ = app.update(Msg::Undo);
+        assert_eq!(marker(&app).target.owner, Selection::Part(0));
     }
 
     #[test]
@@ -2889,46 +2861,85 @@ mod marquee_tests {
     }
 
     #[cfg(target_os = "macos")]
-    #[test]
-    fn offscreen_drag_keeps_wires_attached_before_release_like_qt() {
+    fn paint(app: &App, state: &Interaction, cursor: Point, name: &str) -> Vec<u8> {
         use iced_tiny_skia::graphics::{Viewport as RenderViewport, geometry::Renderer as _};
         use image::ImageEncoder;
-        fn paint(app: &App, state: &Interaction, cursor: Point, name: &str) -> Vec<u8> {
-            let [w, h] = [BOUNDS.width as u32, BOUNDS.height as u32];
-            let mut r = Renderer::Secondary(iced_tiny_skia::Renderer::new(
-                iced_core::Font::default(),
-                iced_core::Pixels(14.),
-            ));
-            let scheme = app.appearance.scheme();
-            let theme = scheme.theme(true);
-            let canvas = Board(app);
-            for layer in canvas.draw(state, &r, &theme, BOUNDS, mouse::Cursor::Available(cursor)) {
-                r.draw_geometry(layer);
-            }
-            let Renderer::Secondary(r) = &mut r else {
-                unreachable!()
-            };
-            let mut pixels = tiny_skia::Pixmap::new(w, h).unwrap();
-            r.draw::<&str>(
-                &mut pixels.as_mut(),
-                &mut tiny_skia::Mask::new(w, h).unwrap(),
-                &RenderViewport::with_physical_size(Size::new(w, h), 1.),
-                &[Rectangle::with_size(BOUNDS.size())],
-                scheme.color("bg"),
-                &[],
-            );
-            let mut rgba = pixels.data().to_vec();
-            for p in rgba.as_chunks_mut::<4>().0 {
-                p.swap(0, 2);
-            }
-            let mut png = vec![];
-            image::codecs::png::PngEncoder::new(&mut png)
-                .write_image(&rgba, w, h, image::ColorType::Rgba8)
-                .unwrap();
-            crate::tests::fixture(name, &png);
-            rgba
+        let [w, h] = [BOUNDS.width as u32, BOUNDS.height as u32];
+        let mut r = Renderer::Secondary(iced_tiny_skia::Renderer::new(
+            iced_core::Font::default(),
+            iced_core::Pixels(14.),
+        ));
+        let scheme = app.appearance.scheme();
+        let theme = scheme.theme(true);
+        let canvas = Board(app);
+        for layer in canvas.draw(state, &r, &theme, BOUNDS, mouse::Cursor::Available(cursor)) {
+            r.draw_geometry(layer);
         }
+        let Renderer::Secondary(r) = &mut r else {
+            unreachable!()
+        };
+        let mut pixels = tiny_skia::Pixmap::new(w, h).unwrap();
+        r.draw::<&str>(
+            &mut pixels.as_mut(),
+            &mut tiny_skia::Mask::new(w, h).unwrap(),
+            &RenderViewport::with_physical_size(Size::new(w, h), 1.),
+            &[Rectangle::with_size(BOUNDS.size())],
+            scheme.color("bg"),
+            &[],
+        );
+        let mut rgba = pixels.data().to_vec();
+        for p in rgba.as_chunks_mut::<4>().0 {
+            p.swap(0, 2);
+        }
+        let mut png = vec![];
+        image::codecs::png::PngEncoder::new(&mut png)
+            .write_image(&rgba, w, h, image::ColorType::Rgba8)
+            .unwrap();
+        crate::tests::fixture(name, &png);
+        rgba
+    }
 
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn probes_render_live_samples() {
+        let mut app = fixture();
+        app.load(
+            parse(include_bytes!("../../examples/light-divider.csin")).unwrap(),
+            "divider".into(),
+        );
+        for c in app.edit()["components"].as_array_mut().unwrap() {
+            c["probes"] = json!([]);
+        }
+        app.viewport = Viewport {
+            center: (90., 0.),
+            span: (0., 0.),
+            zoom: 1.,
+        };
+        let state = Interaction::default();
+        let cursor = Point::ORIGIN;
+        for (p, q) in [
+            ((-100., -120.), probes::Quantity::Current),
+            ((100., -120.), probes::Quantity::Voltage),
+        ] {
+            app.edit_probe(probes::Edit::Add(
+                probes::snap(app.sheet(), p, 1.).unwrap(),
+                q,
+                test_points::placement(
+                    &app.viewport.map(BOUNDS),
+                    app.viewport.map(BOUNDS).pt(p),
+                    q,
+                ),
+            ));
+        }
+        let idle = paint(&app, &state, cursor, "probes-idle.png");
+        app.accept(Ok(Arc::new(sim::run(app.sheet(), Analysis::Dc).unwrap())));
+        let live = paint(&app, &state, cursor, "probes-live.png");
+        assert!(idle != live);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn offscreen_drag_keeps_wires_attached_before_release_like_qt() {
         let mut app = fixture();
         let mut state = Interaction::default();
         let a = point(&app, (-80., -40.));
@@ -3262,4 +3273,5 @@ pub(super) fn print_sheet(
     for component in parts(sheet) {
         paint_part(&mut f, &map, component, false, None, Some(&scheme));
     }
+    test_points::print(&mut f, &scheme, &map, sheet);
 }

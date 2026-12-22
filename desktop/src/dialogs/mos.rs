@@ -15,7 +15,12 @@ impl Kind {
     pub(crate) fn is_mask(self) -> bool {
         matches!(
             self,
-            Kind::Mos | Kind::Instance | Kind::Dimensions | Kind::NewCell
+            Kind::Mos
+                | Kind::Instance
+                | Kind::Dimensions
+                | Kind::NewCell
+                | Kind::ExtractCell
+                | Kind::ImportCell
         )
     }
 }
@@ -44,14 +49,29 @@ impl Dialog {
                     ));
                 }
             }
-            Kind::NewCell => {
+            Kind::NewCell | Kind::ExtractCell => {
                 form = form.push(field(t("Name", "Nombre"), input(&self.fields, "cell")))
             }
-            Kind::Instance if !self.mask_cells.is_empty() => {
-                form = form.push(field(
-                    t("Cell", "Celda"),
-                    pick(&self.fields, "cell", self.mask_cells.clone()),
-                ))
+            Kind::Instance | Kind::ImportCell if !self.mask_cells.is_empty() => {
+                form = form
+                    .push(field(
+                        t("Cell", "Celda"),
+                        pick(&self.fields, "cell", self.mask_cells.clone()),
+                    ))
+                    .push(
+                        text(if self.fields["cell"].ends_with("_FILL") {
+                            t(
+                                "Includes density fill for standalone DRC. Click to place.",
+                                "Incluye relleno para DRC aislado. Pulsa para colocar.",
+                            )
+                        } else {
+                            t(
+                                "Click in the layout to place the instance.",
+                                "Pulsa en el diseño para colocar la instancia.",
+                            )
+                        })
+                        .size(13),
+                    )
             }
             _ => return action(t("Close", "Cerrar"), msg(Event::Cancel)).into(),
         }
@@ -69,6 +89,13 @@ impl Dialog {
     pub(super) fn apply_mask_form(&self, a: &mut App) -> Result<(), String> {
         use physical::MaskAction as Action;
         let action = match self.kind {
+            Kind::ExtractCell => Action::Extract(self.fields["cell"].clone()),
+            Kind::ImportCell => {
+                return a.physical.as_mut().ok_or("GDSII")?.import_cell(
+                    self.mask_library.as_deref().ok_or("GDSII")?,
+                    &self.fields["cell"],
+                );
+            }
             Kind::NewCell => Action::New(self.fields["cell"].clone()),
             Kind::Dimensions => {
                 Action::Rect(["x", "y", "width", "height"].map(|k| self.fields[k].clone()))

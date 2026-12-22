@@ -748,3 +748,60 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[test]
+#[ignore = "Requires local KLayout and SG13G2 PDK"]
+fn reusable_gate_checks() {
+    let mut failed = vec![];
+    for key in mask_cells::GATES {
+        for suffix in ["", "_FILL"] {
+            let cell = format!("{key}{suffix}");
+            let mut w = Workspace::new_mask().unwrap();
+            w.accept_mask_form(MaskAction::Place(format!("CMOS · {cell}")))
+                .unwrap();
+            w.click((0., 0.)).unwrap();
+            w.switch_cell(cell.clone()).unwrap();
+            let cdl = mask_cells::reference(&cell, key);
+            assert_eq!(w.template().unwrap(), cdl);
+            let bytes=engine::encode_layout(&[],&json!({"cells":[{"name":cell,"shapes":w.local(&cell).unwrap()}],"editor_date":w.data["editor_date"]})).unwrap();
+            let reopened =
+                Workspace::from_bytes(format!("{cell}.gds"), bytes.clone(), true).unwrap();
+            assert_eq!(reopened.template().unwrap(), cdl);
+            if !suffix.is_empty() {
+                crate::tests::fixture(&format!("{cell}.gds"), &bytes);
+                crate::tests::fixture(&format!("{cell}.cdl"), cdl.as_bytes());
+            }
+            for stage in ["lvs", "drc"] {
+                let report =
+                    external(bytes.clone(), cell.clone(), w.nm, stage, Some(cdl.clone())).unwrap();
+                for item in report.entries.iter().take(30) {
+                    println!("{cell} {:?} {}", item.level, item.message);
+                }
+                let required: &[&str] = if stage == "lvs" {
+                    &["LVS · match"]
+                } else {
+                    &[
+                        "drc/ihp-sg13g2.drc · 0",
+                        "drc/rule_decks/sg13g2_maximal.drc · 0",
+                        "drc/rule_decks/antenna.drc · 0",
+                        "drc/rule_decks/density.drc · 0",
+                    ]
+                };
+                for &message in required {
+                    if suffix.is_empty() && message.contains("density") {
+                        continue;
+                    }
+                    if !report
+                        .entries
+                        .iter()
+                        .any(|e| e.level == Good && e.message == message)
+                    {
+                        failed.push((cell.clone(), message));
+                    }
+                }
+            }
+        }
+    }
+    assert!(failed.is_empty(), "{failed:?}");
+}

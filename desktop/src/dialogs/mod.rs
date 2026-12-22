@@ -40,6 +40,8 @@ pub enum Kind {
     Dimensions,
     Instance,
     NewCell,
+    ExtractCell,
+    ImportCell,
     Analyzer,
     Serial,
     Rtl,
@@ -100,6 +102,7 @@ pub struct Dialog {
     rtl: Option<rtl::Session>,
     fields: Fields,
     mask_cells: Vec<String>,
+    mask_library: Option<Box<physical::Workspace>>,
     error: String,
     options: Vec<(String, picker::Item)>,
     warnings: Vec<(String, &'static str)>,
@@ -246,6 +249,8 @@ impl Dialog {
             Kind::Mos => "MOS · SG13G2",
             Kind::Dimensions => t("Rectangle dimensions", "Dimensiones del rectángulo"),
             Kind::Instance => t("Instance", "Instancia"),
+            Kind::ExtractCell => t("Cell from selection", "Celda desde selección"),
+            Kind::ImportCell => t("Import GDS cell", "Importar celda GDS"),
             Kind::NewCell => t("New cell", "Nueva celda"),
             Kind::Title => t("Edit title block", "Editar cajetín"),
             Kind::PaperSize => t("Paper size", "Tamaño de papel"),
@@ -264,6 +269,7 @@ impl Dialog {
             rtl: None,
             fields: Fields::new(),
             mask_cells: vec![],
+            mask_library: None,
             error: String::new(),
             options: vec![],
             warnings: vec![],
@@ -290,11 +296,11 @@ impl Dialog {
                 ]
                 .map(|(k, v)| (k, v.to_owned())),
             ),
-            Kind::NewCell => {
+            Kind::NewCell | Kind::ExtractCell => {
                 d.fields.insert("cell", String::new());
             }
             Kind::Instance => {
-                let cells = a.physical.as_ref().unwrap().instance_candidates();
+                let cells = a.physical.as_ref().unwrap().placement_choices();
                 if cells.is_empty() {
                     d.error = a.tr("Create another cell first. Cyclic references are not allowed.","Crea otra celda primero. Las referencias cíclicas no están permitidas.").into();
                 }
@@ -699,7 +705,11 @@ impl Dialog {
                 .into()
             }
             Kind::Mos => self.mos_view(a),
-            Kind::Dimensions | Kind::Instance | Kind::NewCell => self.mask_form(a),
+            Kind::Dimensions
+            | Kind::Instance
+            | Kind::NewCell
+            | Kind::ExtractCell
+            | Kind::ImportCell => self.mask_form(a),
             Kind::Dc | Kind::Bode => self.sweep_view(a),
             Kind::Power => self.power.view(a, &self.fields, self.id),
             Kind::Erc => {
@@ -772,6 +782,23 @@ impl App {
         }
         self.menu = None;
         self.filter.clear();
+        let library = if kind == Kind::ImportCell {
+            let Some(path) = rfd::FileDialog::new()
+                .add_filter("GDSII", &["gds", "gdsii"])
+                .pick_file()
+            else {
+                return Task::none();
+            };
+            match physical::Workspace::open(&path) {
+                Ok(w) => Some(Box::new(w)),
+                Err(e) => {
+                    self.fail(e);
+                    return Task::none();
+                }
+            }
+        } else {
+            None
+        };
         let vcd_path = if trace.is_some() {
             trace
         } else if kind == Kind::Vcd {
@@ -793,7 +820,7 @@ impl App {
             Kind::Unit(_) => (362., 166.),
             Kind::Mos => (384., 316.),
             Kind::Dimensions => (366., 240.),
-            Kind::Instance | Kind::NewCell => (376., 144.),
+            Kind::Instance | Kind::NewCell | Kind::ExtractCell | Kind::ImportCell => (410., 190.),
             Kind::Title => (510., 370.),
             Kind::PaperSize | Kind::PaperWidth => (415., 128.),
             Kind::Rename(_) => (410., 124.),
@@ -824,7 +851,16 @@ impl App {
             exit_on_close_request: false,
             ..Default::default()
         });
-        self.dialog = Some(Dialog::new(self, id, kind));
+        let mut dialog = Dialog::new(self, id, kind);
+        if let Some(w) = library {
+            dialog.mask_cells = w.library_names();
+            dialog.fields.insert(
+                "cell",
+                dialog.mask_cells.first().cloned().unwrap_or_default(),
+            );
+            dialog.mask_library = Some(w);
+        }
+        self.dialog = Some(dialog);
         #[cfg(target_os = "macos")]
         let opened = open.then(move |id| {
             if matches!(kind, Kind::Power | Kind::Bode) {
@@ -1041,12 +1077,14 @@ impl App {
             Event::PlaceMos => (),
             Event::Accept => match d.kind {
                 Kind::Mos => unreachable!(),
-                Kind::Dimensions | Kind::Instance | Kind::NewCell => {
-                    match d.apply_mask_form(self) {
-                        Ok(()) => return panels::dismiss(d.id),
-                        Err(e) => d.error = e,
-                    }
-                }
+                Kind::Dimensions
+                | Kind::Instance
+                | Kind::NewCell
+                | Kind::ExtractCell
+                | Kind::ImportCell => match d.apply_mask_form(self) {
+                    Ok(()) => return panels::dismiss(d.id),
+                    Err(e) => d.error = e,
+                },
                 Kind::Rtl => {
                     if let Some(rtl) = d.rtl.as_mut() {
                         self.reset_results();

@@ -43,7 +43,11 @@ impl Workspace {
                 action(t("Flip Y", "Reflejar Y"), edit(A::Mirror(false)))
             ]
             .spacing(2),
-            row2
+            row2,
+            action(
+                t("Cell from selection…", "Celda desde selección…"),
+                Msg::Show(crate::dialogs::Kind::ExtractCell)
+            )
         ]
         .spacing(4)
         .into()
@@ -247,7 +251,7 @@ impl Workspace {
         .spacing(6);
         if self.template().is_ok() {
             bar = bar.push(action(
-                t("Inverter template", "Plantilla de inversor"),
+                t("CMOS template", "Plantilla CMOS"),
                 verify(V::Template),
             ));
         }

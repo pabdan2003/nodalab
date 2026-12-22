@@ -10,6 +10,7 @@ pub enum Action {
     GridText(String),
     ZoomGrid,
     New(String),
+    Extract(String),
     Place(String),
     Finish,
     Move(Pt),
@@ -30,6 +31,7 @@ pub(super) struct Editor {
     pub children: bool,
     pub grid_text: String,
     pub target: String,
+    pub definitions: Vec<Value>,
     pub selected: BTreeSet<usize>,
     pub pending: Vec<Pt>,
 }
@@ -40,6 +42,7 @@ impl Default for Editor {
             children: false,
             grid_text: "50".into(),
             target: String::new(),
+            definitions: vec![],
             selected: BTreeSet::new(),
             pending: vec![],
         }
@@ -49,21 +52,22 @@ impl Editor {
     pub fn clear(&mut self) {
         self.selected.clear();
         self.pending.clear();
+        self.definitions.clear();
     }
 }
-fn ident(s: &str) -> bool {
+pub(super) fn ident(s: &str) -> bool {
     !s.is_empty()
         && s.len() <= 32
         && s.bytes()
             .all(|c| c.is_ascii_alphanumeric() || b"_!$.-".contains(&c))
 }
-fn instance(name: &str, xy: XY) -> Value {
+pub(super) fn instance(name: &str, xy: XY) -> Value {
     json!({"ref":name,"xy":[xy],"angle":0,"mirror":false,"scale":1,"cols":1,"rows":1})
 }
-fn gds(p: Pt) -> XY {
+pub(super) fn gds(p: Pt) -> XY {
     [p.0.round() as i64, -p.1.round() as i64]
 }
-fn cell_new(target: &str, shapes: Vec<Value>) -> Value {
+pub(super) fn cell_new(target: &str, shapes: Vec<Value>) -> Value {
     json!({"cell":target,"new":true,"put":shapes})
 }
 fn update(data: &mut Value, op: &Value, undo: bool) -> Result<(), String> {
@@ -191,6 +195,9 @@ impl Workspace {
     }
     pub(super) fn mask_history(&mut self, redo: bool) -> Result<(), String> {
         self.anchor = None;
+        if self.mode == Mode::Instance {
+            self.mode = Mode::Inspect;
+        }
         self.editor.clear();
         let Some(e) = (if redo {
             &mut self.redo
@@ -413,9 +420,9 @@ impl Workspace {
                 self.append_mask(vec![json!({"layer":[m,25],"xy":[xy],"label":pin})])?;
             }
             Mode::Instance => {
-                let target = &self.editor.target;
-                self.local(target)?;
-                self.append_mask(vec![instance(target, xy)])?;
+                let mut ops = self.editor.definitions.clone();
+                ops.push(self.additions(vec![instance(&self.editor.target, xy)])?);
+                self.commit_mask(ops, self.root.clone())?;
                 self.mode = Mode::Inspect;
             }
             Mode::Mos(pmos, w, l, n) => {
@@ -736,12 +743,8 @@ impl Workspace {
             Action::New(name) => {
                 self.commit_mask(vec![cell_new(name.trim(), vec![])], name.trim().into())?
             }
-            Action::Place(target) => {
-                self.editor.target = target;
-                self.mode = Mode::Instance;
-                self.editor.clear();
-                self.anchor = None;
-            }
+            Action::Extract(name) => self.extract_cell(name.trim())?,
+            Action::Place(target) => self.prepare_instance(target)?,
             Action::Finish if matches!(self.mode, Mode::Path | Mode::Polygon) => {
                 let mut points = self
                     .editor

@@ -21,6 +21,8 @@ mod plugin_library;
 mod preferences;
 #[cfg(target_os = "macos")]
 mod print_doc;
+mod probe_plot;
+mod probes;
 mod project;
 mod selection;
 mod sensors;
@@ -69,6 +71,7 @@ enum Tool {
     Select,
     Pan,
     Wire,
+    Probe(probes::Quantity),
     Place(&'static str),
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -182,6 +185,8 @@ enum Msg {
     Slide(&'static str, f64),
     Release,
     Probe(String),
+    TestPoint(probes::Edit),
+    ProbePlot(probe_plot::Action),
     Filter(String),
     Run(Analysis),
     Result(u64, Result<Arc<Report>, String>),
@@ -250,6 +255,7 @@ struct App {
     selected: Option<Selection>,
     viewport: Viewport,
     report: Option<Arc<Report>>,
+    probe_plot: probe_plot::State,
     live: Option<live::Live>,
     sample: usize,
     revision: u64,
@@ -440,6 +446,7 @@ impl App {
             anchor: None,
             selected: None,
             report: None,
+            probe_plot: Default::default(),
             live: None,
             sample: 0,
             revision: 0,
@@ -591,6 +598,7 @@ impl App {
         self.reset_results();
     }
     fn reset_results(&mut self) {
+        self.probe_plot.clear_capture();
         self.revision += 1;
         self.busy = false;
         self.refresh_analysis = false;
@@ -754,6 +762,7 @@ impl App {
         }
     }
     fn reset(&mut self) {
+        self.probe_plot = Default::default();
         self.keypad.clear();
         self.settings = false;
         self.advanced = false;
@@ -1937,7 +1946,11 @@ impl App {
                         self.checkpoint();
                         let lines = self.edit()["wires"].as_array_mut().unwrap();
                         let i = lines.len();
-                        lines.push(line((a.0 + 60., a.1 + 60.), (b.0 + 60., b.1 + 60.)));
+                        let mut duplicate = line((a.0 + 60., a.1 + 60.), (b.0 + 60., b.1 + 60.));
+                        if let Some(points) = c.get("test_points") {
+                            duplicate["test_points"] = points.clone();
+                        }
+                        lines.push(duplicate);
                         self.select(Some(Selection::Wire(i)));
                         self.refresh_simulation();
                         return Task::none();
@@ -2049,6 +2062,8 @@ impl App {
                     self.refresh_simulation();
                 }
             }
+            Msg::ProbePlot(action) => return self.plot_event(action),
+            Msg::TestPoint(edit) => self.edit_probe(edit),
             Msg::Probe(key) => {
                 if let Some(i) = self.selected() {
                     let mut probes = list(&parts(self.sheet())[i], "probes").to_vec();

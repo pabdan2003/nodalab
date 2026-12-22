@@ -330,6 +330,7 @@ impl App {
             lines[i]["y2"] = json!(corner.1);
             second["x1"] = json!(corner.0);
             second["y1"] = json!(corner.1);
+            probes::split(&mut lines[i], &mut second);
             selected.push(Wire(lines.len()));
             lines.push(second);
         } else {
@@ -373,6 +374,7 @@ impl App {
             };
             lines[i][x] = json!(far.0);
             lines[i][y] = json!(far.1);
+            probes::merge(&mut lines[i], w, next, joint);
             lines.remove(j);
             selected[0] = Wire(i - usize::from(j < i));
         }

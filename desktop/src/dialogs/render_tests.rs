@@ -813,3 +813,37 @@ fn mask40_window_and_toolbar() {
         let _ = a.update(Msg::Dismiss);
     }
 }
+
+#[test]
+fn probe_plot_render() {
+    let mut a = crate::probe_plot::example();
+    let temp = tempfile::tempdir().unwrap();
+    let dir = std::env::var_os("NODALAB_TEST_OUTPUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| temp.path().to_owned());
+    let id = window::Id::unique();
+    a.main_window = Some(id);
+    let mut r = renderer(false);
+    for (w, h, expanded, file) in [
+        (1220, 800, false, "probe-plot.png"),
+        (960, 675, false, "probe-compact.png"),
+        (1120, 740, true, "probe-expanded.png"),
+    ] {
+        a.probe_plot.expanded = expanded;
+        let path = dir.join(file);
+        paint(&a, id, &mut r, Size::new(w as f32, h as f32), &path);
+        let img = image::open(path).unwrap().into_rgb8();
+        for (i, m) in crate::probes::markers(a.sheet()).enumerate() {
+            let color = crate::probe_plot::trace_color(i, m.quantity).into_rgba8();
+            let count = img
+                .enumerate_pixels()
+                .filter(|(x, y, p)| {
+                    *x > 370
+                        && *y > if expanded { 120 } else { h / 2 + 60 }
+                        && p.0.iter().zip(color).all(|(a, b)| a.abs_diff(b) < 20)
+                })
+                .count();
+            assert!(count > 150, "{file} trace {i}: {count} pixels");
+        }
+    }
+}

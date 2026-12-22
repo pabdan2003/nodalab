@@ -9,6 +9,7 @@ pub use exports::Format as ExportFormat;
 pub(crate) use exports::command_line;
 pub(crate) mod eda;
 mod layout;
+mod mask_cells;
 mod mask_editor;
 mod mask_route;
 mod mask_view;
