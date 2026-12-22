@@ -847,3 +847,19 @@ fn probe_plot_render() {
         }
     }
 }
+
+#[test]
+fn breadboard_render() {
+    let mut a = crate::breadboard::example();
+    let temp = tempfile::tempdir().unwrap();
+    let dir = std::env::var_os("NODALAB_TEST_OUTPUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| temp.path().to_owned());
+    let id = window::Id::unique();
+    a.main_window = Some(id);
+    let mut r = renderer(false);
+    let path = dir.join("breadboard.png");
+    paint(&a, id, &mut r, Size::new(1140., 720.), &path);
+    let img = image::open(path).unwrap().into_rgb8();
+    assert!(img.pixels().filter(|p| p.0 == [235, 236, 230]).count() > 30000);
+}

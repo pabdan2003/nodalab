@@ -1,6 +1,7 @@
 mod acquisition;
 mod board;
 mod boards;
+mod breadboard;
 mod catalog;
 mod dialogs;
 mod document;
@@ -187,6 +188,7 @@ enum Msg {
     Probe(String),
     TestPoint(probes::Edit),
     ProbePlot(probe_plot::Action),
+    Breadboard(breadboard::Action),
     Filter(String),
     Run(Analysis),
     Result(u64, Result<Arc<Report>, String>),
@@ -256,6 +258,7 @@ struct App {
     viewport: Viewport,
     report: Option<Arc<Report>>,
     probe_plot: probe_plot::State,
+    bench: Option<breadboard::Bench>,
     live: Option<live::Live>,
     sample: usize,
     revision: u64,
@@ -447,6 +450,7 @@ impl App {
             selected: None,
             report: None,
             probe_plot: Default::default(),
+            bench: None,
             live: None,
             sample: 0,
             revision: 0,
@@ -762,6 +766,7 @@ impl App {
         }
     }
     fn reset(&mut self) {
+        self.bench = None;
         self.probe_plot = Default::default();
         self.keypad.clear();
         self.settings = false;
@@ -1570,7 +1575,29 @@ impl App {
         ) {
             self.menu = None;
         }
+        if self.bench.is_some() {
+            match msg {
+                Msg::Dismiss => return self.update(Msg::Breadboard(breadboard::Action::Cancel)),
+                Msg::Toggle => return self.update(Msg::Breadboard(breadboard::Action::Solve)),
+                Msg::Undo
+                | Msg::Redo
+                | Msg::Breadboard(_)
+                | Msg::Save
+                | Msg::SaveAs
+                | Msg::Open
+                | Msg::File(_)
+                | Msg::New
+                | Msg::Close
+                | Msg::Language
+                | Msg::Refresh
+                | Msg::Result(..)
+                | Msg::Frame
+                | Msg::Shot(_) => (),
+                _ => return Task::none(),
+            }
+        }
         match msg {
+            Msg::Breadboard(a) => self.bread_event(a),
             Msg::Show(kind) => return self.open_dialog(kind),
             Msg::Dialog(_) | Msg::PickerKey(..) => return Task::none(),
             Msg::Menu(key, x, y) => {
@@ -1837,7 +1864,11 @@ impl App {
                     }
                     self.doc = doc;
                     self.idx = idx;
+                    let mounting = self.bench.is_some();
                     self.reset();
+                    if mounting && same {
+                        self.bread_event(breadboard::Action::Open);
+                    }
                     if same {
                         self.viewport = viewport;
                     }

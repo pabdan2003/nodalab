@@ -1786,6 +1786,7 @@ impl App {
                 Msg::Tool(Tool::Wire),
                 self.tool == Tool::Wire
             ),
+            key("3D", Msg::Breadboard(breadboard::Action::Open), false),
             key(
                 "V",
                 Msg::Tool(Tool::Probe(probes::Quantity::Voltage)),
@@ -1896,6 +1897,7 @@ impl App {
                 Msg::ProbePlot(probe_plot::Action::Toggle),
                 self.probe_plot.open
             ),
+            action("Protoboard 3D", Msg::Breadboard(breadboard::Action::Open)),
             tool(
                 if running {
                     tr("STOP", "PARAR")
@@ -2056,6 +2058,9 @@ impl App {
             return column![self.workspace_bar(), editor].into();
         }
         let tr = |en, es| self.tr(en, es);
+        if let Some(bench) = &self.bench {
+            return column![self.workspace_bar(), bench.view(self)].into();
+        }
         let mut tabs = Row::new().align_y(Center);
         for i in 0..self.sheet_count() {
             let label = self.sheet_label(i);
