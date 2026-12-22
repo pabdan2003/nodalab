@@ -8,7 +8,7 @@
         {"name":"VG1","type":"FGEN","x":-180,"y":0,"angle":270,"value":2,"unit":"V","frequency":100,"fgen_waveform":"square","fgen_duty":0.5,"probes":["V2"],"probe_offsets":{"V2":{"dx":-80,"dy":-40}}},
         {"name":"R1","type":"R","x":0,"y":-80,"value":1000,"unit":"Ω"},
         {"name":"C1","type":"C","x":180,"y":0,"angle":90,"value":0.000001,"unit":"F","probes":["V1"],"probe_offsets":{"V1":{"dx":80,"dy":-40}}},
-        {"name":"GND1","type":"GND","x":0,"y":80}
+        {"name":"GND1","type":"GND","value":1,"x":0,"y":80}
       ],
       "wires": [
         {"x1":-180,"y1":-40,"x2":-180,"y2":-80},
