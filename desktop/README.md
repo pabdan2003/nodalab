@@ -62,6 +62,10 @@ El escritorio se abre en Inicio. Puedes elegir Esquemático, PCB o Microelectró
 
 En macOS, Archivo, Espacios, Editar, Ver y Herramientas están en la barra del sistema. **NODALAB → Ajustes** (⌘,) guarda el idioma en `~/.nodalab/language-desktop.json`. **Herramientas → Configurar simulación** abre los parámetros del cálculo en el esquemático. El puente de AppKit en `src/mac.m` se compila con las herramientas de línea de comandos de Xcode. Pellizca sobre el lienzo para acercar o alejar la vista alrededor del puntero. Desliza dos dedos para desplazarte. La rueda del ratón y Comando más desplazamiento controlan el zoom.
 
+Abre la barra lateral con ⌘F o Ctrl+F para buscar componentes. En **En la hoja** puedes elegir una pieza y colocar copias hasta pulsar Esc. **Instrumentos**, **Referencia** y **Sondas** tienen accesos independientes. En **Sondas**, elige voltaje o corriente, pulsa un pin o cable y abre **Graficar sondas** para comparar señales.
+
+Cambia de **Esquema** a **[Protoboard 3D](../docs/protoboard.md)** para editar las conexiones de la misma hoja y asignar modelos STEP. Para ver el plegado de una placa flexible, abre [FPC-4](../examples/FPC-4.kpcb) en el [editor PCB](../docs/pcb-flex.md).
+
 Haz clic secundario sobre el componente y elige **Sondas** para activar o retirar una medición por terminal. Puedes deshacer y rehacer estos cambios. Haz doble clic en un componente para abrir sus propiedades. En interruptores, entradas lógicas y relojes, el doble clic conmuta el estado. Usa Comando I si quieres editar sus propiedades. El generador, el multímetro y el osciloscopio se abren en ventanas independientes. El control **Simular** está en el esquemático. Los ajustes válidos se conservan al cerrar el instrumento. Cuando ambos canales tienen señal y están en autoescala, comparten los voltios por división para conservar la proporción de amplitudes. Puedes fijar valores distintos manualmente.
 
 En **Espacios → PCB desde hoja activa**, elige las huellas antes de generar la placa. Los cambios de huella de este paso solo afectan a la PCB generada. El primer guardado del esquema pide una copia y los siguientes guardan en esa copia.

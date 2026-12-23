@@ -14,6 +14,7 @@ use iced::{
 use pcb_properties::dialog_button;
 #[derive(Clone, Debug)]
 pub enum Action {
+    Flex(FlexAction),
     Edit,
     Estimate,
     Count(usize),
@@ -156,6 +157,8 @@ fn change(board: &mut Value, new: &Value) -> Result<(), String> {
 }
 
 pub(super) struct Dialog {
+    flex: Option<flex::Draft>,
+    flexible: bool,
     editing: bool,
     original: Value,
     layers: Value,
@@ -182,6 +185,8 @@ impl Dialog {
         let cu = copper(&stack);
         let trace = cu.iter().position(|s| s == trace).unwrap_or(0);
         let mut d = Self {
+            flex: None,
+            flexible: false,
             editing,
             original: stack.clone(),
             layers: stack,
@@ -320,9 +325,11 @@ impl Workspace {
     }
     pub(super) fn stack_event(&mut self, a: Action) -> Result<(), String> {
         if matches!(a, Action::Edit | Action::Estimate) {
+            let editing = matches!(a, Action::Edit);
+            let flexible = editing && !self.board()["flex"].is_null();
             let stack = self
                 .board()
-                .get("stackup")
+                .get(if flexible { "before_flex" } else { "stackup" })
                 .cloned()
                 .unwrap_or_else(|| defaults(2, &Value::Null));
             self.stack = Some(Dialog::new(
@@ -331,14 +338,34 @@ impl Workspace {
                 &self.track_layer,
                 &self.track_width,
             )?);
+            if flexible {
+                let draft = flex::Draft::new(self.board());
+                let d = self.stack.as_mut().unwrap();
+                d.flex = Some(draft);
+                d.flexible = true;
+            }
             self.dismiss_footprint_properties();
             return Ok(());
         }
         let Some(mut d) = self.stack.take() else {
             return Ok(());
         };
-        if matches!(a, Action::Apply) && d.editing {
+        if d.editing && matches!(a, Action::Flex(FlexAction::Open | FlexAction::Rigid)) {
+            d.flexible = matches!(a, Action::Flex(FlexAction::Open));
+            d.flex.get_or_insert_with(|| flex::Draft::new(self.board()));
+        } else if let Some(f) = d.flex.as_mut().filter(|_| d.flexible) {
+            if let Action::Flex(a) = a {
+                match f.update(a, self) {
+                    Ok(true) => return Ok(()),
+                    Err(e) => f.error = Some(e),
+                    _ => (),
+                }
+            }
+        } else if matches!(a, Action::Apply) && d.editing {
             let applied = d.stack().and_then(|stack| {
+                if !self.board()["flex"].is_null() {
+                    return self.commit_board_settings(json!({"physical_stack":stack,"flex":null}));
+                }
                 if d.original == stack {
                     return Ok(());
                 }
@@ -358,13 +385,31 @@ impl Workspace {
         let Some(d) = self.stack.as_ref() else {
             return base;
         };
+        if let Some(f) = d.flex.as_ref().filter(|_| d.flexible) {
+            return f.view(base, en);
+        }
         let tr = |a: &'static str, b: &'static str| if en { a } else { b };
         let title = if d.editing {
             tr("Physical stackup", "Apilado físico")
         } else {
             tr("Trace impedance", "Impedancia de pista")
         };
-        let mut col = column![text(title).size(17)].spacing(10);
+        let mut header = row![text(title).size(17)].spacing(6).align_y(Center);
+        if d.editing {
+            header = header
+                .push(horizontal_space())
+                .push(dialog_button(
+                    tr("Rigid", "Rígida"),
+                    Some(event(Action::Flex(FlexAction::Rigid))),
+                    true,
+                ))
+                .push(dialog_button(
+                    "Flexible",
+                    Some(event(Action::Flex(FlexAction::Open))),
+                    false,
+                ));
+        }
+        let mut col = column![header].spacing(10);
         if d.editing {
             col = col.push(
                 row![

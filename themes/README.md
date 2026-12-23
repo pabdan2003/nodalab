@@ -4,6 +4,8 @@ This directory contains themes that can be distributed separately from NODALAB.
 They are not included in the macOS DMG. To install one, copy its `*.json` file
 to `~/.nodalab/themes/`, then choose **Reload themes** in the app settings.
 
+The built-in **Light** theme uses a beige canvas and warm panel colors. The schematic and Protoboard 3D views share the selected theme. See the [built-in palettes](../desktop/src/themes.json) for the complete set of color keys.
+
 ## Create your own theme
 
 1. Open the themes folder from NODALAB Settings; it includes a README and

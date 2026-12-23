@@ -80,7 +80,7 @@ fn known_alignment(package: &str, name: &str) -> Option<[f64; 3]> {
     };
     required.eq_ignore_ascii_case(name).then_some(offset)
 }
-fn import_file(path: &Path) -> Result<Value, String> {
+pub(crate) fn import_file(path: &Path) -> Result<Value, String> {
     const LIMIT: u64 = nodalab_engine::pcb_step_mesh::MAX_STEP_BYTES as u64;
     if !path
         .extension()
@@ -157,6 +157,23 @@ fn import_file(path: &Path) -> Result<Value, String> {
     )
 }
 impl Workspace {
+    pub(crate) fn breadboard_model(&self, title: &str, c: &Value) -> Option<&Value> {
+        let source = string(&self.data, "source_circuit");
+        if title.is_empty()
+            || source.is_empty()
+            || Path::new(source).file_name() != Path::new(title).file_name()
+        {
+            return None;
+        }
+        // Footprints can be replaced after generating a PCB. Use the fitted
+        // model for that circuit, reference and type even if the package changed.
+        let i = list(self.board(), "footprints").iter().position(|f| {
+            string(f, "reference") == crate::name(c)
+                && string(f, "component_type") == crate::kind(c)
+        })?;
+        self.current_model(i)
+    }
+
     pub(crate) fn selected_model_target(&mut self) -> Option<usize> {
         if self.footprint_selection().count() == 1 {
             return self.selection_3d;
@@ -191,6 +208,21 @@ impl Workspace {
             } else if let Some(rules) = edit.json.get("pcb_rules") {
                 board["rules"] = rules.clone();
             } else if let Some(stack) = edit.json.get("physical_stack") {
+                if let Some(settings) = edit.json.get("flex") {
+                    if settings.is_null() {
+                        let map = board.as_object_mut().ok_or("PCB")?;
+                        map.remove("flex");
+                        map.remove("before_flex");
+                    } else {
+                        if board["flex"].is_null() {
+                            board["before_flex"] = board
+                                .get("stackup")
+                                .cloned()
+                                .unwrap_or_else(|| stackup::defaults(2, &Value::Null));
+                        }
+                        board["flex"] = settings.clone();
+                    }
+                }
                 stackup::apply(board, stack)?;
             } else if let Some(shift) = edit.json.get("board_translate") {
                 board_move::apply(board, shift)?;
@@ -689,6 +721,23 @@ mod tests {
     }
     fn mesh() -> Value {
         json!({"name":"resistor.stp","vertices":[[-5.08,0.,0.],[5.08,0.,0.],[0.,1.,2.]],"faces":[[0,1,2]],"colors":[[120,30,8]],"offset":[0.,0.,0.],"rotation":[0.,0.,0.]})
+    }
+    #[test]
+    fn breadboard_reads_only_matching_circuit_and_live_step() {
+        let mut w = w();
+        w.data["source_circuit"] = json!("led.csin");
+        let f = &w.board()["footprints"][0];
+        let c = json!({"name":f["reference"],"type":f["component_type"],"footprint_name":"old footprint"});
+        w.handle(m(Action::Edit(0))).unwrap();
+        w.replace_draft(Some(mesh())).unwrap();
+        w.handle(m(Action::Apply)).unwrap();
+        assert!(w.breadboard_model("other.csin", &c).is_none());
+        assert_eq!(
+            w.breadboard_model("led.csin", &c).unwrap()["name"],
+            "resistor.stp"
+        );
+        w.handle(Event::Undo).unwrap();
+        assert!(w.breadboard_model("led.csin", &c).is_none());
     }
     #[test]
     fn pcb3d_footprint_replacement_keeps_model_and_uses_live_package_in_editor() {

@@ -64,7 +64,7 @@ impl Trace {
         usize::from(self.marker.quantity == Quantity::Current)
     }
 }
-fn title(s: &Value, m: Marker, en: bool) -> String {
+pub(super) fn title(s: &Value, m: Marker, en: bool) -> String {
     let id = m.quantity.symbol();
     match m.target.owner {
         Selection::Part(i) => format!(

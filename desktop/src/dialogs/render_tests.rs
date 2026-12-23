@@ -406,7 +406,7 @@ fn workspace_tabs_click_through_main_window() {
         ui.operate(r, &mut find);
         let mut msgs = Vec::new();
         if click {
-            let rect = find.1.expect("visible tab button");
+            let rect = find.1.unwrap_or_else(|| panic!("missing {target}"));
             assert!(rect.width > 12. && rect.height > 12.);
             let at = mouse::Cursor::Available(rect.center());
             let events = [
@@ -431,6 +431,34 @@ fn workspace_tabs_click_through_main_window() {
         document::parse(include_bytes!("../../../examples/sheets-net-labels.csin")).unwrap(),
         "tab test".into(),
     );
+    let active = a.doc.clone();
+    assert!(bounds(&a, &mut renderer, "shelf-panel").is_some());
+    click(&mut a, &mut renderer, "shelf-fold");
+    assert!(bounds(&a, &mut renderer, "shelf-panel").is_none());
+    click(&mut a, &mut renderer, "shelf-find");
+    assert!(bounds(&a, &mut renderer, "shelf-panel").is_some());
+    for (tab, expected) in [("shelf-instruments", "FGEN"), ("shelf-reference", "GND")] {
+        click(&mut a, &mut renderer, tab);
+        click(&mut a, &mut renderer, "shelf-first");
+        assert_eq!(kind(&a.shelf.template), expected);
+        let _ = a.update(Msg::Dismiss);
+    }
+    click(&mut a, &mut renderer, "shelf-probes");
+    click(&mut a, &mut renderer, "shelf-sheet");
+    click(&mut a, &mut renderer, "shelf-first");
+    assert!(a.tool == Tool::Repeat);
+    let _ = a.update(Msg::Dismiss);
+    let run = bounds(&a, &mut renderer, "schematic-simulate").unwrap();
+    assert!(run.x > size.width - 160.);
+    click(&mut a, &mut renderer, "schematic-3d");
+    assert!(a.bench.is_some());
+    assert_eq!(
+        bounds(&a, &mut renderer, "schematic-simulate").unwrap(),
+        run
+    );
+    click(&mut a, &mut renderer, "schematic-2d");
+    assert!(a.bench.is_none());
+    assert!(Arc::ptr_eq(&active, &a.doc));
     a.idx = 1;
     let doc = a.doc.clone();
     let sheets = a.sheet_count();
@@ -862,4 +890,116 @@ fn breadboard_render() {
     paint(&a, id, &mut r, Size::new(1140., 720.), &path);
     let img = image::open(path).unwrap().into_rgb8();
     assert!(img.pixels().filter(|p| p.0 == [235, 236, 230]).count() > 30000);
+    let mut rc = crate::probe_plot::example();
+    rc.main_window = Some(id);
+    let _ = rc.update(Msg::Breadboard(crate::breadboard::Action::Open));
+    assert!(rc.bench.is_some() && rc.probe_plot.open && rc.report.is_some());
+    paint(
+        &rc,
+        id,
+        &mut r,
+        Size::new(1360., 920.),
+        &dir.join("breadboard-plot.png"),
+    );
+    let _ = a.update(Msg::Shelf(crate::ui::shelf::Action::Query(
+        "capacitor".into(),
+    )));
+    paint(
+        &a,
+        id,
+        &mut r,
+        Size::new(1140., 720.),
+        &dir.join("shelf-search.png"),
+    );
+    // Check both capacitor plates within the preview, excluding text and pins.
+    let preview = image::open(dir.join("shelf-search.png")).unwrap().to_rgb8();
+    let background = preview.get_pixel(80, 150);
+    for xs in [126..136, 142..152] {
+        let columns = xs.map(|x| {
+            (149..172)
+                .filter(|&y| preview.get_pixel(x, y) != background)
+                .count()
+        });
+        assert!(columns.max().unwrap() >= 18, "missing capacitor plate");
+    }
+}
+
+#[test]
+fn breadboard_theme_and_step_pixels() {
+    let mut a = App::new();
+    a.load(
+        document::parse(include_bytes!("../../../examples/555-astable.csin")).unwrap(),
+        "555-astable.csin".into(),
+    );
+    let id = window::Id::unique();
+    a.main_window = Some(id);
+    let temp = tempfile::tempdir().unwrap();
+    let dir = std::env::var_os("NODALAB_TEST_OUTPUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| temp.path().into());
+    let _ = a.preference_event(preferences::Event::Theme("light".into()));
+    let mut r = renderer(false);
+    let size = Size::new(1259., 817.);
+    let _ = a.update(Msg::Shelf(crate::ui::shelf::Action::Page(
+        crate::ui::shelf::Page::Catalog,
+    )));
+    paint(&a, id, &mut r, size, &dir.join("555-catalog.png"));
+    let _ = a.update(Msg::Breadboard(crate::breadboard::Action::Open));
+    let _ = a.update(Msg::Shelf(crate::ui::shelf::Action::Page(
+        crate::ui::shelf::Page::Instruments,
+    )));
+    let file = dir.join("555-light.png");
+    paint(&a, id, &mut r, size, &file);
+    let img = image::open(file).unwrap().to_rgba8();
+    assert_eq!(
+        img.get_pixel(275, 150).0,
+        a.appearance.scheme().color("bg").into_rgba8()
+    );
+    let i = parts(a.sheet())
+        .iter()
+        .position(|c| kind(c) == "R")
+        .unwrap();
+    a.edit()["components"][i]["model_3d"] = json!({"name":"triangle.step","vertices":[[-4.,-2.,1.],[4.,-2.,1.],[0.,2.,1.]],"faces":[[0,1,2]],"colors":[[243,0,231]]});
+    a.reload_bread_models();
+    let file = dir.join("step-pixels.png");
+    paint(&a, id, &mut r, size, &file);
+    let img = image::open(file).unwrap().to_rgb8();
+    assert!(
+        img.pixels()
+            .filter(|p| p[0] > 190 && p[1] < 5 && p[2] > 175)
+            .count()
+            > 100
+    );
+}
+
+#[test]
+fn breadboard_linked_step_project() {
+    let Some(path) = std::env::var_os("NODALAB_QA_BREADBOARD_PCB").map(PathBuf::from) else {
+        return;
+    };
+    let source = PathBuf::from(std::env::var_os("NODALAB_QA_BREADBOARD_SOURCE").unwrap());
+    let mut a = App::new();
+    a.load(
+        document::parse(&std::fs::read(&source).unwrap()).unwrap(),
+        source.file_name().unwrap().to_string_lossy().into_owned(),
+    );
+    let id = window::Id::unique();
+    a.main_window = Some(id);
+    let _ = a.update(Msg::Breadboard(crate::breadboard::Action::Open));
+    assert!(a.bench.is_some(), "{}", a.notice);
+    a.replace_physical(crate::physical::Workspace::open(&path).unwrap());
+    a.select_workspace(crate::workspaces::Kind::Schematic);
+    let bench = a.bench.as_ref().unwrap();
+    let count = bench.step_count();
+    assert!(count > 0);
+    println!("{count} STEP");
+    if let Some(dir) = std::env::var_os("NODALAB_TEST_OUTPUT") {
+        paint(
+            &a,
+            id,
+            &mut renderer(false),
+            Size::new(1520., 860.),
+            &PathBuf::from(dir).join("linked-steps.png"),
+        );
+    }
 }

@@ -48,6 +48,22 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <key>CFBundleShortVersionString</key><string>$VERSION</string>
 <key>CFBundleVersion</key><string>43</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>UTExportedTypeDeclarations</key><array>
+<dict>
+<key>UTTypeIdentifier</key><string>com.github.pabdan2003.nodalab.kpcb</string>
+<key>UTTypeDescription</key><string>NODALAB PCB</string>
+<key>UTTypeConformsTo</key><array><string>public.data</string></array>
+<key>UTTypeTagSpecification</key><dict>
+<key>public.filename-extension</key><array><string>kpcb</string></array>
+<key>public.mime-type</key><string>application/x-nodalab-pcb</string>
+</dict></dict></array>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>NODALAB PCB</string>
+<key>CFBundleTypeRole</key><string>Editor</string>
+<key>LSHandlerRank</key><string>Owner</string>
+<key>CFBundleTypeExtensions</key><array><string>kpcb</string></array>
+<key>LSItemContentTypes</key><array><string>com.github.pabdan2003.nodalab.kpcb</string></array>
+</dict></array>
 </dict></plist>
 PLIST
 # Icon Composer assets need Xcode 26 or later. Keep a static fallback

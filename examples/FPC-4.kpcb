@@ -1,0 +1,365 @@
+{
+  "format": "nodalab-pcb",
+  "version": "1.0",
+  "board": {
+    "units": "mm",
+    "warnings": [],
+    "width_mm": 50,
+    "height_mm": 10,
+    "outline": [
+      0,
+      0,
+      50,
+      10
+    ],
+    "stackup": [
+      {
+        "name": "F.Cu",
+        "material": "Copper",
+        "thickness": 0.018,
+        "relative_permittivity": null
+      },
+      {
+        "name": "Dielectric1",
+        "material": "Polyimide",
+        "thickness": 0.025,
+        "relative_permittivity": null
+      },
+      {
+        "name": "B.Cu",
+        "material": "Copper",
+        "thickness": 0.018,
+        "relative_permittivity": null
+      }
+    ],
+    "zones": [],
+    "layers": [
+      {
+        "name": "F.Cu",
+        "layer_type": "copper",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "B.Cu",
+        "layer_type": "copper",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "F.SilkS",
+        "layer_type": "silkscreen",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "B.SilkS",
+        "layer_type": "silkscreen",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "F.Mask",
+        "layer_type": "mask",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "B.Mask",
+        "layer_type": "mask",
+        "enabled": true,
+        "color": ""
+      },
+      {
+        "name": "Edge.Cuts",
+        "layer_type": "edge",
+        "enabled": true,
+        "color": ""
+      }
+    ],
+    "rules": {
+      "clearance_mm": 0.2,
+      "min_track_width_mm": 0.2,
+      "min_drill_mm": 0.3,
+      "edge_clearance_mm": 0.25,
+      "nets": {}
+    },
+    "footprints": [
+      {
+        "reference": "J1",
+        "value": "FPC",
+        "package": "FPC4",
+        "x_mm": 3,
+        "y_mm": 5,
+        "width_mm": 4,
+        "height_mm": 7,
+        "side": "F.Cu",
+        "angle": 0,
+        "silkscreen": [],
+        "pads": [
+          {
+            "number": 1,
+            "net": "N1",
+            "x_mm": 0,
+            "y_mm": -3,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 2,
+            "net": "N2",
+            "x_mm": 0,
+            "y_mm": -1,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 3,
+            "net": "N3",
+            "x_mm": 0,
+            "y_mm": 1,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 4,
+            "net": "N4",
+            "x_mm": 0,
+            "y_mm": 3,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          }
+        ]
+      },
+      {
+        "reference": "J2",
+        "value": "FPC",
+        "package": "FPC4",
+        "x_mm": 47,
+        "y_mm": 5,
+        "width_mm": 4,
+        "height_mm": 7,
+        "side": "F.Cu",
+        "angle": 0,
+        "silkscreen": [],
+        "pads": [
+          {
+            "number": 1,
+            "net": "N1",
+            "x_mm": 0,
+            "y_mm": -3,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 2,
+            "net": "N2",
+            "x_mm": 0,
+            "y_mm": -1,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 3,
+            "net": "N3",
+            "x_mm": 0,
+            "y_mm": 1,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          },
+          {
+            "number": 4,
+            "net": "N4",
+            "x_mm": 0,
+            "y_mm": 3,
+            "width_mm": 4,
+            "height_mm": 1,
+            "shape": "rect",
+            "pad_type": "smd",
+            "layers": [
+              "F.Cu"
+            ],
+            "drill_mm": 0
+          }
+        ]
+      }
+    ],
+    "tracks": [
+      {
+        "net": "N1",
+        "points": [
+          [
+            3,
+            2
+          ],
+          [
+            47,
+            2
+          ]
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.35
+      },
+      {
+        "net": "N2",
+        "points": [
+          [
+            3,
+            4
+          ],
+          [
+            47,
+            4
+          ]
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.35
+      },
+      {
+        "net": "N3",
+        "points": [
+          [
+            3,
+            6
+          ],
+          [
+            47,
+            6
+          ]
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.35
+      },
+      {
+        "net": "N4",
+        "points": [
+          [
+            3,
+            8
+          ],
+          [
+            47,
+            8
+          ]
+        ],
+        "layer": "F.Cu",
+        "width_mm": 0.35
+      }
+    ],
+    "vias": [],
+    "silk_images": [],
+    "texts": [],
+    "before_flex": [
+      {
+        "name": "F.Cu",
+        "material": "Copper",
+        "thickness": 0.035,
+        "relative_permittivity": null
+      },
+      {
+        "name": "Dielectric1",
+        "material": "FR-4",
+        "thickness": 1.53,
+        "relative_permittivity": null
+      },
+      {
+        "name": "B.Cu",
+        "material": "Copper",
+        "thickness": 0.035,
+        "relative_permittivity": null
+      }
+    ],
+    "flex": {
+      "layers": "2",
+      "base": "Polyimide",
+      "finished_mm": "0.12",
+      "copper_um": "18",
+      "inner_um": "18",
+      "coverlay": "Yellow",
+      "finish": "ENIG 1 uin",
+      "silk": "None",
+      "zones": [
+        {
+          "kind": "PI",
+          "side": "Bottom",
+          "x_mm": "0",
+          "y_mm": "0",
+          "w_mm": "6",
+          "h_mm": "10",
+          "size_mm": "0.2"
+        },
+        {
+          "kind": "Bend",
+          "angle_deg": "90",
+          "side": "Top",
+          "x_mm": "20",
+          "y_mm": "0",
+          "w_mm": "10",
+          "h_mm": "10",
+          "size_mm": "3"
+        },
+        {
+          "kind": "PI",
+          "side": "Bottom",
+          "x_mm": "44",
+          "y_mm": "0",
+          "w_mm": "6",
+          "h_mm": "10",
+          "size_mm": "0.2"
+        }
+      ],
+      "dielectric_mm": "0.025",
+      "foil": "RA",
+      "etest": "100%",
+      "edge_connector": "Yes",
+      "min_track_width_mm": "0.0889",
+      "clearance_mm": "0.0889",
+      "min_drill_mm": "0.3",
+      "via_land_mm": "0.55",
+      "opening_mm": "0.1",
+      "opening_gap_mm": "0.15"
+    }
+  }
+}

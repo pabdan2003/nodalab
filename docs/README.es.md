@@ -35,9 +35,23 @@ El escritorio usa Rust e Iced. Abre un circuito, inicia la simulación en vivo y
 
 ### Esquemáticos y análisis
 
-En **[Protoboard 3D](protoboard.md)** puedes cablear el montaje de la hoja, mover las piezas y simular en corriente continua con el MB102 a 3.3 V o 5 V.
+Alterna entre **Esquema** y **[Protoboard 3D](protoboard.md)** para cablear y simular la misma hoja. Abre [LED con resistencia](../examples/led-dc.csin), pulsa dos orificios libres para añadir un puente y alterna entre 3.3 V y 5 V en el MB102. Guarda el circuito y la disposición del montaje en el mismo archivo `.csin`.
 
-**Sondas en el lienzo.** Elige **Sonda V** o **Sonda I** y pulsa sobre un terminal o cualquier punto de un cable. La punta se ajusta al conductor sin dividirlo. Esc cancela la colocación. Pulsa **Simular** para ver las lecturas. También puedes añadir y mover sondas durante la simulación.
+El botón **STEP…** junto a cada pieza permite guardar su modelo en el esquema. También se aprovechan los modelos de la PCB abierta cuando coinciden el circuito, la referencia y el tipo de componente. Las piezas sin modelo usan formas simplificadas. En el trackpad del Mac, desliza dos dedos para mover la vista, pellizca para cambiar el zoom y gira dos dedos para rotar.
+
+El tema claro usa un lienzo beige en ambas vistas. Prueba el [555 astable](../examples/555-astable.csin) para ver cómo se coloca el DIP-8 sobre la ranura central.
+
+![555 astable en el protoboard con el tema claro](img/protoboard-555.png)
+
+**Buscar y repetir componentes.** Usa la flecha de la izquierda para contraer el panel. Pulsa la lupa o ⌘F (Ctrl+F en Windows y Linux) para abrirlo y buscar por nombre, modelo o encapsulado. Prueba con `NE555` o `cerámico 0805`. Pulsa Intro para elegir el primer resultado o selecciona otro con un clic.
+
+En la [barra lateral](img/catalogo-claro.png), **Instrumentos** abre el generador, el osciloscopio y el multímetro. **Referencia** reúne tierra, nodos, etiquetas de red y puertos.
+
+**En la hoja** agrupa las piezas por configuración y muestra sus referencias y cantidades. Elige una y haz clic en cada posición donde quieras colocar otra igual. Cada copia recibe una referencia nueva y conserva el valor y el modelo. Esc termina la colocación.
+
+![Búsqueda de capacitores desde el panel izquierdo](img/busqueda-componentes.png)
+
+**Sondas en el lienzo.** En la barra lateral, abre **Sondas**, elige **Voltaje** o **Corriente** y pulsa sobre un terminal o cualquier punto de un cable. La punta se ajusta al conductor sin dividirlo. Esc cancela la colocación. Pulsa **Simular** para ver las lecturas. También puedes añadir y mover sondas durante la simulación.
 
 - Arrastra la punta a otra conexión para cambiar el punto medido. Arrastra el recuadro para mover solo la lectura. Haz clic derecho en el recuadro para quitar la sonda.
 - El voltaje se mide respecto a tierra. En un cable, la flecha indica el sentido positivo de la corriente. En un terminal se mide la corriente entrante. En análisis de CA se muestra la magnitud eficaz.
@@ -107,6 +121,12 @@ Abre [iluminación cíclica](../examples/light-cycle.csin) o el [PTC con autocal
 
 ### Diseño PCB
 
+En la aplicación nativa, abre **Herramientas → Apilado físico → Flexible** para configurar una [PCB flexible](pcb-flex.md) y definir dobleces y refuerzos. Prueba el [ejemplo de cuatro pistas](../examples/FPC-4.kpcb).
+
+![PCB flexible de cuatro pistas doblada en el visor 3D](img/pcb-flex-3d.png)
+
+Compara la placa plana con el doblez de 90° en la vista 3D de montaje. Configura el recubrimiento, los refuerzos y el radio interior. Las franjas de doblez deben ser paralelas y cruzar la placa de borde a borde. Los componentes permanecen rígidos. La vista muestra la geometría y los archivos de fabricación se mantienen planos.
+
 Importa un mapa BGA desde CSV y realiza el escape con pistas cortas o vías en pad. Configura vías ciegas, enterradas o láser, ejecuta DRC y revisa los archivos Gerber y Excellon antes de fabricar. Inspecciona los modelos STEP importados en el visor 3D.
 
 En **Elementos de placa → Importar imagen de serigrafía…**, abre un PNG, JPEG o BMP. Elige la cara, el ancho en mm y el tamaño de celda. Ajusta el umbral o invierte la tinta hasta ver el diseño deseado. El fondo transparente queda sin tinta. Arrastra la imagen para colocarla y usa las propiedades para girarla o cambiar el tamaño. El archivo `.kpcb` conserva la geometría. Al exportar Gerber revisa `F.SilkS.gbr` o `B.SilkS.gbr`. La cara posterior se refleja automáticamente. Comprueba la separación de los pads y el trazo mínimo de tu fabricante.
@@ -122,7 +142,7 @@ Transfiere un esquema `.csin` a una placa `.kpcb`. Asigna huellas, traza pistas,
 
 ## Descargas
 
-Elige el paquete de tu plataforma en [GitHub Releases](https://github.com/pabdan2003/nodalab/releases/latest). Esta guía describe el código fuente. La protoboard y las celdas CMOS reutilizables pueden ser posteriores a los paquetes publicados.
+Elige el paquete de tu plataforma en [GitHub Releases](https://github.com/pabdan2003/nodalab/releases/latest). Esta guía describe el código fuente. Las placas flexibles y las celdas CMOS reutilizables pueden ser posteriores a los paquetes publicados.
 
 ## Uso rápido
 
@@ -144,7 +164,8 @@ comprobar una versión nueva.
 | --- | --- |
 | Analógica | LED DC, regulador de intensidad LED, polarización fija BJT, filtros activos, transformador, factor de potencia |
 | Digital | Compuertas lógicas, contador binario, MUX con reloj, 555 astable |
-| Editor e instrumentos | Multímetro DC, hojas con Net Labels, subcircuito reutilizable |
+| Editor e instrumentos | [Gráfica de sondas RC](../examples/probe-rc.csin), multímetro DC, hojas con etiquetas de red, subcircuito reutilizable |
+| PCB flexible | [FPC-4](../examples/FPC-4.kpcb) con doblez de 90° |
 
 ### De la luz incidente a la lectura del multímetro
 

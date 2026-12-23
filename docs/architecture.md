@@ -46,7 +46,7 @@ Use SI units at the solver boundary. A voltage probe reads relative to ground. P
 
 The schematic supplies connectivity. Board placement, copper layers, vias, mechanical zones and design rules belong to the board. [Routing](../native/pcb_routing.rs), [differential pairs](../native/pcb_pair.rs) and [stackup calculations](../native/pcb_stack.rs) support editing. Run [DRC](../desktop/src/physical/drc.rs) after geometry changes.
 
-The [3D viewer](../desktop/src/physical/viewer3d.rs) combines board geometry with [STEP meshes](../native/pcb_step_mesh.rs). [Fabrication](../desktop/src/physical/fabrication.rs) exports flat artwork and drill data.
+The [3D viewer](../desktop/src/physical/viewer3d.rs) combines board geometry with [STEP meshes](../native/pcb_step_mesh.rs). [Flex zones](pcb-flex.md) define bends and stiffeners. Folding changes assembly coordinates while components remain rigid. It does not calculate mechanical stress. [Fabrication](../desktop/src/physical/fabrication.rs) exports flat artwork and drill data.
 
 ## Microelectronics and EDA jobs
 

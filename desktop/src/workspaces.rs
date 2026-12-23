@@ -104,6 +104,9 @@ impl App {
             }
         }
         self.reveal(kind);
+        if kind == Kind::Schematic {
+            self.reload_bread_models();
+        }
     }
     pub(super) fn replace_physical(&mut self, w: physical::Workspace) {
         let kind = Kind::physical(w.mask);

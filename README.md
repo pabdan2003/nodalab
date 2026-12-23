@@ -42,6 +42,16 @@ The desktop uses Rust and Iced. Open a circuit, start live simulation and adjust
 
 ### Schematics and analysis
 
+Open [555 astable](examples/555-astable.csin) and press **⌘F** on macOS or **Ctrl+F** on Windows and Linux. Find parts by name, model or footprint. Try `NE555` or `0805 ceramic`. Press Enter to pick the first match. **On sheet** groups parts by configuration and shows their references and counts. Pick a part, click to place each copy and press Esc to finish.
+
+Collapse the sidebar with its top arrow. **Instruments**, **Reference** and **Probes** each have their own icon. The Light theme uses a beige canvas in both schematic views.
+
+![555 astable with the Light theme and component catalog](docs/img/catalogo-claro.png)
+
+**Compare signals.** Open [the RC example](examples/probe-rc.csin). Choose **Probes** in the sidebar to place a voltage or current probe on a pin or wire. Choose **Plot probes** and select the signals to compare over time. **Freeze** holds the readings while the simulation continues.
+
+![RC input voltage, output voltage and current over time](docs/img/graficas-sondas.png)
+
 - Link sheets with matching net labels. Save a selection or an entire sheet as a reusable subcircuit. Share its custom `.sub.json` definitions alongside the project.
 - Open [active filters](examples/active-filters.csin) and select a source and output in **Bode**. For a high-pass or band-pass filter, measure the −3 dB crossings relative to the maximum gain and include the passband in the sweep.
 - Inspect live pin probes, export samples to CSV or capture serial data using the [hardware protocol](firmware/README.md). The oscilloscope supports Fourier analysis and UART, I²C and SPI decoding.
@@ -88,15 +98,25 @@ The library includes a force-sensitive resistor, a switching PTC and a current s
 
 Open [cyclic illumination](examples/light-cycle.csin) or the [self-heating PTC](examples/thermal-ptc.csin) and start simulation. Double-click R2 to change the stimulus, delay, target or time constant. The live panel reports the sensor state, resistance and dissipated power. Configurable NTC, linear and switching PTC, and shunt models support self-heating. DC, AC and basic SPICE export use the initial resistance. The [static divider](examples/light-divider.csin) remains available for comparison.
 
-### Virtual instruments
+### Protoboard 3D
 
-Use [Protoboard 3D](docs/protoboard.md) to place jumpers, move parts and run a DC simulation with the MB102 set to 3.3 V or 5 V.
+Open [LED with resistor](examples/led-dc.csin) and switch between **Schematic** and **Protoboard 3D** on the same sheet. Click two free holes to add a jumper. Run the simulation and switch the MB102 rail between 3.3 V and 5 V to compare LED current. Save the circuit and placement together in the `.csin` file.
+
+Use **STEP…** beside a part to embed a model. The view can also use a matching model from the open PCB for that circuit. Parts without models use simplified shapes. On a Mac trackpad, pan with two fingers, pinch to zoom and twist to rotate. See the [breadboard guide in Spanish](docs/protoboard.md).
+
+### Virtual instruments
 
 - **Multimeter** — DC/AC voltage, current and resistance readings between two schematic pins.
 - **Oscilloscope** — two differential channels with configurable time base and vertical scale; it can also read the optional serial hardware stream.
 - **Function generator** — sine, square and triangle waveforms with amplitude, frequency and offset controls.
 
 ### PCB layout
+
+Open [FPC-4](examples/FPC-4.kpcb) and compare the flat board with a 90° bend in the 3D assembly view. Configure the flexible stackup, coverlay, stiffeners and bend radius in **Tools → Physical stackup**. See the [flex guide](docs/pcb-flex.md).
+
+![Four-track flexible PCB folded in the 3D viewer](docs/img/pcb-flex-3d.png)
+
+Bend zones must span the board and run parallel. Components remain rigid. The preview shows geometry only. Manufacturing files stay flat.
 
 Import a BGA ball map from CSV and fan out with short tracks or via-in-pad. Configure blind, buried or laser vias, run DRC and review the Gerber and Excellon files before fabrication. Inspect imported STEP models in the 3D viewer.
 
@@ -113,7 +133,7 @@ Transfer a `.csin` schematic to a `.kpcb` board. Select footprints, route tracks
 
 ## Downloads
 
-Choose a package for your platform from [GitHub Releases](https://github.com/pabdan2003/nodalab/releases/latest). This guide describes the source tree. Breadboards and reusable CMOS cells may be newer than the published packages.
+Choose a package for your platform from [GitHub Releases](https://github.com/pabdan2003/nodalab/releases/latest). This guide describes the source tree. Flexible boards and reusable CMOS cells may be newer than the published packages.
 
 ## Quick start
 
@@ -135,7 +155,8 @@ that a release still behaves correctly.
 | --- | --- |
 | Analog | LED DC, LED dimmer, BJT fixed bias, active filters, transformer, power factor |
 | Digital | Logic gates, binary counter, MUX with clock, 555 astable |
-| Editor and instruments | DC multimeter, sheets with net labels, reusable subcircuit |
+| Editor and instruments | [RC probe plot](examples/probe-rc.csin), DC multimeter, sheets with net labels, reusable subcircuit |
+| Flexible PCB | [FPC-4](examples/FPC-4.kpcb) with a 90° bend |
 
 ### From incident light to a voltage reading
 

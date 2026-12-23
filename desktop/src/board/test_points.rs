@@ -38,6 +38,18 @@ pub(super) fn placement(map: &Map, a: Point, q: Quantity) -> Pt {
 fn center(a: Point, (x, y): Pt) -> Point {
     Point::new(a.x + x as f32, a.y + y as f32)
 }
+// Side panels can shrink the canvas without changing the saved offset.
+// Paint and hit-test the same on-screen badge; keep print coordinates intact.
+fn visible_center(map: &Map, a: Point, offset: Pt) -> Point {
+    let mut p = center(a, offset);
+    if a.x >= 0. && a.x <= map.origin.x * 2. && a.y >= 0. && a.y <= map.origin.y * 2. {
+        let dx = (map.origin.x - 57.).max(0.);
+        let dy = (map.origin.y - 17.).max(0.);
+        p.x = p.x.clamp(map.origin.x - dx, map.origin.x + dx);
+        p.y = p.y.clamp(map.origin.y - dy, map.origin.y + dy);
+    }
+    p
+}
 pub(super) fn press(s: &Value, map: &Map, p: Point, right: bool) -> Option<(Option<Drag>, Msg)> {
     let mut hit = None;
     for marker in probes::markers(s) {
@@ -45,7 +57,7 @@ pub(super) fn press(s: &Value, map: &Map, p: Point, right: bool) -> Option<(Opti
             continue;
         };
         let a = map.pt(q);
-        let b = center(a, marker.offset);
+        let b = visible_center(map, a, marker.offset);
         let label = (p.x - b.x).abs() <= 53. && (p.y - b.y).abs() <= 13.;
         if label || (!right && p.distance(a) <= 7.) {
             hit = Some(if right {
@@ -154,7 +166,7 @@ pub(super) fn draw(
             f,
             app.appearance.scheme(),
             a,
-            center(a, m.offset),
+            visible_center(map, a, m.offset),
             m.quantity,
             &val,
             arrow,
@@ -177,7 +189,7 @@ pub(super) fn draw(
             f,
             app.appearance.scheme(),
             a,
-            center(a, placement(map, a, q)),
+            visible_center(map, a, placement(map, a, q)),
             q,
             label,
             None,

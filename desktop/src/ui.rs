@@ -1,3 +1,4 @@
+pub(crate) mod shelf;
 use super::*;
 use crate::number_input::{Step, input as number_input};
 use iced::{
@@ -212,7 +213,11 @@ impl canvas::Program<Msg> for Icon {
         _: mouse::Cursor,
     ) -> Vec<canvas::Geometry> {
         let mut f = canvas::Frame::new(renderer, b.size());
-        let fg = theme_surface(t, "text");
+        let fg = match self.0 {
+            "play" => rgb(0x35c487),
+            "stop" => rgb(0xf76e62),
+            _ => theme_surface(t, "text"),
+        };
         let poly = |points: &[(f32, f32)]| {
             canvas::Path::new(|p| {
                 p.move_to(Point::new(points[0].0, points[0].1));
@@ -1709,34 +1714,6 @@ impl App {
             .text_size(13)
             .style(selector)
         };
-        let categories = [
-            ("passive", tr("Passive", "Pasivos")),
-            ("sources", tr("Sources", "Fuentes")),
-            ("semi", tr("Semiconductors", "Semiconductores")),
-            ("sensors", tr("Sensors", "Sensores")),
-            ("misc", tr("Miscellaneous", "Varios")),
-            ("ref", tr("Reference", "Referencia")),
-            ("instruments", tr("Instruments", "Instrumentos")),
-            ("digital", "Digital"),
-        ];
-        let mut components = categories
-            .into_iter()
-            .map(|(key, label)| (label, Msg::Show(dialogs::Kind::Picker(key))))
-            .collect::<Vec<_>>();
-        components.extend([
-            (
-                tr("Search…", "Buscar…"),
-                Msg::Show(dialogs::Kind::Picker("search")),
-            ),
-            (
-                tr("Subcircuits…", "Subcircuitos…"),
-                Msg::Show(dialogs::Kind::Library),
-            ),
-            (
-                tr("Create subcircuit", "Crear subcircuito"),
-                Msg::Show(dialogs::Kind::CreateBlock),
-            ),
-        ]);
         let edit = vec![
             (tr("Properties…", "Propiedades…"), Msg::Properties),
             (tr("Rotate", "Girar"), Msg::Rotate),
@@ -1748,7 +1725,6 @@ impl App {
             (tr("Duplicate", "Duplicar"), Msg::Duplicate),
             (tr("Reset zoom", "Restablecer zoom"), Msg::Fit),
         ];
-        let running = self.report.is_some() || self.busy;
         let key = |label, message, active| {
             choice(label, message, active)
                 .height(42)
@@ -1773,11 +1749,21 @@ impl App {
                     style
                 })
         };
+        let in3d = self.bench.is_some();
+        let running = self.report.is_some() || self.busy;
         let controls = row![
-            choose(tr("Components", "Componentes"), components),
-            self.external_library_button(true),
             key(
-                tr("Select", "Seleccionar"),
+                tr("Schematic", "Esquema"),
+                Msg::Breadboard(breadboard::Action::Close),
+                !in3d
+            ),
+            key(
+                "Protoboard 3D",
+                Msg::Breadboard(breadboard::Action::Open),
+                in3d
+            ),
+            key(
+                tr("Select", "Elegir"),
                 Msg::Tool(Tool::Select),
                 self.tool == Tool::Select
             ),
@@ -1785,22 +1771,6 @@ impl App {
                 tr("Wire", "Cable"),
                 Msg::Tool(Tool::Wire),
                 self.tool == Tool::Wire
-            ),
-            key("3D", Msg::Breadboard(breadboard::Action::Open), false),
-            key(
-                "V",
-                Msg::Tool(Tool::Probe(probes::Quantity::Voltage)),
-                self.tool == Tool::Probe(probes::Quantity::Voltage)
-            ),
-            key(
-                "I",
-                Msg::Tool(Tool::Probe(probes::Quantity::Current)),
-                self.tool == Tool::Probe(probes::Quantity::Current)
-            ),
-            key(
-                tr("Plot", "Graficar"),
-                Msg::ProbePlot(probe_plot::Action::Toggle),
-                self.probe_plot.open
             ),
             key(
                 tr("Pan", "Desplazar"),
@@ -1811,18 +1781,25 @@ impl App {
                 }),
                 self.tool == Tool::Pan
             ),
-            key("−", Msg::Zoom(0.8, None), false),
-            key("+", Msg::Zoom(1.25, None), false),
-            choose(tr("Edit", "Editar"), edit),
             key(
-                if running {
-                    tr("STOP", "PARAR")
+                "−",
+                if in3d {
+                    Msg::Breadboard(breadboard::Action::Camera(0., 0., 0.8))
                 } else {
-                    tr("SIMULATE", "SIMULAR")
+                    Msg::Zoom(0.8, None)
                 },
-                Msg::Toggle,
-                running
+                false
             ),
+            key(
+                "+",
+                if in3d {
+                    Msg::Breadboard(breadboard::Action::Camera(0., 0., 1.25))
+                } else {
+                    Msg::Zoom(1.25, None)
+                },
+                false
+            ),
+            choose(tr("Edit", "Editar"), edit),
             key(
                 tr("Inspector", "Inspector"),
                 Msg::TouchInspector,
@@ -1833,13 +1810,91 @@ impl App {
         .align_y(Center)
         .padding([3, 5]);
         container(
-            scrollable(controls).direction(scrollable::Direction::Horizontal(
-                scrollable::Scrollbar::new().width(3).scroller_width(3),
-            )),
+            row![
+                scrollable(controls)
+                    .width(Fill)
+                    .direction(scrollable::Direction::Horizontal(
+                        scrollable::Scrollbar::new().width(3).scroller_width(3),
+                    )),
+                key(
+                    if running {
+                        tr("STOP", "PARAR")
+                    } else {
+                        tr("SIMULATE", "SIMULAR")
+                    },
+                    Msg::Toggle,
+                    running
+                )
+            ]
+            .align_y(Center),
         )
         .width(Fill)
         .style(|t| container::Style::default().background(theme_surface(t, "toolbar")))
         .into()
+    }
+    fn probe_library(&self) -> Element<'_, Msg> {
+        let tr = |en, es| self.tr(en, es);
+        let mut list = Column::new().spacing(4).width(Fill);
+        for (label, q) in [
+            (
+                tr("V    Voltage", "V    Voltaje"),
+                probes::Quantity::Voltage,
+            ),
+            (
+                tr("I     Current", "I     Corriente"),
+                probes::Quantity::Current,
+            ),
+        ] {
+            list = list.push(
+                choice(
+                    label,
+                    Msg::Tool(Tool::Probe(q)),
+                    self.tool == Tool::Probe(q),
+                )
+                .width(Fill),
+            );
+        }
+        if self.bench.is_some() {
+            for (i, m) in probes::markers(self.sheet()).enumerate() {
+                let mut label = probe_plot::title(self.sheet(), m, self.english);
+                if self.report.is_some() {
+                    let contacts = probes::Contacts::trace(self.sheet(), m.target);
+                    let v = if let Some(row) = self.probe_plot.held_row() {
+                        contacts.read_row(self.sheet(), row, m)
+                    } else {
+                        contacts.read(self, m)
+                    };
+                    let unit = if contacts.logic(self, m) {
+                        "bit"
+                    } else if m.quantity == probes::Quantity::Voltage {
+                        "V"
+                    } else {
+                        "A"
+                    };
+                    label += &format!(
+                        "\n{}",
+                        v.map_or_else(|| tr("N/A", "N/D").into(), |v| si(v, unit))
+                    );
+                }
+                let color = probe_plot::trace_color(i, m.quantity);
+                list = list.push(
+                    row![
+                        text(label).size(12).color(color).width(Fill),
+                        tiny("×", Msg::TestPoint(probes::Edit::Remove(m)))
+                    ]
+                    .align_y(Center),
+                );
+            }
+        }
+        list = list.push(
+            choice(
+                tr("Plot probes", "Graficar sondas"),
+                Msg::ProbePlot(probe_plot::Action::Toggle),
+                self.probe_plot.open,
+            )
+            .width(Fill),
+        );
+        list.into()
     }
     fn toolbar(&self) -> Element<'_, Msg> {
         let tr = |en, es| self.tr(en, es);
@@ -1867,14 +1922,15 @@ impl App {
             x += w;
         }
         let running = self.report.is_some() || self.busy;
-        let mut bar = row![
+        let in3d = self.bench.is_some();
+        let mut edits = row![
             tool(
                 tr("Select", "Elegir"),
                 "select",
                 Msg::Tool(Tool::Select),
                 self.tool == Tool::Select
             )
-            .width(74),
+            .width(75),
             tool(
                 tr("Wire", "Cable"),
                 "wire",
@@ -1882,76 +1938,55 @@ impl App {
                 self.tool == Tool::Wire
             )
             .width(72),
-            choice(
-                tr("V probe", "Sonda V"),
-                Msg::Tool(Tool::Probe(probes::Quantity::Voltage)),
-                self.tool == Tool::Probe(probes::Quantity::Voltage)
-            ),
-            choice(
-                tr("I probe", "Sonda I"),
-                Msg::Tool(Tool::Probe(probes::Quantity::Current)),
-                self.tool == Tool::Probe(probes::Quantity::Current)
-            ),
-            choice(
-                tr("Probe plot", "Graficar sondas"),
-                Msg::ProbePlot(probe_plot::Action::Toggle),
-                self.probe_plot.open
-            ),
-            action("Protoboard 3D", Msg::Breadboard(breadboard::Action::Open)),
-            tool(
-                if running {
-                    tr("STOP", "PARAR")
-                } else {
-                    tr("SIMULATE", "SIMULAR")
-                },
-                if running { "stop" } else { "play" },
-                Msg::Toggle,
-                true
-            )
-            .width(if running { 90. } else { 112. })
+            action(tr("Undo", "Deshacer"), Msg::Undo),
+            action(tr("Redo", "Rehacer"), Msg::Redo),
+            action(tr("Save", "Guardar"), Msg::Save)
         ]
-        .padding([3, 4])
-        .height(TOOLBAR_HEIGHT)
-        .align_y(Center);
+        .align_y(Center)
+        .spacing(3);
         if self.rtl_route {
-            bar = bar.push(action(
-                tr("RTL co-simulation…", "Cosimulación RTL…"),
-                Msg::Show(dialogs::Kind::Rtl),
-            ));
+            edits = edits.push(action("RTL", Msg::Show(dialogs::Kind::Rtl)))
         }
-        for (key, label, width) in [
-            ("passive", tr("Passive", "Pasivos"), 66.),
-            ("sources", tr("Sources", "Fuentes"), 71.),
-            ("semi", tr("Semiconductors", "Semiconductores"), 125.),
-            ("sensors", tr("Sensors", "Sensores"), 81.),
-            ("misc", tr("Miscellaneous", "Varios"), 110.),
-            ("ref", tr("Reference", "Referencia"), 90.),
-            ("instruments", tr("Instruments", "Instrumentos"), 103.),
-            ("digital", "Digital", 64.),
-        ] {
-            bar = bar.push(
-                action(label, Msg::Show(dialogs::Kind::Picker(key)))
-                    .width(width)
-                    .padding([4, 7]),
-            );
-        }
-        bar = bar.push(self.external_library_button(false));
-        bar = bar.push(action(
-            tr("Subcircuits…", "Subcircuitos…"),
-            Msg::Show(dialogs::Kind::Library),
-        ));
-        bar = bar
-            .push(action(
-                tr("+ Create subcircuit", "+ Crear subcircuito"),
-                Msg::Show(dialogs::Kind::CreateBlock),
-            ))
-            .push(action(
-                tr("Search…", "Buscar…"),
-                Msg::Show(dialogs::Kind::Picker("search")),
-            ));
-        let bar = container(scrollable(bar).direction(scrollable::Direction::Horizontal(
-            scrollable::Scrollbar::new().width(3).scroller_width(3),
-        )))
+        let bar = container(
+            row![
+                container(choice(
+                    tr("Schematic", "Esquema"),
+                    Msg::Breadboard(breadboard::Action::Close),
+                    !in3d
+                ))
+                .id(container::Id::new("schematic-2d")),
+                container(choice(
+                    "Protoboard 3D",
+                    Msg::Breadboard(breadboard::Action::Open),
+                    in3d
+                ))
+                .id(container::Id::new("schematic-3d")),
+                Space::new(12, 1),
+                scrollable(edits)
+                    .direction(scrollable::Direction::Horizontal(
+                        scrollable::Scrollbar::new().width(2).scroller_width(2)
+                    ))
+                    .width(Fill),
+                container(
+                    tool(
+                        if running {
+                            tr("STOP", "PARAR")
+                        } else {
+                            tr("SIMULATE", "SIMULAR")
+                        },
+                        if running { "stop" } else { "play" },
+                        Msg::Toggle,
+                        true
+                    )
+                    .width(118)
+                )
+                .id(container::Id::new("schematic-simulate"))
+            ]
+            .align_y(Center)
+            .height(TOOLBAR_HEIGHT)
+            .padding([3, 6])
+            .spacing(4),
+        )
         .width(Fill)
         .id(container::Id::new("schematic-toolbar"))
         .style(|t| container::Style::default().background(theme_surface(t, "toolbar")));
@@ -2058,9 +2093,7 @@ impl App {
             return column![self.workspace_bar(), editor].into();
         }
         let tr = |en, es| self.tr(en, es);
-        if let Some(bench) = &self.bench {
-            return column![self.workspace_bar(), bench.view(self)].into();
-        }
+
         let mut tabs = Row::new().align_y(Center);
         for i in 0..self.sheet_count() {
             let label = self.sheet_label(i);
@@ -2089,6 +2122,10 @@ impl App {
             );
         }
         tabs = tabs.push(tiny("+", Msg::AddSheet));
+        let drawing: Element<'_, Msg> = match &self.bench {
+            Some(b) => b.view(self),
+            None => canvas(board::Board(self)).width(Fill).height(Fill).into(),
+        };
         let mut center =
             column![
                 container(scrollable(tabs).height(35).direction(
@@ -2099,7 +2136,8 @@ impl App {
                 .width(Fill)
                 .id(container::Id::new("schematic-sheet-tabs"))
                 .style(|t| container::Style::default().background(theme_surface(t, "panel"))),
-                container(canvas(board::Board(self)).width(Fill).height(Fill))
+                container(drawing)
+                    .clip(true)
                     .id(container::Id::new("drawing"))
                     .width(Fill)
                     .height(Fill)
@@ -2285,8 +2323,22 @@ impl App {
         } else {
             self.properties()
         };
-        let mut middle = row![center].height(Fill);
-        if !self.touch_mode || self.touch_inspector || self.advanced || self.settings {
+        let right = if let Some(b) = &self.bench
+            && !self.advanced
+            && !self.settings
+            && self.selected().is_none()
+        {
+            b.side(self)
+        } else {
+            right
+        };
+        let mut middle = row![self.libraries(), center].height(Fill);
+        if self.bench.is_some()
+            || !self.touch_mode
+            || self.touch_inspector
+            || self.advanced
+            || self.settings
+        {
             middle = middle
                 .push(container(Space::new(3, Fill)).style(|t| {
                     container::Style::default().background(theme_surface(t, "panel_brd"))
@@ -2307,6 +2359,14 @@ impl App {
                 "Cable  ·  Selecciona ambos extremos. Esc cancela.",
             )
             .to_owned(),
+            Tool::Repeat => format!(
+                "{}   ·   {}",
+                kind(&self.shelf.template),
+                tr(
+                    "Click to place copies · Esc to finish",
+                    "Clic para añadir copias · Esc para terminar"
+                )
+            ),
             Tool::Place(k) => format!("{k}   ·   {}", tr("Click to place", "Clic para colocar")),
             Tool::Pan => tr("Drag to pan", "Arrastra para desplazar").into(),
             Tool::Select => self.notice.clone(),

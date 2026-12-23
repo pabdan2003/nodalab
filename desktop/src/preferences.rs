@@ -669,7 +669,7 @@ mod tests {
         .unwrap();
         let mut prefs = Preferences::load(Some(root));
         assert_eq!(prefs.selected, "light");
-        assert_eq!(prefs.scheme().color("bg"), iced::Color::WHITE);
+        assert_eq!(prefs.scheme().color("bg"), rgb(0xf5efd9));
         assert!(prefs.options().iter().any(|s| s.id == "custom"));
         assert!(!prefs.options().iter().any(|s| s.id == "broken"));
         assert_eq!(prefs.options().iter().filter(|s| s.id == "dark").count(), 1);

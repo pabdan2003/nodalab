@@ -458,7 +458,19 @@ impl canvas::Program<Msg> for Drawing<'_> {
             let selected_trace = (w.mode == Mode::Inspect)
                 .then(|| w.selected_track_shape())
                 .flatten();
-            for s in w.pours.iter().flatten().chain(w.shapes()) {
+            let mut mechanical = vec![];
+            if !w.mask
+                && let Ok(bounds) = w.board_outline()
+            {
+                let _ = flex::render(w.board(), bounds, &mut mechanical);
+            }
+            for s in w
+                .pours
+                .iter()
+                .flatten()
+                .chain(w.shapes())
+                .chain(&mechanical)
+            {
                 let [x, y, u, v] = s.bounds;
                 if w.hidden.contains(&s.layer)
                     || s.points.is_empty()

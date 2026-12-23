@@ -42,7 +42,13 @@ impl Item {
         kind: Kind,
         raw: &Value,
     ) -> Result<Self, String> {
-        let gap = via::rule(b, &obj.shape.net, "clearance_mm", 0.2)?;
+        let mut gap = via::rule(b, &obj.shape.net, "clearance_mm", 0.2)?;
+        if kind == Kind::Pad && !b["flex"].is_null() {
+            gap = gap.max(
+                flex::minimum(&b["flex"], "opening_mm")
+                    + flex::minimum(&b["flex"], "opening_gap_mm"),
+            );
+        }
         let stage = if raw["technology"] == "laser"
             && raw["copper_filled"] == true
             && obj.span.count_ones() == 2
@@ -236,6 +242,9 @@ impl Report {
         let b = &w.effective_board()?;
         if !b["outline"].is_array() {
             self.add(true, "outline · Falta Edge.Cuts".into())
+        }
+        if let Err(e) = flex::check(b) {
+            self.add(true, e)
         }
         let names = fabrication::layers(b)?;
         let rules = Rules::new(b, &names)?;

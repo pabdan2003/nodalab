@@ -855,6 +855,10 @@ fn pcb33_stack_and_impedance_render_in_both_languages() {
     go(&mut a, StackAction::Gap("0.25".into()));
     go(&mut a, StackAction::Calculate);
     shot(&mut a, "impedance");
+    a.replace_physical(Workspace::open(Path::new("../examples/FPC-4.kpcb")).unwrap());
+    shot(&mut a, "flex-board");
+    go(&mut a, StackAction::Edit);
+    shot(&mut a, "flex");
     a.replace_physical(
         Workspace::open(Path::new(
             "../artifacts/pcb-iteration-4/pcb-acceptance.kpcb",

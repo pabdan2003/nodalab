@@ -3,8 +3,33 @@ use iced::futures::channel::mpsc;
 use std::sync::OnceLock;
 
 static EVENTS: OnceLock<mpsc::UnboundedSender<Msg>> = OnceLock::new();
+static PENDING_FILES: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+pub fn register_documents() {
+    extern "C" fn receive_file(path: *const std::ffi::c_char) {
+        use std::os::unix::ffi::OsStrExt;
+        if path.is_null() {
+            return;
+        }
+        // AppKit lends the NUL-terminated path only during this callback.
+        let bytes = unsafe { std::ffi::CStr::from_ptr(path) }.to_bytes();
+        let path = PathBuf::from(std::ffi::OsStr::from_bytes(bytes));
+        let Ok(mut pending) = PENDING_FILES.lock() else {
+            return;
+        };
+        if let Some(sender) = EVENTS.get() {
+            let _ = sender.unbounded_send(Msg::File(path));
+        } else {
+            pending.push(path)
+        }
+    }
+    unsafe { nodalab_documents(receive_file) }
+}
 pub fn events() -> mpsc::UnboundedReceiver<Msg> {
     let (tx, rx) = mpsc::unbounded();
+    let mut pending = PENDING_FILES.lock().unwrap();
+    for path in pending.drain(..) {
+        let _ = tx.unbounded_send(Msg::File(path));
+    }
     let _ = EVENTS.set(tx);
     rx
 }
@@ -20,6 +45,7 @@ thread_local! {
     static PCB_MODEL_PRESENTED: std::cell::Cell<Option<window::Id>>=const{std::cell::Cell::new(None)};
     static PCB_MODEL_CANVAS: std::cell::Cell<Option<iced::Rectangle>>=const{std::cell::Cell::new(None)};
     static PCB3D_CANVAS: std::cell::Cell<Option<iced::Rectangle>> = const { std::cell::Cell::new(None) };
+    static BREADBOARD_ACTIVE:std::cell::Cell<bool>=const{std::cell::Cell::new(false)};
     static NAVIGATION_ENABLED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     static BODE_SHEET: std::cell::Cell<Option<window::Id>> = const { std::cell::Cell::new(None) };
     static BODE_PLOTS: std::cell::Cell<[Option<iced::Rectangle>;4]> = const {std::cell::Cell::new([None;4])};
@@ -89,6 +115,10 @@ pub fn update_navigation(app: &App) {
     if PCB_MODEL_WINDOW.replace(app.pcb_model_window()) != app.pcb_model_window() {
         PCB_MODEL_CANVAS.set(None);
     }
+    let breadboard = !app.home && app.physical.is_none() && app.bench.is_some();
+    if BREADBOARD_ACTIVE.replace(breadboard) != breadboard {
+        CANVAS.set(None);
+    }
     let pcb3d = !app.home && app.physical.as_ref().is_some_and(|w| w.viewing_3d());
     if PCB3D_ACTIVE.replace(pcb3d) != pcb3d {
         PCB3D_CANVAS.set(None);
@@ -145,6 +175,18 @@ extern "C" fn receive(group: i32, index: i32, delta: f64, x: f64, y: f64) -> i32
     let p = iced::Point::new(x as f32, y as f32);
     let active_bounds = || NAVIGATION_ENABLED.get().then(|| CANVAS.get()).flatten();
     let msg = match group {
+        -7 if index == 0
+            && BREADBOARD_ACTIVE.get()
+            && delta.is_finite()
+            && active_bounds().is_some_and(|b| b.contains(p)) =>
+        {
+            Msg::Breadboard(breadboard::Action::Camera(
+                -delta.to_radians() as f32,
+                0.,
+                1.,
+            ))
+        }
+        -7 => return 0,
         -3 => return i32::from(active_bounds().is_some_and(|b| b.contains(p))),
         -2 if x.is_finite() && y.is_finite() && active_bounds().is_some() => {
             Msg::ScrollPad((x, y), active_bounds())
@@ -396,6 +438,7 @@ pub fn dismiss(id: window::Id) -> Task<Msg> {
     .then(move |()| window::close(id))
 }
 unsafe extern "C" {
+    fn nodalab_documents(callback: extern "C" fn(*const std::ffi::c_char));
     fn nodalab_context(data: *const u8, len: usize);
     fn nodalab_panel(view: *mut std::ffi::c_void, role: i32);
     fn nodalab_editor(view: *mut std::ffi::c_void);

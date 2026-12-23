@@ -1,16 +1,16 @@
 //! Orthographic scene in PCB millimetres. KPCB meshes are already in PCB-Y
 //! coordinates; flipping CAD Y a second time would mirror asymmetric packages.
 use super::super::fabrication::{self, CopperLayer};
-use super::super::{list, normstroke, num, pcb, pcb_colors, pcb_text, points, string};
+use super::super::{flex, list, normstroke, num, pcb, pcb_colors, pcb_text, points, string};
 use serde_json::Value;
 use std::f64::consts::{FRAC_PI_2, TAU};
 
 pub(super) type P = [f64; 3];
 pub(super) type C = [u8; 3];
-const LIMIT: usize = 600_000;
+pub(super) const LIMIT: usize = 600_000;
 const COPPER: C = [204, 172, 106];
 const WALL: C = [99, 86, 60];
-pub(super) struct Tri {
+pub(crate) struct Tri {
     pub p: [P; 3],
     pub c: C,
     pub face: u8,
@@ -29,6 +29,10 @@ pub(super) struct Labels {
 }
 pub(super) struct Scene {
     pub tris: Vec<Tri>,
+    pub models: Vec<(std::ops::Range<usize>, [f64; 2])>,
+    pub folded: Option<super::fold::Mesh>,
+    pub show_folded: bool,
+    pub bend_error: Option<String>,
     pub holes: Vec<Hole>,
     pub rect: [f64; 4],
     pub half: f64,
@@ -180,86 +184,8 @@ impl Scene {
         Ok(())
     }
     pub(super) fn mesh(&mut self, f: &Value, model: &Value) -> Result<(), String> {
-        let vertices = model["vertices"]
-            .as_array()
-            .ok_or("Missing embedded vertices")?;
-        let faces = model["faces"].as_array().ok_or("Missing embedded faces")?;
-        let colors = model["colors"]
-            .as_array()
-            .ok_or("Missing embedded colors")?;
-        if vertices.is_empty()
-            || vertices.len() > 180000
-            || faces.is_empty()
-            || faces.len() > 60000
-            || colors.len() != faces.len()
-        {
-            return Err("Invalid embedded mesh dimensions".into());
-        }
-        if self.tris.len() + faces.len() > LIMIT {
-            return Err("Scene triangle limit".into());
-        }
-        let off = pose(model, "offset")?;
-        let rot = pose(model, "rotation")?.map(|v| v.to_radians().sin_cos());
-        let side = if f["side"] == "B.Cu" { -1. } else { 1. };
+        let add = model_triangles(f, model, self.half, LIMIT.saturating_sub(self.tris.len()))?;
         let (u, v) = pcb::mm(f);
-        let (sa, ca) = num(f, "angle", 0.).to_radians().sin_cos();
-        let cloud = vertices
-            .iter()
-            .map(|vtx| {
-                let mut p = vector(vtx).ok_or("Invalid vertex")?;
-                for (axis, (s, c)) in rot.into_iter().enumerate() {
-                    let (i, j) = ((axis + 1) % 3, (axis + 2) % 3);
-                    (p[i], p[j]) = (p[i] * c - p[j] * s, p[i] * s + p[j] * c);
-                }
-                let (x, y) = ((p[0] + off[0]) * side, p[1] + off[1]);
-                Ok::<_, String>([
-                    u + x * ca - y * sa,
-                    v + x * sa + y * ca,
-                    (self.half + p[2] + off[2]) * side,
-                ])
-            })
-            .collect::<Result<Vec<_>, _>>()?;
-        let mut add = Vec::with_capacity(faces.len());
-        for (face, col) in faces.iter().zip(colors) {
-            let mut p = [[0.; 3]; 3];
-            let mut c = [0; 3];
-            if face.as_array().is_none_or(|a| a.len() != 3)
-                || col.as_array().is_none_or(|a| a.len() != 3)
-            {
-                return Err("Invalid face/color".into());
-            }
-            for i in 0..3 {
-                p[i] = *face[i]
-                    .as_u64()
-                    .and_then(|n| usize::try_from(n).ok())
-                    .and_then(|n| cloud.get(n))
-                    .ok_or("Face index out of range")?;
-                c[i] = col[i]
-                    .as_u64()
-                    .and_then(|n| u8::try_from(n).ok())
-                    .ok_or("Invalid mesh color")?;
-            }
-            let u = std::array::from_fn::<_, 3, _>(|i| p[1][i] - p[0][i]);
-            let v = std::array::from_fn::<_, 3, _>(|i| p[2][i] - p[0][i]);
-            let n = [
-                u[1] * v[2] - u[2] * v[1],
-                u[2] * v[0] - u[0] * v[2],
-                u[0] * v[1] - u[1] * v[0],
-            ];
-            let len = n[0].hypot(n[1]).hypot(n[2]);
-            if len <= 1e-14 {
-                continue;
-            }
-            let light = (-0.29 * n[0] - 0.49 * n[1] + 0.82 * n[2]).abs() / len;
-            add.push(Tri {
-                p,
-                c: shade(c, 0.66 + light * 0.34),
-                face: 0,
-            });
-        }
-        if add.is_empty() {
-            return Err("Embedded mesh has no drawable faces".into());
-        }
         for t in &add {
             for p in t.p {
                 for (i, &v) in p.iter().enumerate() {
@@ -268,6 +194,8 @@ impl Scene {
                 }
             }
         }
+        self.models
+            .push((self.tris.len()..self.tris.len() + add.len(), [u, v]));
         self.tris.extend(add);
         Ok(())
     }
@@ -307,7 +235,21 @@ impl Scene {
         Ok(foil)
     }
     pub fn build(b: &Value, focus: Option<usize>) -> Result<Self, String> {
-        Self::make(b, focus, true)
+        let mut s = Self::make(b, focus, true)?;
+        if focus.is_none() && !b["flex"].is_null() {
+            let folded = flex::bends(&b["flex"], s.rect).and_then(|bends| {
+                if bends.is_empty() {
+                    Ok(None)
+                } else {
+                    super::fold::Mesh::build(&s, &bends).map(Some)
+                }
+            });
+            match folded {
+                Ok(mesh) => s.folded = mesh,
+                Err(e) => s.bend_error = Some(e),
+            }
+        }
+        Ok(s)
     }
     fn make(b: &Value, focus: Option<usize>, assembly: bool) -> Result<Self, String> {
         let fps = list(b, "footprints");
@@ -317,6 +259,8 @@ impl Scene {
         } else {
             stack.iter().map(|s| num(s, "thickness", 0.)).sum::<f64>() / 2.
         };
+        let electrical_half = half;
+        let half = flex::number(&b["flex"], "finished_mm").map_or(half, |t| t / 2.);
         if !half.is_finite() || half <= 0. || half > 1000. {
             return Err("Invalid PCB stack thickness".into());
         }
@@ -366,6 +310,10 @@ impl Scene {
         let corners = [[x, y], [u, y], [u, v], [x, v]];
         let mut s = Self {
             tris: vec![],
+            models: vec![],
+            folded: None,
+            show_folded: true,
+            bend_error: None,
             holes: vec![],
             rect: bounds,
             half,
@@ -406,6 +354,35 @@ impl Scene {
             )?;
         }
         if assembly && focus.is_none() {
+            for zone in list(&b["flex"], "zones")
+                .iter()
+                .take(128)
+                .filter(|z| z["kind"] != "Bend")
+            {
+                let [l, t, r, h] = flex::area(zone, bounds)?;
+                let corners = [[l, t], [r, t], [r, h], [l, h]];
+                let sign = if zone["side"] == "Top" { 1. } else { -1. };
+                let z = sign * (half + flex::number(zone, "size_mm")?);
+                let color = match string(zone, "kind") {
+                    "PI" => [202, 137, 43],
+                    "FR4" => [54, 122, 89],
+                    "Black FR4" => [45, 45, 48],
+                    _ => [168, 177, 184],
+                };
+                s.fill(&corners, z, color, if sign > 0. { 1 } else { 2 })?;
+                for (&a, &c) in corners.iter().zip(corners.iter().cycle().skip(1)) {
+                    s.quad(
+                        [
+                            mix(a, sign * half),
+                            mix(c, sign * half),
+                            mix(c, z),
+                            mix(a, z),
+                        ],
+                        color,
+                        0,
+                    )?;
+                }
+            }
             match fabrication::copper_stack(b) {
                 Ok(layers) => {
                     for layer in &layers {
@@ -532,7 +509,7 @@ impl Scene {
         }
         if focus.is_none() {
             let mut centers = std::collections::HashMap::new();
-            let mut height = half;
+            let mut height = electrical_half;
             for l in stack {
                 let t = num(l, "thickness", 0.);
                 centers.insert(string(l, "name"), height - t / 2.);
@@ -653,4 +630,94 @@ impl Scene {
         }
         Ok(s)
     }
+}
+
+/// Apply the embedded STEP pose once, in millimetres, for either assembly view.
+pub(crate) fn model_triangles(
+    f: &Value,
+    model: &Value,
+    half: f64,
+    remaining: usize,
+) -> Result<Vec<Tri>, String> {
+    let vertices = model["vertices"]
+        .as_array()
+        .ok_or("Missing embedded vertices")?;
+    let faces = model["faces"].as_array().ok_or("Missing embedded faces")?;
+    let colors = model["colors"]
+        .as_array()
+        .ok_or("Missing embedded colors")?;
+    if vertices.is_empty()
+        || vertices.len() > 180000
+        || faces.is_empty()
+        || faces.len() > 60000
+        || colors.len() != faces.len()
+    {
+        return Err("Invalid embedded mesh dimensions".into());
+    }
+    if faces.len() > remaining {
+        return Err("Scene triangle limit".into());
+    }
+    let off = pose(model, "offset")?;
+    let rot = pose(model, "rotation")?.map(|v| v.to_radians().sin_cos());
+    let side = if f["side"] == "B.Cu" { -1. } else { 1. };
+    let (u, v) = pcb::mm(f);
+    let (sa, ca) = num(f, "angle", 0.).to_radians().sin_cos();
+    let cloud = vertices
+        .iter()
+        .map(|vtx| {
+            let mut p = vector(vtx).ok_or("Invalid vertex")?;
+            for (axis, (s, c)) in rot.into_iter().enumerate() {
+                let (i, j) = ((axis + 1) % 3, (axis + 2) % 3);
+                (p[i], p[j]) = (p[i] * c - p[j] * s, p[i] * s + p[j] * c);
+            }
+            let (x, y) = ((p[0] + off[0]) * side, p[1] + off[1]);
+            Ok::<_, String>([
+                u + x * ca - y * sa,
+                v + x * sa + y * ca,
+                (half + p[2] + off[2]) * side,
+            ])
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let mut add = Vec::with_capacity(faces.len());
+    for (face, col) in faces.iter().zip(colors) {
+        let mut p = [[0.; 3]; 3];
+        let mut c = [0; 3];
+        if face.as_array().is_none_or(|a| a.len() != 3)
+            || col.as_array().is_none_or(|a| a.len() != 3)
+        {
+            return Err("Invalid face/color".into());
+        }
+        for i in 0..3 {
+            p[i] = *face[i]
+                .as_u64()
+                .and_then(|n| usize::try_from(n).ok())
+                .and_then(|n| cloud.get(n))
+                .ok_or("Face index out of range")?;
+            c[i] = col[i]
+                .as_u64()
+                .and_then(|n| u8::try_from(n).ok())
+                .ok_or("Invalid mesh color")?;
+        }
+        let u = std::array::from_fn::<_, 3, _>(|i| p[1][i] - p[0][i]);
+        let v = std::array::from_fn::<_, 3, _>(|i| p[2][i] - p[0][i]);
+        let n = [
+            u[1] * v[2] - u[2] * v[1],
+            u[2] * v[0] - u[0] * v[2],
+            u[0] * v[1] - u[1] * v[0],
+        ];
+        let len = n[0].hypot(n[1]).hypot(n[2]);
+        if len <= 1e-14 {
+            continue;
+        }
+        let light = (-0.29 * n[0] - 0.49 * n[1] + 0.82 * n[2]).abs() / len;
+        add.push(Tri {
+            p,
+            c: shade(c, 0.66 + light * 0.34),
+            face: 0,
+        });
+    }
+    if add.is_empty() {
+        return Err("Embedded mesh has no drawable faces".into());
+    }
+    Ok(add)
 }

@@ -108,8 +108,9 @@ fn assembly(b: &Value) -> Result<Value, String> {
     // Validate the stack and sum in the original layer order.
     nodalab_engine::validate_physical_pcb_stack(&to_bytes(stack)?).ok_or("Invalid PCB stack")?;
     let thickness = layers.iter().map(|l| num(l, "thickness", 0.)).sum::<f64>();
+    let mut z = thickness / 2.;
+    let thickness = flex::number(&b["flex"], "finished_mm").unwrap_or(thickness);
     let half = thickness / 2.;
-    let mut z = half;
     let mut copper = Vec::new();
     for (i, l) in layers.iter().enumerate() {
         let t = num(l, "thickness", 0.);

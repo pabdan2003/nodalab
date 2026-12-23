@@ -1,4 +1,5 @@
 //! Native, read-only PCB assembly viewer. No CAD executable or Qt runtime.
+mod fold;
 mod raster;
 mod scene;
 use super::{Event, Msg};
@@ -13,6 +14,8 @@ use iced::{
     },
     window,
 };
+pub(crate) use raster::cover;
+pub(crate) use scene::{Tri, model_triangles};
 use serde_json::Value;
 
 #[derive(Clone, Copy, Debug)]
@@ -22,6 +25,7 @@ pub enum Action {
     Front,
     Back,
     Fit,
+    ToggleFold,
     Layer(Option<usize>),
 }
 #[derive(Clone, Copy, Debug)]
@@ -97,7 +101,8 @@ impl Viewer {
         })
     }
     pub fn refresh(&mut self, board: &Value, focus: Option<usize>) -> Result<(), String> {
-        let scene = scene::Scene::build(board, focus)?;
+        let mut scene = scene::Scene::build(board, focus)?;
+        scene.show_folded = self.scene.folded.is_none() || self.scene.show_folded;
         self.isolated = self
             .isolated
             .as_ref()
@@ -117,6 +122,11 @@ impl Viewer {
         self.isolated.as_ref().map_or(&self.scene, |(_, s)| s)
     }
     pub fn update(&mut self, a: Action) {
+        if matches!(a, Action::ToggleFold) && self.scene.folded.is_some() {
+            self.scene.show_folded = !self.scene.show_folded;
+            self.cam.pan = [0.; 2];
+            self.cam.zoom = 1.;
+        }
         if let Action::Layer(selection) = a {
             self.layer_error = None;
             self.isolated = match selection
@@ -207,7 +217,7 @@ impl Viewer {
                 )
             })
             .text_size(12);
-            let header = row![
+            let mut header = row![
                 front,
                 back,
                 control(
@@ -216,11 +226,23 @@ impl Viewer {
                     camera_message(target, Action::Fit)
                 ),
                 layer,
-                horizontal_space(),
-                container(text(dimensions).size(12)).id(container::Id::new("pcb-3d-dimensions")),
             ]
             .spacing(6)
             .align_y(Alignment::Center);
+            if s.folded.is_some() && self.isolated.is_none() {
+                header = header.push(control(
+                    "pcb-3d-fold",
+                    if s.show_folded {
+                        tr("Flatten", "Aplanar")
+                    } else {
+                        tr("Fold", "Doblar")
+                    },
+                    camera_message(target, Action::ToggleFold),
+                ));
+            }
+            let header = header.push(horizontal_space()).push(
+                container(text(dimensions).size(12)).id(container::Id::new("pcb-3d-dimensions")),
+            );
             let close = control(
                 "pcb-3d-close",
                 tr("Close", "Cerrar"),
@@ -259,6 +281,9 @@ impl Viewer {
                 footer,
             ]
         };
+        if let Some(e) = &s.bend_error {
+            col = col.push(text(e).size(13));
+        }
         if let Some(message) = omission {
             col = col.push(text(message).size(12));
         }

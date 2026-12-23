@@ -14,7 +14,8 @@ struct View {
 }
 impl View {
     fn new(scene: &Scene, cam: &Camera, width: usize, height: usize, dpr: f64) -> Self {
-        let [lo, hi] = scene.bounds;
+        let folded = scene.folded.as_ref().filter(|_| scene.show_folded);
+        let [lo, hi] = folded.map_or(scene.bounds, |mesh| mesh.bounds);
         let [x, y, u, v] = scene.rect;
         let board_center = [(x + u) / 2., (y + v) / 2., 0.];
         let board_diag = (u - x).hypot(v - y).max(0.001);
@@ -27,7 +28,7 @@ impl View {
             .fold(0.0_f64, f64::hypot);
         // Use the same outline and scale as the Qt viewer unless unusually
         // large/badly displaced models would otherwise hide outside the canvas.
-        let use_outline = contents_radius <= board_diag * 0.80;
+        let use_outline = folded.is_none() && contents_radius <= board_diag * 0.80;
         let center = if use_outline {
             board_center
         } else {
@@ -71,7 +72,7 @@ impl View {
 fn edge(a: P, b: P, x: f64, y: f64) -> f64 {
     (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])
 }
-fn cover(v: [P; 3], w: usize, h: usize, mut visit: impl FnMut(usize, f64)) {
+pub(crate) fn cover(v: [P; 3], w: usize, h: usize, mut visit: impl FnMut(usize, f64)) {
     let [a, b, c] = v;
     let area = edge(a, b, c[0], c[1]);
     if !area.is_finite() || area.abs() < 1e-9 {
@@ -180,6 +181,37 @@ pub(super) fn pixels(
         return Vec::new();
     }
     let view = View::new(s, cam, w, h, dpr);
+    if let Some(mesh) = s.folded.as_ref().filter(|_| s.show_folded) {
+        // A drill cuts just its own surface. A 2D mask would also punch
+        // through every other section overlapping the same screen pixel.
+        let mut apertures = std::collections::HashMap::<usize, Vec<f64>>::new();
+        for triangle in &mesh.apertures {
+            cover(triangle.map(|p| view.project(p)), w, h, |i, z| {
+                apertures.entry(i).or_default().push(z)
+            });
+        }
+        let mut depth = vec![f64::NEG_INFINITY; w * h];
+        let mut pixels = background.repeat(w * h);
+        for t in &mesh.tris {
+            let rgb = [t.c[0], t.c[1], t.c[2], 255];
+            cover(t.p.map(|p| view.project(p)), w, h, |i, z| {
+                if z + 1e-8 < depth[i] {
+                    return;
+                }
+                if t.face != 0
+                    && !apertures.is_empty()
+                    && apertures
+                        .get(&i)
+                        .is_some_and(|zs| zs.iter().any(|a| (a - z).abs() < 1e-6))
+                {
+                    return;
+                }
+                depth[i] = z;
+                pixels[4 * i..4 * i + 4].copy_from_slice(&rgb);
+            });
+        }
+        return pixels;
+    }
     let [x, y, u, v] = s.rect;
     let mut mask = vec![0u8; w * h];
     for (side, z) in [(1, s.half), (2, -s.half)] {

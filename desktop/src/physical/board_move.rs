@@ -19,6 +19,8 @@ const BOARD_KEYS: &[&str] = &[
     "height_mm",
     "outline",
     "stackup",
+    "flex",
+    "before_flex",
     "layers",
     "rules",
     "footprints",

@@ -74,6 +74,7 @@ enum Tool {
     Wire,
     Probe(probes::Quantity),
     Place(&'static str),
+    Repeat,
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Selection {
@@ -190,6 +191,7 @@ enum Msg {
     ProbePlot(probe_plot::Action),
     Breadboard(breadboard::Action),
     Filter(String),
+    Shelf(ui::shelf::Action),
     Run(Analysis),
     Result(u64, Result<Arc<Report>, String>),
     Sample(usize),
@@ -268,6 +270,7 @@ struct App {
     requested: Option<Analysis>,
     refresh_analysis: bool,
     filter: String,
+    shelf: ui::shelf::State,
     frequency: String,
     sweep_start: String,
     sweep_end: String,
@@ -459,6 +462,7 @@ impl App {
             requested: Some(Analysis::Dc),
             refresh_analysis: false,
             filter: String::new(),
+            shelf: Default::default(),
             frequency: "60".into(),
             sweep_start: "10".into(),
             sweep_end: "100k".into(),
@@ -766,6 +770,7 @@ impl App {
         }
     }
     fn reset(&mut self) {
+        self.shelf.reset_sheet();
         self.bench = None;
         self.probe_plot = Default::default();
         self.keypad.clear();
@@ -902,7 +907,27 @@ impl App {
             self.physical.as_ref().map(|w| w.mask),
             self.pcb_setup.is_some(),
         );
+        let watch = self.bench.is_some() && !matches!(msg, Msg::Breadboard(_));
+        let previous = watch.then(|| self.doc.clone());
+        if matches!(msg, Msg::Tool(_) | Msg::Dismiss | Msg::Show(_))
+            && let Some(b) = self.bench.as_mut()
+        {
+            b.cancel()
+        }
         let task = self.dispatch(msg);
+        if let Some(old) = previous
+            && !Arc::ptr_eq(&old, &self.doc)
+            && let Some(mut b) = self.bench.take()
+        {
+            match b.refresh(self.sheet()) {
+                Ok(()) => {
+                    b.models_from(self);
+                    self.bench = Some(b)
+                }
+                Err(e) => self.fail(e),
+            }
+        }
+
         let closed_pcb3d = self.close_replaced_pcb_view();
         let closed_model = self.close_replaced_model();
         let board_firmware = self.service_board_firmware();
@@ -1325,6 +1350,10 @@ impl App {
                         return Task::none();
                     }
                     let v = self.physical.as_ref().map_or(self.viewport, |w| w.viewport);
+                    if self.physical.is_none() && self.bench.is_some() {
+                        return self
+                            .update(Msg::Breadboard(breadboard::Action::Pan(x as f32, y as f32)));
+                    }
                     let scale = v.map(b).scale;
                     let pan = (-x / scale, -y / scale);
                     return self.update(if self.physical.is_some() {
@@ -1345,6 +1374,12 @@ impl App {
                         return Task::none();
                     }
                     let v = self.physical.as_ref().map_or(self.viewport, |w| w.viewport);
+                    if self.physical.is_none() && self.bench.is_some() {
+                        return self.update(Msg::Breadboard(breadboard::Action::Zoom(
+                            delta.clamp(-1., 1.).exp() as f32,
+                            p - b.center(),
+                        )));
+                    }
                     let pivot = v.map(b).world(iced::Point::new(p.x - b.x, p.y - b.y));
                     return self.update(Msg::Zoom(delta.clamp(-1., 1.).exp(), Some(pivot)));
                 }
@@ -1575,28 +1610,13 @@ impl App {
         ) {
             self.menu = None;
         }
-        if self.bench.is_some() {
-            match msg {
-                Msg::Dismiss => return self.update(Msg::Breadboard(breadboard::Action::Cancel)),
-                Msg::Toggle => return self.update(Msg::Breadboard(breadboard::Action::Solve)),
-                Msg::Undo
-                | Msg::Redo
-                | Msg::Breadboard(_)
-                | Msg::Save
-                | Msg::SaveAs
-                | Msg::Open
-                | Msg::File(_)
-                | Msg::New
-                | Msg::Close
-                | Msg::Language
-                | Msg::Refresh
-                | Msg::Result(..)
-                | Msg::Frame
-                | Msg::Shot(_) => (),
-                _ => return Task::none(),
-            }
-        }
         match msg {
+            Msg::Zoom(f, _) if self.bench.is_some() => {
+                self.bread_event(breadboard::Action::Camera(0., 0., f as f32))
+            }
+            Msg::Fit | Msg::FitContents if self.bench.is_some() => {
+                self.bread_event(breadboard::Action::Fit)
+            }
             Msg::Breadboard(a) => self.bread_event(a),
             Msg::Show(kind) => return self.open_dialog(kind),
             Msg::Dialog(_) | Msg::PickerKey(..) => return Task::none(),
@@ -2054,6 +2074,7 @@ impl App {
                 }
             }
             Msg::Filter(s) => self.filter = s,
+            Msg::Shelf(a) => return self.shelf_event(a),
             Msg::Time(s) => self.time = s,
             Msg::Frequency(s) => self.frequency = s,
             Msg::SweepStart(s) => self.sweep_start = s,
@@ -2256,6 +2277,7 @@ impl App {
                 "n" => Some(Msg::New),
                 "i" => Some(Msg::Properties),
                 "l" => Some(Msg::Clear),
+                "f" => Some(Msg::Shelf(ui::shelf::Action::Focus)),
                 "r" => Some(Msg::Toggle),
                 "a" => Some(Msg::SelectAll),
                 "c" => Some(Msg::Copy),
@@ -2489,6 +2511,8 @@ fn main() -> iced::Result {
             let _ = app.update(Msg::File(p.into()));
         }
     }
+    #[cfg(target_os = "macos")]
+    mac::register_documents();
     iced::daemon(App::title, App::update, App::window_view)
         .theme(App::window_theme)
         .default_font(iced::Font::with_name("Helvetica Neue"))

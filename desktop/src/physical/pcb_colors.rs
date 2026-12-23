@@ -77,7 +77,22 @@ fn record<'a>(board: &'a Value, layer: &str) -> Option<&'a Value> {
         .iter()
         .find(|rec| rec["name"] == layer)
 }
+fn coverlay(b: &Value) -> Option<[u8; 3]> {
+    Some(match string(&b["flex"], "coverlay") {
+        "Yellow" => [221, 157, 42],
+        "White" => [231, 228, 210],
+        "Black" => [40, 42, 48],
+        "Transparent" => [168, 177, 180],
+        "None" => [173, 121, 57],
+        _ => return None,
+    })
+}
 pub(super) fn layer_color(board: &Value, layer: &str) -> Option<[u8; 3]> {
+    if layer.ends_with(".Mask")
+        && let Some(c) = coverlay(board)
+    {
+        return Some(c);
+    }
     record(board, layer)
         .and_then(|entry| parse_hex(string(entry, "color")))
         .or_else(|| default_rgb(layer))
@@ -133,7 +148,8 @@ impl Workspace {
         if self.hidden.contains(layer) {
             return MASK_HIDDEN;
         }
-        let base = parse_hex(self.raw_pcb_layer_color(layer))
+        let base = coverlay(self.board())
+            .or_else(|| parse_hex(self.raw_pcb_layer_color(layer)))
             .or_else(|| default_rgb(layer))
             .unwrap_or_default();
         // QColor::darker(185): darken HSV value, preserving the mask hue.

@@ -2,6 +2,33 @@
 // All application state and the command table stay in Rust.
 #import <AppKit/AppKit.h>
 
+// Finder delivers documents as Apple events, including during cold launch.
+static void (*openDocument)(const char *);
+@interface NodalabDocuments : NSObject
+@end
+@implementation NodalabDocuments
+- (void)openDocuments:(NSAppleEventDescriptor *)event reply:(NSAppleEventDescriptor *)reply {
+    NSAppleEventDescriptor *files = [event paramDescriptorForKeyword:keyDirectObject];
+    for (NSInteger i = 1; i <= files.numberOfItems; ++i) {
+        NSURL *url = [files descriptorAtIndex:i].fileURLValue;
+        if (url.isFileURL && [url.pathExtension.lowercaseString isEqualToString:@"kpcb"]) {
+            openDocument(url.fileSystemRepresentation);
+        }
+    }
+}
+@end
+void nodalab_documents(void (*callback)(const char *)) {
+    openDocument = callback;
+    static NodalabDocuments *documents;
+    documents = [NodalabDocuments new];
+    [NSNotificationCenter.defaultCenter addObserverForName:NSApplicationWillFinishLaunchingNotification
+        object:nil queue:nil usingBlock:^(NSNotification *notification) {
+        [NSAppleEventManager.sharedAppleEventManager setEventHandler:documents
+            andSelector:@selector(openDocuments:reply:) forEventClass:kCoreEventClass
+            andEventID:kAEOpenDocuments];
+    }];
+}
+
 typedef int (*SendEvent)(int, int, double, double, double);
 static SendEvent sendEvent;
 static __weak NSView *editor;
@@ -67,7 +94,7 @@ static NSEvent *canvasNavigation(NSEvent *event) {
     const int hit = sendEvent(-3, route, 0, x, y);
     if (!hit) return event;
 
-    // Only the PCB assembly has orbit/twist controls. Let every other view
+    // The PCB viewer has its own gesture relay. Let every other view
     // keep its existing responder chain, including ordinary mouse wheels.
     if (hit == 2) {
         const BOOL scroll = event.type == NSEventTypeScrollWheel;
@@ -81,7 +108,10 @@ static NSEvent *canvasNavigation(NSEvent *event) {
             scroll ? event.scrollingDeltaX : 0, scroll ? event.scrollingDeltaY : 0);
         return handled ? nil : event;
     }
-    if (event.type == NSEventTypeRotate) return event;
+    if (event.type == NSEventTypeRotate) {
+        if (route != 0 || event.phase == NSEventPhaseCancelled) return event;
+        return sendEvent(-7, route, event.rotation, x, y) ? nil : event;
+    }
 
     // Iced 0.13 drops winit's PinchGesture and exposes Retina wheel pixels.
     // Take AppKit's gesture in view points before either conversion.

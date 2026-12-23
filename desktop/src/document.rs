@@ -413,6 +413,13 @@ pub fn nets(s: &Json) -> Result<(usize, Vec<Vec<isize>>), String> {
     extract(s, true)
 }
 pub fn extract(s: &Json, require_ground: bool) -> Result<(usize, Vec<Vec<isize>>), String> {
+    extract_with_wires(s, require_ground, None)
+}
+pub fn extract_with_wires(
+    s: &Json,
+    require_ground: bool,
+    wire_nets: Option<&mut Vec<Option<isize>>>,
+) -> Result<(usize, Vec<Vec<isize>>), String> {
     if s.get("wires").is_none() && s.get("connections").is_some() {
         let net: Vec<Vec<isize>> =
             serde_json::from_value(s["connections"].clone()).map_err(|e| e.to_string())?;
@@ -508,6 +515,16 @@ pub fn extract(s: &Json, require_ground: bool) -> Result<(usize, Vec<Vec<isize>>
                 .collect()
         })
         .collect();
+    if let Some(out) = wire_nets {
+        out.extend((0..lines.len()).map(|i| {
+            let r = g.root(offset + 2 * i);
+            if r == ground {
+                Some(-1)
+            } else {
+                indices.get(&r).copied()
+            }
+        }));
+    }
     finish_nets(s, indices.len(), nums, require_ground)
 }
 

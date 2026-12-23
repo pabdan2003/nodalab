@@ -809,3 +809,60 @@ fn solder_pad_is_visible_over_a_track_endpoint() {
     let i = (100 * 201 + 100) * 4;
     assert_eq!(&image[i..i + 3], &[204, 172, 106]);
 }
+
+#[test]
+fn flex_board_curves_and_returns_to_the_flat_design() {
+    let mut b: Value = serde_json::from_str::<Value>(include_str!(
+        "../../../../examples/FPC-4.kpcb"
+    ))
+    .unwrap()["board"]
+        .take();
+    let mut v = Viewer::new(&b, None).unwrap();
+    let mesh = v.scene.folded.as_ref().unwrap();
+    assert!(mesh.tris.len() > v.scene.tris.len());
+    assert!(mesh.bounds[1][0] < 27. && mesh.bounds[1][2] > 25.);
+    let bent = v.frame_rgba(640, 480);
+    #[cfg(target_os = "macos")]
+    if let Some(dir) = std::env::var_os("NODALAB_TEST_OUTPUT") {
+        render_viewer(
+            &v,
+            &Theme::Dark,
+            &std::path::PathBuf::from(dir).join("fpc-bent.png"),
+            Some(window::Id::unique()),
+        );
+    }
+    v.update(Action::ToggleFold);
+    let flat = v.frame_rgba(640, 480);
+    assert_ne!(bent, flat);
+    v.update(Action::ToggleFold);
+    assert_eq!(v.frame_rgba(640, 480), bent);
+    b["flex"]["zones"][1]["side"] = json!("Bottom");
+    v.refresh(&b, None).unwrap();
+    assert!(v.scene.folded.as_ref().unwrap().bounds[0][2] < -25.);
+    b["flex"]["zones"][1]["angle_deg"] = json!("0");
+    v.refresh(&b, None).unwrap();
+    assert!(v.scene.folded.is_none());
+    assert_eq!(v.frame_rgba(640, 480), flat);
+    b["flex"]["zones"][1]
+        .as_object_mut()
+        .unwrap()
+        .remove("angle_deg");
+    assert!(Viewer::new(&b, None).unwrap().scene.folded.is_none());
+}
+#[test]
+fn flex_board_keeps_step_solids_rigid() {
+    let mut b = fixture();
+    b["flex"] = json!({"finished_mm":"2","zones":[{"kind":"Bend","side":"Top","x_mm":"0","y_mm":"4","w_mm":"20","h_mm":"5","size_mm":"2","angle_deg":"90"}]});
+    let v = Viewer::new(&b, None).unwrap();
+    let m = v.scene.folded.as_ref().unwrap();
+    let [a, b, c] = m
+        .tris
+        .iter()
+        .find(|t| t.c[0] > 150 && t.c[1] < 50)
+        .unwrap()
+        .p;
+    let dist = |p: [f64; 3], q: [f64; 3]| (p[0] - q[0]).hypot(p[1] - q[1]).hypot(p[2] - q[2]);
+    assert!((dist(a, b) - 6.).abs() < 1e-9);
+    assert!((dist(a, c) - 3_f64.hypot(6.)).abs() < 1e-9);
+    assert!(m.apertures.len() >= 48);
+}

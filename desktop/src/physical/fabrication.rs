@@ -64,6 +64,13 @@ pub(super) fn via_geometry(
     if (in_pad && entry == 0) || (entry > 0 && (!laser || ![first, last].contains(&entry))) {
         return Err(INVALID.into());
     }
+    if !b["flex"].is_null()
+        && (laser || !through || land < flex::minimum(&b["flex"], "via_land_mm"))
+    {
+        return Err(
+            "FPC · Check through via diameter / Revisa el diámetro de la vía pasante".into(),
+        );
+    }
     if laser {
         if through || last != first + 1 {
             return Err(
@@ -171,7 +178,7 @@ fn regions(rings: Vec<Vec<Pt>>) -> Result<Vec<Vec<Pt>>, String> {
     triangulate(rings)
 }
 
-fn triangulate(rings: Vec<Vec<Pt>>) -> Result<Vec<Vec<Pt>>, String> {
+pub(super) fn triangulate(rings: Vec<Vec<Pt>>) -> Result<Vec<Vec<Pt>>, String> {
     use lyon_tessellation::{
         BuffersBuilder, FillOptions, FillTessellator, FillVertex, VertexBuffers, math::point,
         path::Path,
@@ -371,7 +378,17 @@ impl<'a> Board<'a> {
             let through = first == 1 && last == n;
             let net = string(v, "net");
             let land = num(v, "diameter_mm", 0.7);
+            let start = board.plots.len();
             board.copper(v, &ids, pcb::oval(p.0, p.1, land, land), 0., zones)?;
+            if !b["flex"].is_null() {
+                // Vias remain covered on both faces.
+                let copper = board.plots.split_off(start);
+                board.plots.extend(
+                    copper
+                        .into_iter()
+                        .filter(|plot| !plot.layer.ends_with(".Mask")),
+                );
+            }
             board.holes.push(hole);
             let access = if through {
                 0
@@ -443,6 +460,9 @@ impl<'a> Board<'a> {
         [l, t, r - l, b - t]
     }
     fn silk(&mut self, b: &Value) -> Result<(), String> {
+        if b["flex"]["silk"] == "None" {
+            return Ok(());
+        }
         for fp in list(b, "footprints") {
             let mut shapes = vec![];
             pcb::append_footprint(&mut shapes, &mut vec![], fp, 0)?;
@@ -550,6 +570,21 @@ impl<'a> Board<'a> {
     }
     fn archive(&mut self, b: &Value) -> Result<Vec<u8>, String> {
         self.silk(b)?;
+        let expansion = flex::minimum(&b["flex"], "opening_mm");
+        if expansion > 0. {
+            // The stroke extends half its width beyond the filled pad.
+            let openings = self
+                .plots
+                .iter()
+                .filter(|s| s.layer.ends_with(".Mask"))
+                .map(|s| Plot {
+                    layer: s.layer.clone(),
+                    width: 2. * expansion,
+                    line: s.line.clone(),
+                })
+                .collect::<Vec<_>>();
+            self.plots.extend(openings);
+        }
         let [l, t, r, y] = self.bounds;
         let n = self.layers.len();
         self.plots.push(Plot {
@@ -574,6 +609,11 @@ impl<'a> Board<'a> {
             return Err(INVALID.into());
         }
         for (index, name) in keys.iter().enumerate() {
+            if (name.ends_with(".Mask") && b["flex"]["coverlay"] == "None")
+                || (name.ends_with(".SilkS") && b["flex"]["silk"] == "None")
+            {
+                continue;
+            }
             let index = if index == 1 && n > 2 { 32 + n } else { index };
             let mut shapes = vec![];
             let mut vertices = vec![];
@@ -650,6 +690,7 @@ impl<'a> Board<'a> {
         if !treatment.is_empty() {
             files.push(("Laser-treatment.csv".into(), treatment))
         }
+        flex::files(b, &mut files)?;
         archive(files)
     }
 }

@@ -129,7 +129,9 @@ pub(super) fn rule(b: &Value, net: &str, key: &str, fallback: f64) -> Result<f64
                 .ok_or_else(|| format!("Regla de PCB inválida: {key}"))
         }
     };
-    Ok(read(&rules[key], fallback)?.max(read(&rules["nets"][net][key], 0.)?))
+    Ok(read(&rules[key], fallback)?
+        .max(read(&rules["nets"][net][key], 0.)?)
+        .max(flex::minimum(&b["flex"], key)))
 }
 
 // Distance from the query point to the solid land (not its bounding box).
@@ -618,6 +620,10 @@ impl Workspace {
     fn validate_via_size(&self, net: &str, d: f64, drill: f64) -> Result<(), String> {
         let b = self.board();
         let min = rule(b, net, "min_drill_mm", 0.3)?;
+        let land = flex::minimum(&b["flex"], "via_land_mm");
+        if land > 0. && d < land {
+            return Err(format!("FPC · Ø vía ≥ {land} mm"));
+        }
         if !drill.is_finite() || drill < min || !d.is_finite() || d <= drill {
             return Err(format!(
                 "El taladro debe ser de al menos {min} mm y menor que el diámetro de cobre."
@@ -638,6 +644,9 @@ impl Workspace {
         }
         let b = self.board();
         self.validate_via_size(net, d, drill)?;
+        if !b["flex"].is_null() {
+            flex::check_via(&b["flex"], self.board_outline()?, p, d)?;
+        }
         let r = d / 2.;
         let gap = rule(b, net, "clearance_mm", 0.2)?;
         let clearance = |other: &str| -> Result<f64, String> {

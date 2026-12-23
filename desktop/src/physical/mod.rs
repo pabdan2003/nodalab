@@ -5,8 +5,10 @@ mod board_outline;
 mod electrical;
 mod exports;
 mod fabrication;
+mod flex;
 pub use exports::Format as ExportFormat;
 pub(crate) use exports::command_line;
+pub use flex::Action as FlexAction;
 pub(crate) mod eda;
 mod layout;
 mod mask_cells;
@@ -49,8 +51,10 @@ mod view;
 mod viewer3d;
 use super::*;
 use iced::widget::canvas;
+pub(crate) use models3d::import_file as import_step;
 use nodalab_engine::desktop as engine;
 use std::collections::{BTreeMap, HashSet};
+pub(crate) use viewer3d::{Tri, cover, model_triangles};
 #[derive(Clone, Debug, PartialEq)]
 pub enum Mode {
     Inspect,

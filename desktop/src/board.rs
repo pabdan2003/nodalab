@@ -305,7 +305,7 @@ impl Marquee {
 fn transformer(k: &str) -> bool {
     matches!(k, "XFMR" | "XFMR_CT")
 }
-fn part_hit_bounds(c: &Value) -> (Pt, Pt) {
+pub(crate) fn part_hit_bounds(c: &Value) -> (Pt, Pt) {
     // QGraphicsItem uses ComponentItem::boundingRect for both a click and an
     // intersecting selection rectangle. In particular the headers lie outside
     // a board's body, and digital parts grow with their number of inputs/bits.
@@ -651,6 +651,7 @@ impl canvas::Program<Msg> for Board<'_> {
                     }),
                     Tool::Wire => Msg::Connect(attach(s, p, map.scale), state.modifiers.shift()),
                     Tool::Place(k) => Msg::Place(k, placement_point(s, p)),
+                    Tool::Repeat => Msg::Shelf(ui::shelf::Action::Stamp(placement_point(s, p))),
                     Tool::Select => {
                         if let Some((w, h)) = paper(s)
                             && s["title_block_visible"] == true
@@ -973,6 +974,13 @@ impl canvas::Program<Msg> for Board<'_> {
         }
         if let Some(p) = cursor {
             match app.tool {
+                Tool::Repeat => draw_part(
+                    &mut f,
+                    &map,
+                    &app.repeat_part(placement_point(s, p)),
+                    true,
+                    None,
+                ),
                 Tool::Place(k) => draw_part(
                     &mut f,
                     &map,

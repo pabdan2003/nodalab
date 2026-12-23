@@ -198,6 +198,7 @@ struct Cell {
 
 #[derive(Default)]
 struct Element {
+    needs_original: bool,
     kind: u8,
     layer: Option<u16>,
     datatype: u16,
@@ -258,6 +259,12 @@ pub(crate) fn gds(mut bytes: &[u8], geometry: bool) -> Result<Value, String> {
         }
         let payload = &bytes[4..size];
         bytes = &bytes[size..];
+        // The editor can patch these records in place, but cannot reproduce
+        // properties or styled text when moving elements to another structure.
+        if let Some(e) = element.as_mut() {
+            e.needs_original |= matches!(*record, 38 | 42 | 43 | 44 | 47)
+                || (e.kind == 12 && matches!(*record, 15 | 23 | 26..=28 | 33));
+        }
         match (*record, *dtype) {
             (2, 6) => library = Some(gds_name(payload)?),
             (3, 5) if payload.len() == 16 => {
@@ -393,6 +400,9 @@ pub(crate) fn gds(mut bytes: &[u8], geometry: bool) -> Result<Value, String> {
                         })),
                         21 => (),
                         _ => return Err("Unsupported path or malformed GDS geometry".into()),
+                    }
+                    if current.needs_original && current.kind != 21 {
+                        cell.shapes.last_mut().unwrap()["needs_original"] = json!(true);
                     }
                 }
                 if matches!(current.kind, 10 | 11) {
