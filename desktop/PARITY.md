@@ -29,7 +29,7 @@ La aplicación instalada abrió una placa de prueba con un perfil nuevo y sin he
 
 Pasaron 414 pruebas de escritorio, incluidas las opcionales, y las ocho pruebas específicas de PCB 34 también se ejecutaron por separado. Se revisaron las atribuciones de los mismos 258 paquetes de la 33. Hay 14 expedientes abiertos y la publicación continúa bloqueada. El trackpad tiene confirmación de uso del usuario. No se cambiaron los gestos en esta versión.
 
-[Uso y límites](README.md#herramientas-de-pcb) · [Prueba local y evidencias](../dist/rust-preview/prueba-local-34/) · [Procedencia de avisos](notices/PROVENANCE.md)
+[Uso y límites](README.md#herramientas-de-pcb) · [Prueba local y evidencias](../dist/rust-preview/prueba-local-34/) · [Procedencia de avisos](notices/PROVENANCE.es.md)
 
 ## Candidata local 33 · Revisión de la 32 y herramientas PCB
 

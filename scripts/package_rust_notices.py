@@ -9,6 +9,7 @@ import hashlib
 from pathlib import Path
 import platform
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
@@ -391,6 +392,33 @@ def compiled_inventory(metadata, log, binary, manifest=None):
     return selected
 
 
+def package_notice_guides(target):
+    """Keep the bilingual guides navigable in the flat Licenses directory."""
+    guides = [
+        ROOT / name for name in (
+            "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.es.md",
+            "desktop/LICENSES.md", "desktop/LICENCIAS.md",
+            "desktop/notices/PROVENANCE.md", "desktop/notices/PROVENANCE.es.md",
+        )
+    ]
+    bundled = {path: path.name for path in guides}
+    bundled[ROOT / "LICENSE"] = "NODALAB.txt"
+    bundled[ROOT / "desktop/notices/NormStroke-CC0.txt"] = "NormStroke-CC0.txt"
+
+    def link(match):
+        path = (source.parent / match[1]).resolve(strict=True)
+        if path in bundled:
+            return f"]({bundled[path]})"
+        # Source code, audit evidence and historical inventories stay online.
+        kind = "tree" if path.is_dir() else "blob"
+        return f"](https://github.com/pabdan2003/nodalab/{kind}/main/{path.relative_to(ROOT).as_posix()})"
+
+    for source in guides:
+        text = source.read_text(encoding="utf-8")
+        text = re.sub(r"\]\(([^:#()\s]+)\)", link, text)
+        (target / source.name).write_text(text, encoding="utf-8")
+
+
 def collect(target, *, check_release=False, binary=None, distribution=False, build_log=None):
     # Never silently leave obsolete GPL/Qt files in an existing output.
     if target.exists() and any(target.iterdir()):
@@ -557,8 +585,7 @@ def collect(target, *, check_release=False, binary=None, distribution=False, bui
     (target / "attribution-review.json").write_text(
         json.dumps(checked_sources, indent=2) + "\n", encoding="utf-8")
     (target / "inventory.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    shutil.copyfile(ROOT / "desktop" / "LICENCIAS.md", target / "LICENCIAS.md")
-    shutil.copyfile(ROOT / "desktop" / "notices" / "PROVENANCE.md", target / "PROVENANCE.md")
+    package_notice_guides(target)
     print(f"{len(rows)} dependency records; {len(missing)} missing notice sets; "
           f"{len(review)} attribution reviews; {len(unreviewed)} unreviewed expressions. "
           + ("Distribution checks passed." if check_release and not blockers else "Local verification only (see release_blockers)."))

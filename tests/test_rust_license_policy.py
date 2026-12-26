@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import json
+import re
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -33,6 +34,27 @@ def test_release_and_local_preview_differ(tmp_path,monkeypatch):
         rules.collect(tmp_path/"release",check_release=True)
     with pytest.raises(SystemExit, match="not empty"):
         rules.collect(tmp_path/"dev")
+
+def test_bilingual_notice_guides(tmp_path):
+    rules.package_notice_guides(tmp_path)
+    pairs = [
+        ("THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.es.md"),
+        ("LICENSES.md", "LICENCIAS.md"),
+        ("PROVENANCE.md", "PROVENANCE.es.md"),
+    ]
+    for english, spanish in pairs:
+        en = (tmp_path / english).read_text(encoding="utf-8")
+        es = (tmp_path / spanish).read_text(encoding="utf-8")
+        assert f"[Español]({spanish})" in en
+        assert f"[English]({english})" in es
+        for text in (en, es):
+            for url in re.findall(r"\]\(([^)]+)\)", text):
+                if not url.startswith("https://"):
+                    assert url in {"NODALAB.txt", "NormStroke-CC0.txt"} or (tmp_path / url).is_file()
+        # Translations must preserve the cited evidence and exact digests.
+        for pattern in (r"https://[^)]+", r"\b[0-9a-f]{64}\b"):
+            assert sorted(re.findall(pattern, en)) == sorted(re.findall(pattern, es))
+
 
 def test_font_gate_checks_vendor_and_real_artifact_bytes(tmp_path):
     vendor=ROOT/"desktop/vendor/iced_graphics-0.13.0"

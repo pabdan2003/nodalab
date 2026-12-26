@@ -208,4 +208,4 @@ En macOS, `sh scripts/build_rust_macos.sh --check-release` genera la aplicación
 
 ## Licencia
 
-El código original de NODALAB se distribuye bajo [MIT](../LICENSE). Consulta los [avisos de terceros](../THIRD_PARTY_NOTICES.md) para revisar las licencias de dependencias y el inventario del paquete.
+El código original de NODALAB se distribuye bajo [MIT](../LICENSE). Consulta los [avisos de terceros](../THIRD_PARTY_NOTICES.es.md) para revisar las licencias de dependencias y el inventario del paquete.

@@ -1,9 +1,11 @@
-# Third-party notices / Avisos de terceros
+# Third-party notices
+
+[Español](THIRD_PARTY_NOTICES.es.md)
 
 [LICENSE](LICENSE) covers NODALAB's original code. Third-party dependencies and assets carry their own notices.
 
-- [License and attribution guide in Spanish](desktop/LICENCIAS.md)
-- [Notice texts and source provenance](desktop/notices/PROVENANCE.md)
+- [License and attribution guide](desktop/LICENSES.md) · [Español](desktop/LICENCIAS.md)
+- [Notice texts and source provenance](desktop/notices/PROVENANCE.md) · [Español](desktop/notices/PROVENANCE.es.md)
 - [Checked-in notice files](desktop/notices/)
 - [Historical macOS arm64 dependency inventory](desktop/notices/macOS-arm64.inventory.json)
 

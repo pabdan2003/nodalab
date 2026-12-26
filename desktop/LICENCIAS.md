@@ -1,5 +1,7 @@
 # Licencias del escritorio Rust de NODALAB
 
+[English](LICENSES.md) · [Avisos de terceros](../THIRD_PARTY_NOTICES.es.md)
+
 ## NMOS y PMOS desde la compilación 37
 
 El motor transitorio de cuatro terminales y el inversor de demostración son código y datos propios bajo MIT. Se conserva el aviso de NODALAB en `NODALAB.txt`. La aplicación puede funcionar sin modelos ni simuladores externos. Las etiquetas de los transistores de una red importada indican la polaridad, sin cargar bibliotecas de proceso. La respuesta calculada es una aproximación genérica.
@@ -8,7 +10,7 @@ El paquete excluye PSP103, JUNCAP, ngspice, OSDI y el PDK. El control de compila
 
 ## Intercambio EDA y RTL desde la compilación 39
 
-El panel de trabajos, el visor de muestras digitales y la selección de grupos son código propio de NODALAB bajo MIT. No se añadieron dependencias a Cargo. El inspector GDSII, la lectura de VCD, los registros RTL nativos y el cálculo de la red de alimentación están integrados. Los flujos opcionales utilizan programas instalados por separado. Las herramientas y sus avisos de procedencia se identifican en `PROVENANCE.md` dentro de la aplicación. El inventario distingue las exclusiones de los archivos efectivamente empaquetados.
+El panel de trabajos, el visor de muestras digitales y la selección de grupos son código propio de NODALAB bajo MIT. No se añadieron dependencias a Cargo. El inspector GDSII, la lectura de VCD, los registros RTL nativos y el cálculo de la red de alimentación están integrados. Los flujos opcionales utilizan programas instalados por separado. Las herramientas y sus avisos de procedencia se identifican en `PROVENANCE.es.md` dentro de la aplicación. El inventario distingue las exclusiones de los archivos efectivamente empaquetados.
 
 Los proyectos de ejemplo y los resultados de las pruebas quedan fuera del paquete de aplicación. Antes de redistribuir un diseño, revisa por separado los permisos de las fuentes HDL, celdas, plataformas y datos que utiliza.
 
@@ -16,11 +18,11 @@ Los proyectos de ejemplo y los resultados de las pruebas quedan fuera del paquet
 
 El editor, los controles locales, el lector de informes y el transitorio genérico se ejecutan dentro de NODALAB. Para ejecutar las reglas de proceso, el usuario puede activar verificaciones externas. NODALAB intercambia archivos GDSII, CDL, LYRDB y SPICE con herramientas que el usuario instala por separado. El paquete excluye los ejecutables externos, sus bibliotecas, los decks, los modelos del PDK y los resultados de extracción. El empaquetador comprueba los archivos de la aplicación antes de firmar y revisa las dependencias dinámicas directas.
 
-Consulta las [referencias de las herramientas externas](PROVENANCE.md) del paquete o la [copia del repositorio](notices/PROVENANCE.md). En el inventario, `external_tools_excluded` documenta las exclusiones de Microelectrónica por separado de las dependencias compiladas. Añadir cualquiera de esos componentes a una distribución futura requiere otra revisión de las licencias correspondientes.
+Consulta las [referencias de las herramientas externas](notices/PROVENANCE.es.md). En el inventario, `external_tools_excluded` documenta las exclusiones de Microelectrónica por separado de las dependencias compiladas. Añadir cualquiera de esos componentes a una distribución futura requiere otra revisión de las licencias correspondientes.
 
 ## Dos compilaciones para macOS en Apple Silicon
 
-En la compilación 39 el perfil estándar conserva Iced, wgpu y Metal. En Apple Silicon, la comparación de los artefactos de Cargo con el grafo de dependencias de compilación y ejecución produjo **228 registros en el inventario automatizado**. La revisión manual detectó textos incompletos para `read-fonts 0.22.7` y `faer 0.24.4`. El release 0.1.11 incluye los textos completos. El empaquetado actual para Apple Silicon usa el mismo suplemento. Consulta el [índice de avisos](../THIRD_PARTY_NOTICES.md). Los 14 expedientes de la compilación 35 siguen documentados para las versiones originales. Ninguna de esas 14 versiones se incorpora a este paquete. El control abarca la aplicación para `aarch64-apple-darwin`. Otras plataformas, herramientas externas, modelos del usuario y la aplicación anterior tienen alcances distintos.
+En la compilación 39 el perfil estándar conserva Iced, wgpu y Metal. En Apple Silicon, la comparación de los artefactos de Cargo con el grafo de dependencias de compilación y ejecución produjo **228 registros en el inventario automatizado**. La revisión manual detectó textos incompletos para `read-fonts 0.22.7` y `faer 0.24.4`. El release 0.1.11 incluye los textos completos. El empaquetado actual para Apple Silicon usa el mismo suplemento. Consulta el [índice de avisos](../THIRD_PARTY_NOTICES.es.md). Los 14 expedientes de la compilación 35 siguen documentados para las versiones originales. Ninguna de esas 14 versiones se incorpora a este paquete. El control abarca la aplicación para `aarch64-apple-darwin`. Otras plataformas, herramientas externas, modelos del usuario y la aplicación anterior tienen alcances distintos.
 
 Para generar el paquete acelerado con verificación obligatoria de avisos, usa una ruta nueva
 
@@ -65,7 +67,7 @@ El candidato nuevo usa [una copia local identificada de iced_graphics 0.13.0](ve
 - El pequeño catálogo JSON se mantiene en `desktop/src/`; no son pesos, un PDK de fabricante ni una copia de KiCad. Los ejemplos `.csin` y LOGICA se incrustan desde el propio árbol. Los esquemas, iconos NODALAB, temas y logotipos incorporados requieren confirmar autoría/procedencia de cada activo y permisos sobre marcas antes de distribuir. MIT del repositorio no otorga marcas ni sustituye avisos externos.
 - Python se usa para generar los avisos y para ejecutar scripts opcionales de RP2040 mediante un intérprete externo.
 - El helper opcional **simavr** (GPL en el proyecto upstream) es un proceso externo instalado por el usuario, usado para comprobar eco de firmware; no se copia al bundle Rust. No atribuirle licencia MIT ni presentarlo como función autónoma garantizada. MicroPython, modelos SPICE importados, ngspice, OpenVAF, PSP103/PDK y herramientas de flujo ASIC como KLayout y KPEX son componentes distintos. No incluir sus binarios ni datos en este candidato. Para otras distribuciones, [documentación del runtime MOS](../docs/mos-runtime.md); la configuración existente no autoriza redistribuir un modelo de terceros.
-- La [procedencia de los avisos](notices/PROVENANCE.md) explica las sustituciones y las revisiones históricas. El inventario vigente está dentro de la aplicación. El [inventario anterior a JPEG](notices/macOS-arm64.inventory.json) se conserva como evidencia histórica.
+- La [procedencia de los avisos](notices/PROVENANCE.es.md) explica las sustituciones y las revisiones históricas. El inventario vigente está dentro de la aplicación. El [inventario anterior a JPEG](notices/macOS-arm64.inventory.json) se conserva como evidencia histórica.
 
 ### Comprobación local reproducible
 
