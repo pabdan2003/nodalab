@@ -23,6 +23,12 @@ NODALAB is an open-source **EDA (electronic design automation)** application for
 
 The desktop uses Rust and Iced. Open a circuit, start live simulation and adjust a sensor while watching the oscilloscope. Use the same workspace to move from a schematic to a PCB.
 
+### From signal to silicon · 1:31
+
+https://github.com/user-attachments/assets/2e9f31d8-7485-4bc8-b21d-0a5dc1eec6ff
+
+[Watch in Full HD](https://github.com/pabdan2003/nodalab/releases/download/v0.1.11/NODALAB-Demo.mp4) · [English subtitles](https://github.com/pabdan2003/nodalab/releases/download/v0.1.11/NODALAB-Demo.en.srt)
+
 ![Rotating view of the 16-LED ring in NODALAB](docs/img/ring.gif)
 
 **Inside the 3D viewer** · An 84 mm square board with 16 LEDs, 16 axial resistors and a two-pin terminal block. All 33 footprints use imported STEP models. The viewer shows mechanical geometry. LED brightness is simulated in the schematic.

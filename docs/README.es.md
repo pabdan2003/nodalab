@@ -16,6 +16,12 @@ NODALAB es una aplicación **EDA (automatización del diseño electrónico)** de
 
 El escritorio usa Rust e Iced. Abre un circuito, inicia la simulación en vivo y ajusta un sensor mientras observas el osciloscopio. Desde el mismo espacio de trabajo puedes pasar del esquema a la placa.
 
+### Del circuito al silicio · 1:31
+
+https://github.com/user-attachments/assets/2e9f31d8-7485-4bc8-b21d-0a5dc1eec6ff
+
+[Ver en Full HD](https://github.com/pabdan2003/nodalab/releases/download/v0.1.11/NODALAB-Demo.mp4) · [Subtítulos en inglés](https://github.com/pabdan2003/nodalab/releases/download/v0.1.11/NODALAB-Demo.en.srt)
+
 ![Vista giratoria del anillo de 16 LED en NODALAB](img/ring.gif)
 
 **Visor 3D** · Esta placa cuadrada de 84 mm de lado lleva 16 LED, 16 resistencias axiales y una bornera de dos polos. Las 33 huellas tienen modelos STEP importados. El visor muestra la geometría del montaje. El brillo de los LED se simula en el esquemático.
