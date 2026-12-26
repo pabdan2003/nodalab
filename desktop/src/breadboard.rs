@@ -7,8 +7,10 @@ use iced::{
 };
 use std::collections::{BTreeMap, HashSet};
 use ui::{action, choice};
+mod layout;
 mod scene;
 mod sync;
+mod tht;
 
 const ROWS: usize = 14;
 const POS: [usize; 2] = [0, 13];
@@ -34,20 +36,22 @@ fn label(h: Hole) -> String {
 }
 fn sockets(start: Hole, n: usize, k: &str) -> Vec<Hole> {
     // DIP-8 pin 1 lies on f; pins 5–8 return along e, across the trench.
-    if k == "IC555" && n == 8 {
-        return (0..8)
+    if tht::dual(k, n) {
+        let half = n.div_ceil(2);
+        return (0..n)
             .map(|i| {
-                if i < 4 {
+                if i < half {
                     start + i * ROWS
                 } else {
-                    start + (7 - i) * ROWS - 1
+                    start + (n - 1 - i) * ROWS - 1
                 }
             })
             .collect();
     }
     let pitch = match k {
         "LED" => 1,
-        "C" | "C_CERAMIC" | "C_ELECTROLYTIC" => 2,
+        "C" | "C_CERAMIC" | "C_ELECTROLYTIC" | "NTC" | "PTC" | "PTC_SWITCH"
+        | "NTCLE100E3103JB0" | "NTCLE100E3104JB0" | "LDR" | "FSR" | "POT" | "LAMP" => 2,
         _ => 4,
     };
     (0..n)
@@ -65,6 +69,8 @@ pub enum Action {
     RemoveStep(usize),
     Auto,
     Clear,
+    Resize(usize, usize),
+    Module(bool),
     Power(usize, u8),
 
     Camera(f32, f32, f32),
@@ -78,6 +84,8 @@ fn msg(a: Action) -> Msg {
 #[derive(Default, Clone)]
 struct Assembly {
     cols: usize,
+    sizes: Vec<usize>,
+    module: bool,
     pins: Vec<Vec<Hole>>,
     sources: [Option<usize>; 2],
     rails: [u8; 2], // 0, 33 or 50 in tenths of a volt
@@ -98,9 +106,13 @@ impl Assembly {
                 sources[k as usize] = Some(i);
             }
         }
-        if sources[0].is_none() {
+        let saved = &s["breadboard"];
+        let last = &saved["layout"][2];
+        let last_a = last.as_u64().or_else(|| last[0].as_u64());
+        if sources[0].is_none() && (saved["module"] != false || last_a.is_some()) {
             sources[0] = cs.iter().enumerate().position(|(i, c)| {
                 kind(c) == "V"
+                    && (saved["module"] != false || last_a == Some(i as u64))
                     && sources[1] != Some(i)
                     && nets[i].first() == Some(&-1)
                     && nets[i].get(1).is_some_and(|&v| v >= 0)
@@ -112,51 +124,25 @@ impl Assembly {
             rails: sources.map(|o| o.map_or(0, |i| (value(&cs[i]) * 10.).round() as u8)),
             ..Default::default()
         };
-        let saved = &s["breadboard"];
         // Legacy mounts had four columns between all two-pin terminals and
         // a single row of IC pins. Keep their exact contacts until rebuilt.
         let legacy = restore
             && saved["layout"][0]
                 == json!(cs.iter().map(|c| (name(c), kind(c))).collect::<Vec<_>>())
             && saved["pins"].is_null();
-        let mut x = [0usize; 2];
-        for (i, c) in cs.iter().enumerate() {
-            let n = nets[i].len();
-            if sources.contains(&Some(i)) || kind(c) == "GND" || n == 0 {
-                b.pins.push(vec![]);
-                continue;
+        b.layout(s, &nets, restore, legacy)?;
+        // A rebuild should not energize an output the user switched off.
+        for (k, src) in sources.iter().enumerate() {
+            if saved["rails"][k] == 0
+                && src.is_some_and(|i| {
+                    !b.pins
+                        .iter()
+                        .zip(&nets)
+                        .any(|(pins, net)| !pins.is_empty() && net.contains(&nets[i][1]))
+                })
+            {
+                b.rails[k] = 0;
             }
-            if !legacy && kind(c) == "IC555" && n == 8 {
-                let col = x[0].max(x[1]);
-                b.pins.push(sockets(col * ROWS + 7, n, kind(c)));
-                x = [col + 6; 2];
-                continue;
-            }
-            let side = usize::from(x[1] < x[0]);
-            b.pins.push(sockets(
-                x[side] * ROWS + [4, 9][side],
-                n,
-                if legacy { "" } else { kind(c) },
-            ));
-            x[side] += if n == 2 { 7 } else { n + 2 };
-        }
-        let width = x[0].max(x[1]);
-        if width > 65 {
-            return Err("Máximo 63 columnas por banco. Divide el circuito en hojas.".into());
-        }
-        b.cols = if width <= 32 { 30 } else { 63 };
-        let margin = (b.cols + 2 - width) / 2;
-        for p in b.pins.iter_mut().flatten() {
-            *p += margin * ROWS
-        }
-        b.signature = signature(s, &nets, sources, b.cols);
-        if restore
-            && saved["layout"][0] == b.signature[0]
-            && saved["layout"][3] == 63
-            && b.cols == 30
-        {
-            b.cols = 63;
-            b.signature[3] = json!(63);
         }
         let exact = restore && saved["layout"] == b.signature;
         let same_parts = restore
@@ -183,7 +169,7 @@ impl Assembly {
                 if legacy || saved["pins"][i] == json!(old) {
                     *p = old;
                 } else {
-                    if kind(c) == "IC555" && h % ROWS != 7 {
+                    if tht::dual(kind(c), p.len()) && h % ROWS != 7 {
                         return Err(error());
                     }
                     *p = sockets(h, p.len(), kind(c));
@@ -191,7 +177,11 @@ impl Assembly {
                         return Err(error());
                     }
                 }
-                if p.iter().any(|&v| v >= b.cols * ROWS || !used.insert(v)) {
+                if p.iter().any(|&v| {
+                    v >= b.cols * ROWS
+                        || layout::location(&b.sizes, v).0 != layout::location(&b.sizes, h).0
+                        || !used.insert(v)
+                }) {
                     return Err(error());
                 }
             }
@@ -209,7 +199,9 @@ impl Assembly {
             b.leads = serde_json::from_value(saved["jumpers"].clone()).map_err(|_| error())?;
             if saved_rails.iter().any(|v| !matches!(v, 0 | 33 | 50))
                 || b.leads.iter().any(|&[a, z]| {
-                    strip(a) == strip(z)
+                    a >= b.cols * ROWS
+                        || z >= b.cols * ROWS
+                        || b.strip(a) == b.strip(z)
                         || [a, z]
                             .iter()
                             .any(|&v| v >= b.cols * ROWS || !used.insert(v))
@@ -231,26 +223,24 @@ impl Assembly {
             let mut used: HashSet<_> = b.pins.iter().flatten().copied().collect();
             for (n, mut hs) in groups {
                 hs.sort_unstable();
-                hs.dedup_by_key(|h| strip(*h));
+                hs.dedup_by_key(|h| b.strip(*h));
                 let rail = if n < 0 {
                     Some(NEG[usize::from(hs[0] % ROWS >= 7)])
-                } else if let Some(k) = sources
-                    .iter()
-                    .position(|src| src.is_some_and(|i| nets[i][1] == n))
-                {
-                    Some(POS[k])
                 } else {
-                    None
+                    sources
+                        .iter()
+                        .position(|src| src.is_some_and(|i| nets[i][1] == n))
+                        .map(|k| POS[k])
                 };
                 if let Some(r) = rail {
-                    hs.insert(0, hs[0] / ROWS * ROWS + r)
+                    hs.insert(0, (hs[0] / ROWS).min(b.sizes[0] - 1) * ROWS + r)
                 }
                 for pair in hs.windows(2) {
                     let mut lead = [0; 2];
                     for j in 0..2 {
                         let h = pair[j];
                         let v = (0..b.cols * ROWS)
-                            .filter(|&k| strip(k) == strip(h) && !used.contains(&k))
+                            .filter(|&k| b.strip(k) == b.strip(h) && !used.contains(&k))
                             .min_by_key(|&k| k.abs_diff(h))
                             .ok_or("Sin orificios disponibles")?;
                         used.insert(v);
@@ -266,16 +256,16 @@ impl Assembly {
         Ok(b)
     }
     fn data(&self) -> Value {
-        json!({"layout":self.signature,"pins":self.pins,"starts":self.pins.iter().map(|p|p.first()).collect::<Vec<_>>(),"jumpers":self.leads,"rails":self.rails})
+        json!({"sizes":self.sizes,"module":self.module,"layout":self.signature,"pins":self.pins,"starts":self.pins.iter().map(|p|p.first()).collect::<Vec<_>>(),"jumpers":self.leads,"rails":self.rails})
     }
     fn occupied(&self, h: Hole) -> bool {
         self.pins.iter().any(|p| p.contains(&h)) || self.leads.iter().any(|p| p.contains(&h))
     }
     fn roots(&self) -> Vec<usize> {
-        let n = 3 + 2 * self.cols;
+        let n = 3 + 2 * self.cols + 4 * (self.sizes.len() - 1);
         let mut g = Groups((0..n).collect());
         for &[a, b] in &self.leads {
-            g.union(strip(a), strip(b))
+            g.union(self.strip(a), self.strip(b))
         }
         (0..n).map(|i| g.root(i)).collect()
     }
@@ -286,14 +276,14 @@ impl Assembly {
             }
         }
         let r = self.roots();
-        let root = r[strip(h)];
+        let root = r[self.strip(h)];
         for local in [true, false] {
             for (i, p) in self.pins.iter().enumerate() {
                 if let Some(j) = p.iter().position(|&a| {
                     if local {
-                        strip(a) == strip(h)
+                        self.strip(a) == self.strip(h)
                     } else {
-                        r[strip(a)] == root
+                        r[self.strip(a)] == root
                     }
                 }) {
                     return Some((i, j));
@@ -305,7 +295,7 @@ impl Assembly {
                 if root == r[1] {
                     return Some((*i, 0));
                 }
-                if self.rails[k] != 0 && root == r[strip(POS[k])] {
+                if self.rails[k] != 0 && root == r[self.strip(POS[k])] {
                     return Some((*i, 1));
                 }
             }
@@ -334,15 +324,19 @@ pub struct Bench {
     moving: Option<usize>,
     notice: String,
     camera: scene::Camera,
-    models: Vec<Option<Vec<physical::Tri>>>,
+    models: Vec<Option<tht::Mesh>>,
+    regulator: Option<tht::Mesh>,
+    lit: std::cell::RefCell<Vec<bool>>,
     model_layer: canvas::Cache,
 }
 impl Bench {
     fn new(s: &Value) -> Result<Self, String> {
         let board = Assembly::from_sheet(s, true)?;
         let mut comparable = board.data();
-        if s["breadboard"]["pins"].is_null() {
-            comparable.as_object_mut().unwrap().remove("pins");
+        for key in ["pins", "sizes", "module"] {
+            if s["breadboard"][key].is_null() {
+                comparable.as_object_mut().unwrap().remove(key);
+            }
         }
         let stale = !s["breadboard"].is_null() && comparable != s["breadboard"];
         Ok(Self {
@@ -356,6 +350,8 @@ impl Bench {
             },
             camera: Default::default(),
             models: vec![],
+            regulator: None,
+            lit: Default::default(),
             model_layer: Default::default(),
         })
     }
@@ -396,13 +392,16 @@ impl Bench {
             Hit(h) if h < b.cols * ROWS => {
                 if let Some(i) = self.moving {
                     let k = kind(&parts(s)[i]);
-                    if k == "IC555" && h % ROWS != 7 {
-                        return Err("DIP-8 · Pin 1 → f".into());
+                    if tht::dual(k, b.pins[i].len()) && h % ROWS != 7 {
+                        return Err("DIP · Pin 1 → f".into());
                     }
                     let p = sockets(h, b.pins[i].len(), k);
                     if !(2..12).contains(&(h % ROWS))
                         || p.iter().any(|&v| {
-                            v >= b.cols * ROWS || b.occupied(v) && !b.pins[i].contains(&v)
+                            v >= b.cols * ROWS
+                                || layout::location(&b.sizes, h).0
+                                    != layout::location(&b.sizes, v).0
+                                || b.occupied(v) && !b.pins[i].contains(&v)
                         })
                     {
                         return Err("Posición ocupada o fuera del banco".into());
@@ -415,7 +414,7 @@ impl Bench {
                 } else if b.occupied(h) {
                     return Err("Orificio ocupado · usa otro del mismo grupo".into());
                 } else if let Some(first) = self.start {
-                    if strip(first) == strip(h) {
+                    if b.strip(first) == b.strip(h) {
                         return Err("Ya comparten contacto interno".into());
                     }
                     b.leads.push([first, h]);
@@ -425,7 +424,18 @@ impl Bench {
                     return Ok(false);
                 }
             }
-            Power(i, v) => b.rails[i] = v,
+            Power(i, v) if b.module && i < 2 && matches!(v, 0 | 33 | 50) => b.rails[i] = v,
+            Resize(i, size) => {
+                b.resize(i, size)?;
+                self.camera = Default::default();
+            }
+            Module(on) => {
+                b.module = on;
+                if !on {
+                    b.rails = [0; 2];
+                }
+                self.camera = Default::default();
+            }
             Clear => b.leads.clear(),
             Auto => *b = Assembly::from_sheet(s, false)?,
             _ => return Ok(false),
@@ -435,8 +445,22 @@ impl Bench {
         Ok(true)
     }
 }
+fn surface_mount(model: &Value) -> bool {
+    let file = string(model, "name").to_ascii_uppercase();
+    !file.contains("THT")
+        && [
+            "SMD", "SMT", "SOIC", "SOT-", "SOT23", "QFN", "QFP", "BGA", "TSSOP", "SSOP",
+        ]
+        .iter()
+        .any(|s| file.contains(s))
+}
 impl App {
     fn assign_step(&mut self, i: usize, model: Option<Value>) {
+        if model.as_ref().is_some_and(surface_mount) {
+            self.bench.as_mut().unwrap().notice =
+                "Usa un STEP THT · Choose a through-hole model".into();
+            return;
+        }
         if let Some(m) = &model
             && let Err(err) = physical::model_triangles(&Value::Null, m, 0., 60000)
         {
@@ -460,15 +484,16 @@ impl App {
     }
     fn bread_model<'a>(&'a self, c: &'a Value) -> Option<&'a Value> {
         c.get("model_3d")
-            .filter(|v| v.is_object())
+            .filter(|v| v.is_object() && !surface_mount(v))
             .or_else(|| {
                 c["external_definition"]
                     .get("model_3d")
-                    .filter(|v| v.is_object())
+                    .filter(|v| v.is_object() && !surface_mount(v))
             })
             .or_else(|| {
                 self.physical_editor(workspaces::Kind::Pcb)?
                     .breadboard_model(&self.title, c)
+                    .filter(|m| !surface_mount(m))
             })
     }
     pub fn bread_event(&mut self, mut a: Action) {
@@ -531,6 +556,9 @@ impl App {
         let result = (|| -> Result<(), String> {
             let mut draft = None;
             if let Hit(h) = a {
+                if h >= bench.board.cols * ROWS {
+                    return Ok(());
+                }
                 match self.tool {
                     Tool::Probe(q) => {
                         let (i, j) = bench
@@ -570,7 +598,10 @@ impl App {
                     }
                     _ if bench.moving.is_none() && bench.board.occupied(h) => {
                         let hole = (0..bench.board.cols * ROWS)
-                            .filter(|&v| strip(v) == strip(h) && !bench.board.occupied(v))
+                            .filter(|&v| {
+                                bench.board.strip(v) == bench.board.strip(h)
+                                    && !bench.board.occupied(v)
+                            })
                             .min_by_key(|&v| v.abs_diff(h))
                             .ok_or("Sin orificios libres en esta fila")?;
                         a = Hit(hole);
@@ -615,6 +646,11 @@ impl Bench {
     }
     pub(crate) fn models_from(&mut self, app: &App) {
         self.model_layer.clear();
+        self.regulator = if self.board.module {
+            tht::power(self.board.rails).ok()
+        } else {
+            None
+        };
         let mut remaining = 600_000;
         self.models = parts(app.sheet())
             .iter()
@@ -623,13 +659,29 @@ impl Bench {
                 if p.is_empty() {
                     return None;
                 }
-                let model = app.bread_model(c)?;
-                let pose = if kind(c) == "IC555" {
+                let model = app.bread_model(c);
+                let pose = if kind(c) == "IC555"
+                    && !model.is_some_and(|m| string(m, "name") == tht::filename(kind(c), p.len()))
+                {
                     json!({"angle":-90.})
                 } else {
                     Value::Null
                 };
-                match physical::model_triangles(&pose, model, 0., remaining) {
+                let mesh = if let Some(m) = model {
+                    physical::model_triangles(&pose, m, 0., remaining).map(tht::Mesh::from)
+                } else {
+                    if *p != sockets(p[0], p.len(), kind(c)) {
+                        return None;
+                    }
+                    tht::model(kind(c), p.len()).and_then(|m| {
+                        if m.len() <= remaining {
+                            Ok(m)
+                        } else {
+                            Err("Límite de triángulos STEP".into())
+                        }
+                    })
+                };
+                match mesh {
                     Ok(tris) => {
                         remaining -= tris.len();
                         Some(tris)
@@ -649,7 +701,7 @@ impl Bench {
     }
     pub fn refresh(&mut self, s: &Value) -> Result<(), String> {
         let board = Assembly::from_sheet(s, true)?;
-        if self.board.signature != board.signature || self.board.rails != board.rails {
+        if self.board.data() != board.data() {
             self.board = board;
             self.cancel()
         }
@@ -660,28 +712,66 @@ impl Bench {
         let t = |en, es| app.tr(en, es);
         let b = &self.board;
         let cs = parts(app.sheet());
-        let mut side = column![text("MB102").size(18)].spacing(8);
+        let mut side = column![text(t("Breadboards", "Protoboards")).size(17)].spacing(7);
+        for (i, &width) in b.sizes.iter().enumerate() {
+            let mut line = row![
+                text(format!("#{}", i + 1)).size(13).width(Fill),
+                choice("30", msg(Resize(i, 30)), width == 30),
+                choice("63", msg(Resize(i, 63)), width == 63)
+            ]
+            .align_y(iced::Alignment::Center)
+            .spacing(3);
+            if b.sizes.len() > 1 {
+                line = line.push(action("×", msg(Resize(i, 0))))
+            }
+            side = side.push(line);
+        }
+        side = side
+            .push(
+                row![
+                    action(t("+ Small", "+ Chico"), msg(Resize(b.sizes.len(), 30))),
+                    action(t("+ Large", "+ Grande"), msg(Resize(b.sizes.len(), 63)))
+                ]
+                .spacing(4),
+            )
+            .push(iced::widget::horizontal_rule(1))
+            .push(
+                row![
+                    text("MB102").size(17).width(Fill),
+                    action(
+                        if b.module {
+                            t("Remove", "Quitar")
+                        } else {
+                            t("Mount", "Montar")
+                        },
+                        msg(Module(!b.module))
+                    )
+                ]
+                .align_y(iced::Alignment::Center),
+            );
         let count = self.step_count();
         if count > 0 {
             side = side.push(text(format!("STEP · {count}")).size(12));
         }
-        for (k, &src) in b.sources.iter().enumerate() {
-            if let Some(i) = src {
-                side = side.push(text(format!("{} · {}", ["A", "B"][k], name(&cs[i]))).size(13))
+        if b.module {
+            for (k, &src) in b.sources.iter().enumerate() {
+                if let Some(i) = src {
+                    side = side.push(text(format!("{} · {}", ["A", "B"][k], name(&cs[i]))).size(13))
+                }
             }
-        }
-        for (i, title) in [
-            t("A   Upper rail", "A   Riel superior"),
-            t("B   Lower rail", "B   Riel inferior"),
-        ]
-        .iter()
-        .enumerate()
-        {
-            let mut buttons = row![].spacing(4);
-            for (v, k) in [(0, "OFF"), (33, "3.3 V"), (50, "5 V")] {
-                buttons = buttons.push(choice(k, msg(Power(i, v)), b.rails[i] == v));
+            for (i, title) in [
+                t("A   Upper rail", "A   Riel superior"),
+                t("B   Lower rail", "B   Riel inferior"),
+            ]
+            .iter()
+            .enumerate()
+            {
+                let mut buttons = row![].spacing(4);
+                for (v, k) in [(0, "OFF"), (33, "3.3 V"), (50, "5 V")] {
+                    buttons = buttons.push(choice(k, msg(Power(i, v)), b.rails[i] == v));
+                }
+                side = side.push(text(*title).size(13)).push(buttons);
             }
-            side = side.push(text(*title).size(13)).push(buttons);
         }
         side = side
             .push(iced::widget::horizontal_rule(1))
@@ -707,8 +797,8 @@ impl Bench {
             let mut info = format!(
                 "{}   {} – {}",
                 name(&cs[i]),
-                label(p[0]),
-                label(*p.last().unwrap())
+                b.label(p[0]),
+                b.label(*p.last().unwrap())
             );
             if matches!(kind(&cs[i]), "R" | "C" | "L" | "V") {
                 info += &format!("\n{}", si(value(&cs[i]), string(&cs[i], "unit")));
@@ -735,14 +825,16 @@ impl Bench {
                     line = line.push(action("×", msg(RemoveStep(i))));
                 }
                 side = side.push(line);
+            } else if self.models.get(i).is_some_and(Option::is_some) {
+                side = side.push(text(tht::filename(kind(&cs[i]), p.len())).size(11));
             }
         }
         side = side
             .push(action(t("Rebuild layout", "Reubicar piezas"), msg(Auto)))
             .push(action(t("Clear jumpers", "Quitar puentes"), msg(Clear)));
-        container(scrollable(side).height(Fill))
+        container(scrollable(container(side).padding([0, 10])).height(Fill))
             .padding(10)
-            .width(212)
+            .width(234)
             .into()
     }
     pub fn view<'a>(&'a self, app: &'a App) -> Element<'a, Msg> {
@@ -753,7 +845,7 @@ impl Bench {
         let status = if !self.notice.is_empty() {
             self.notice.clone()
         } else if let Some(h) = self.start {
-            format!("{} ...   Esc", label(h))
+            format!("{} ...   Esc", self.board.label(h))
         } else if let Some(i) = self.moving {
             format!("{} · pin 1   Esc", name(&cs[i]))
         } else if app.report.is_some() {
@@ -811,6 +903,98 @@ mod tests {
             &b.board.targets(a.sheet()).unwrap(),
             &extract(a.sheet(), false).unwrap().1
         ));
+    }
+    #[test]
+    fn breadboard_link_boards_resize_and_restore() {
+        let mut a = App::new();
+        a.load(empty(), "multi.csin".into());
+        event(&mut a, Open);
+        event(&mut a, Resize(1, 63));
+        event(&mut a, Resize(2, 30));
+        let base = 93 * ROWS;
+        let _ = a.update(Msg::Tool(Tool::Place("R")));
+        event(&mut a, Hit(base + 2));
+        event(&mut a, Power(0, 50));
+        for h in [base + 3, base, base + 4 * ROWS + 3, base + 1] {
+            event(&mut a, Hit(h))
+        }
+        let b = &a.bench.as_ref().unwrap().board;
+        assert_eq!(b.label(base + 2), "3·a1");
+        let roots = b.roots();
+        assert_ne!(roots[b.strip(base)], roots[b.strip(0)]);
+        assert_ne!(roots[b.strip(base + 1)], roots[b.strip(1)]);
+        assert_ne!(roots[b.strip(base + 1)], roots[b.strip(base + 12)]);
+        for h in [0, base + ROWS, 1, base + ROWS + 1] {
+            event(&mut a, Hit(h))
+        }
+        let saved = a.doc.clone();
+        let _ = a.update(msg(Resize(2, 0)));
+        assert_eq!(a.doc, saved);
+        event(&mut a, Resize(1, 0));
+        event(&mut a, Resize(0, 63));
+        let b = &a.bench.as_ref().unwrap().board;
+        assert_eq!(b.sizes, [63, 30]);
+        assert_eq!(b.pins[0][0], 63 * ROWS + 2);
+        assert_eq!(b.leads[2], [0, 64 * ROWS]);
+        assert_eq!(Bench::new(a.sheet()).unwrap().board.data(), b.data());
+        assert!(
+            (sim::run(a.sheet(), Analysis::Dc).unwrap().rows[0][0]
+                .current
+                .unwrap()
+                .abs()
+                - 0.005)
+                .abs()
+                < 1e-7
+        );
+        let _ = a.update(Msg::Undo);
+        assert_eq!(a.bench.as_ref().unwrap().board.sizes, [30, 30]);
+        let _ = a.update(Msg::Undo);
+        assert_eq!(a.doc, saved);
+        assert_eq!(a.bench.as_ref().unwrap().board.sizes, [30, 63, 30]);
+    }
+    #[test]
+    fn breadboard_detach_reconnect_power() {
+        let mut a = example();
+        event(&mut a, Module(false));
+        let b = a.bench.as_ref().unwrap();
+        assert!(!b.board.module && b.regulator.is_none());
+        assert_eq!(b.board.rails, [0; 2]);
+        assert_eq!(Bench::new(a.sheet()).unwrap().board.data(), b.board.data());
+        event(&mut a, Power(0, 33));
+        assert_eq!(a.bench.as_ref().unwrap().board.rails, [0; 2]);
+        event(&mut a, Module(true));
+        assert!(a.bench.as_ref().unwrap().regulator.is_some());
+        event(&mut a, Auto);
+        assert_eq!(a.bench.as_ref().unwrap().board.rails, [0; 2]);
+        event(&mut a, Power(0, 33));
+        assert_eq!(value(&parts(a.sheet())[3]), 3.3);
+        let _ = a.update(Msg::Undo);
+        assert_eq!(a.bench.as_ref().unwrap().board.rails, [0; 2]);
+    }
+    #[test]
+    fn breadboard_auto_packs_large_sheets_without_straddling() {
+        let mut s = json!({"components":[],"wires":[]});
+        for j in 0..28 {
+            let c = catalog::create(&s, "R", (200. * j as f64, 0.));
+            s["components"].as_array_mut().unwrap().push(c);
+        }
+        let mut b = Assembly::from_sheet(&s, true).unwrap();
+        assert_eq!(b.sizes, [63, 63]);
+        assert!(b.pins.iter().all(|p| p[0] / ROWS / 63 == p[1] / ROWS / 63));
+        let before = b.pins.clone();
+        assert!(b.resize(0, 30).is_err());
+        assert_eq!(b.pins, before);
+        b.apply(&mut s).unwrap();
+        assert_eq!(Bench::new(&s).unwrap().board.data(), b.data());
+    }
+    #[test]
+    fn breadboard_smd_falls_back_to_tht() {
+        let mut a = example();
+        a.edit()["components"][1]["model_3d"] = json!({"name":"R_0805_SMD.step"});
+        a.reload_bread_models();
+        assert!(a.bread_model(&parts(a.sheet())[1]).is_none());
+        let model = a.bench.as_ref().unwrap().models[1].as_ref().unwrap();
+        assert!(model.iter().flat_map(|t| t.p).any(|p| p[2] < 0.));
     }
     #[test]
     fn breadboard_edits_use_the_schematic_solver_history_and_save_file() {
@@ -934,7 +1118,8 @@ mod tests {
         let d = parse(&serde_json::to_vec(a.doc.as_ref()).unwrap()).unwrap();
         assert_eq!(parts(sheet(&d, 0))[1]["model_3d"], model);
         let _ = a.update(Msg::Undo);
-        assert!(a.bench.as_ref().unwrap().models[1].is_none());
+        assert!(parts(a.sheet())[1]["model_3d"].is_null());
+        assert!(a.bench.as_ref().unwrap().models[1].as_ref().unwrap().len() > 1);
     }
     #[test]
     fn breadboard_empty_sheet_placement_and_probe() {

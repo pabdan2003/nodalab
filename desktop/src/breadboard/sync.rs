@@ -17,7 +17,7 @@ pub(super) fn space(s: &Value) -> Pt {
 impl Assembly {
     pub(super) fn targets(&self, s: &Value) -> Result<Nets, String> {
         let roots = self.roots();
-        let root = |h| roots[strip(h)];
+        let root = |h| roots[self.strip(h)];
         let g = root(NEG[0]);
         let mut ids = BTreeMap::from([(g, -1)]);
         let mut id = |h| {

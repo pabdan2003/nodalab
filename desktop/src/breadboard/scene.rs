@@ -31,7 +31,7 @@ impl Camera {
     pub fn adjust(&mut self, y: f32, t: f32, z: f32) {
         self.yaw = (self.yaw + y).clamp(-1.45, 1.45);
         self.tilt = (self.tilt + t).clamp(0.38, std::f32::consts::FRAC_PI_2);
-        self.zoom = (self.zoom * z).clamp(0.6, 5.);
+        self.zoom = (self.zoom * z).clamp(0.6, 80.);
     }
 }
 struct Map {
@@ -42,6 +42,7 @@ struct Map {
     t: f32,
     u: f32,
     mid: f32,
+    origins: Vec<f32>,
 }
 fn hole(h: Hole) -> P {
     [
@@ -52,17 +53,23 @@ fn hole(h: Hole) -> P {
         0.,
     ]
 }
-fn center(p: &[Hole]) -> P {
-    let mut c = [0.; 3];
-    for &h in p {
-        let a = hole(h);
-        for i in 0..2 {
-            c[i] += a[i] / p.len() as f32;
-        }
-    }
-    c
-}
 impl Map {
+    fn hole(&self, h: Hole) -> P {
+        let mut p = hole(h);
+        p[0] = self.origins[h / ROWS];
+        p
+    }
+    fn center_of(&self, p: &[Hole]) -> P {
+        let mut c = [0.; 3];
+        for &h in p {
+            let a = self.hole(h);
+            for i in 0..2 {
+                c[i] += a[i] / p.len() as f32;
+            }
+        }
+        c
+    }
+
     // Project the already posed STEP triangles in millimetres onto a 2.54 mm
     // grid. Use a common depth buffer, including across different components.
     fn models(&self, bench: &Bench, frame: &mut canvas::Frame, size: Size) {
@@ -76,11 +83,20 @@ impl Map {
         }
         let mut rgba = vec![0u8; w * h * 4];
         let mut depth = vec![f64::NEG_INFINITY; w * h];
-        for (pins, model) in bench.board.pins.iter().zip(&bench.models) {
-            let Some(tris) = model else {
-                continue;
-            };
-            let [cx, cy, _] = center(pins);
+        let parts = bench
+            .board
+            .pins
+            .iter()
+            .zip(&bench.models)
+            .zip(bench.lit.borrow().clone())
+            .filter_map(|((pins, model), lit)| {
+                Some((self.center_of(pins), model.as_deref()?, lit))
+            });
+        let module = bench
+            .regulator
+            .as_deref()
+            .map(|m| ([-5., 9.5, 0.], m, false));
+        for ([cx, cy, _], tris, lit) in parts.chain(module) {
             for tri in tris {
                 let vertices = tri.p.map(|p| {
                     [
@@ -97,12 +113,20 @@ impl Map {
                     let d = ((x - self.mid) * self.s + (y - 9.5) * self.c) * self.u + z * self.t;
                     [(pos.x * ratio) as f64, (pos.y * ratio) as f64, d as f64]
                 });
+                let mut color = tri.c;
+                if lit && vertices.iter().all(|p| p[2] > 0.5) {
+                    color[0] = color[0].saturating_add(65);
+                    color[1] = color[1].saturating_add(64);
+                    if vertices.iter().all(|p| p[2] > 3.) {
+                        color = [255, 234, 148]
+                    }
+                }
                 physical::cover(projected, w, h, |i, d| {
                     let board_d = (((i / w) as f32 + 0.5) / ratio - self.center.y) * self.u
                         / (self.scale * self.t);
                     if d > depth[i] && d >= board_d as f64 - 0.02 {
                         depth[i] = d;
-                        rgba[i * 4..i * 4 + 3].copy_from_slice(&tri.c);
+                        rgba[i * 4..i * 4 + 3].copy_from_slice(&color);
                         rgba[i * 4 + 3] = 255;
                     }
                 });
@@ -118,7 +142,13 @@ impl Map {
         let cam = &b.camera;
         let (s, c) = cam.yaw.sin_cos();
         let (t, u) = cam.tilt.sin_cos();
-        let w = b.board.cols as f32 + 7.;
+        let left = if b.board.module { 11. } else { 0. };
+        let mut origins = Vec::with_capacity(b.board.cols);
+        for (i, &width) in b.board.sizes.iter().enumerate() {
+            let base = origins.len() + i * 2;
+            origins.extend((1..=width).map(|col| (base + col) as f32));
+        }
+        let w = origins.last().copied().unwrap_or_default() + 1. + left;
         let scale = (r.width / (w * c + 21. * s.abs() + 2.))
             .min(r.height / ((w * s.abs() + 21. * c) * t + 5. * u + 2.))
             .max(0.1)
@@ -130,7 +160,8 @@ impl Map {
             c,
             t,
             u,
-            mid: w * 0.5 - 6.,
+            mid: w * 0.5 - left,
+            origins,
         }
     }
     fn p(&self, [x, y, z]: P) -> Point {
@@ -144,10 +175,10 @@ impl Map {
     fn pick(&self, cols: usize, pos: Point) -> Option<Hole> {
         let d = (pos - self.center) * (1. / self.scale);
         let x = d.x * self.c + d.y / self.t * self.s + self.mid;
-        let col = (x.round() as isize - 1).clamp(0, cols as isize - 1) as usize;
+        let col = self.origins.partition_point(|v| v + 0.5 < x).min(cols - 1);
         (col * ROWS..(col + 1) * ROWS)
             .filter_map(|h| {
-                let r = self.p(hole(h)).distance(pos);
+                let r = self.p(self.hole(h)).distance(pos);
                 (r < self.scale * 0.49).then_some((h, r))
             })
             .min_by(|a, b| a.1.total_cmp(&b.1))
@@ -193,8 +224,8 @@ impl Map {
             ..Default::default()
         });
     }
-    fn path([a, b]: Lead) -> Vec<P> {
-        let (p, q) = (hole(a), hole(b));
+    fn path(&self, [a, b]: Lead) -> Vec<P> {
+        let (p, q) = (self.hole(a), self.hole(b));
         let lift = 1.1 + ((p[0] - q[0]).abs() + (p[1] - q[1]).abs()).sqrt() * 0.32;
         let mut path = vec![p];
         for i in 0..=14 {
@@ -209,8 +240,8 @@ impl Map {
         path
     }
     fn jumper(&self, f: &mut canvas::Frame, lead: Lead, color: u32) {
-        let path = Self::path(lead);
-        let [p, q] = lead.map(hole);
+        let path = self.path(lead);
+        let [p, q] = lead.map(|h| self.hole(h));
         let shape = canvas::Path::new(|builder| {
             builder.move_to(self.p(p));
             for &v in &path[1..] {
@@ -237,12 +268,12 @@ impl Map {
         }
     }
     fn component(&self, f: &mut canvas::Frame, c: &Value, p: &[Hole], lit: bool) {
-        let [x, y, _] = hole(p[0]);
+        let [x, y, _] = self.hole(p[0]);
         if kind(c) == "IC555" && p.len() == 8 && p[0] == p[7] + 1 {
-            let [mx, my, _] = center(p);
+            let [mx, my, _] = self.center_of(p);
             for &h in p {
-                let [px, py, _] = hole(h);
-                self.line(f, hole(h), [px, py, 0.7], 0.15, 0x778492);
+                let [px, py, _] = self.hole(h);
+                self.line(f, self.hole(h), [px, py, 0.7], 0.15, 0x778492);
                 self.line(f, [px, py, 0.7], [px, my, 0.7], 0.17, 0xc6cbd1);
             }
             self.block(
@@ -256,12 +287,12 @@ impl Map {
             self.text(f, [mx, my, 1.4], "555", 0.68, 0xe6ecf1);
             return;
         }
-        let end = hole(*p.last().unwrap())[0];
+        let end = self.hole(*p.last().unwrap())[0];
         let m = (x + end) / 2.;
         self.line(f, [x, y + 0.14, 0.], [end, y + 0.14, 0.], 0.43, 0xa9b4ba);
         for &h in p {
-            let [a, b, _] = hole(h);
-            self.line(f, hole(h), [a, b, 0.86], 0.14, 0x637487);
+            let [a, b, _] = self.hole(h);
+            self.line(f, self.hole(h), [a, b, 0.86], 0.14, 0x637487);
             self.line(f, [a, b, 0.86], [m, b, 0.86], 0.12, 0x8e9dad);
         }
         match kind(c) {
@@ -341,7 +372,7 @@ impl Map {
                 );
                 self.dot(f, [x, y, 1.28], 0.13, 0xffd66e);
                 for (pin, &h) in p.iter().enumerate() {
-                    self.text(f, hole(h), format!("{}", pin + 1), 0.39, 0x26384a)
+                    self.text(f, self.hole(h), format!("{}", pin + 1), 0.39, 0x26384a)
                 }
             }
         }
@@ -354,7 +385,7 @@ impl Map {
         scheme: &preferences::Scheme,
         model: Option<&[physical::Tri]>,
     ) {
-        let [m, y, _] = center(p);
+        let [m, y, _] = self.center_of(p);
         let mut at = self.p([m, y, 1.]);
         at.y -= self.scale
             * if kind(c) == "LED" || kind(c) == "C" {
@@ -388,77 +419,18 @@ impl Map {
         });
     }
     fn module(&self, f: &mut canvas::Frame, b: &Assembly) {
-        self.block(
-            f,
-            [-5.25, 0.35, -0.2],
-            [5.65, 18.3, 0.6],
-            0x172b38,
-            0x071119,
-        );
-        for i in 0..2 {
+        for (i, &v) in b.rails.iter().enumerate() {
             let y = [1.5, 17.5][i];
-            for j in 0..3 {
-                let x = -4. + j as f32 * 1.15;
-                self.block(
-                    f,
-                    [x - 0.44, y - 0.52, 0.4],
-                    [0.88, 1.04, 0.45],
-                    0x0a151d,
-                    0x0b161b,
-                );
-                self.dot(f, [x, y, 0.94], 0.16, 0xe3b95d);
-            }
-            let v = b.rails[i];
-            let x = match v {
-                33 => -4.,
-                50 => -1.7,
-                _ => -2.85,
+            let caption = match v {
+                33 => "3.3 V",
+                50 => "5 V",
+                _ => "OFF",
             };
-            self.block(
-                f,
-                [x - 0.46, y - 0.58, 0.9],
-                [0.92, 1.16, 0.8],
-                0xffd253,
-                0xa76311,
-            );
-            self.text(
-                f,
-                [-2.4, if i == 0 { 3. } else { 15.95 }, 0.5],
-                match v {
-                    33 => "3.3 V",
-                    50 => "5 V",
-                    _ => "OFF",
-                },
-                0.7,
-                0xffdf89,
-            );
+            self.text(f, [-2.78, y, 0.82], caption, 0.61, 0xffdf89);
         }
-        self.text(f, [-2.45, 9.7, 0.48], "MB102", 0.87, 0xe9f7ff);
-        self.block(f, [-5.65, 5., 0.4], [2.9, 2.8, 1.35], 0x384654, 0x080d12);
-        self.line(f, [-5.65, 6.4, 1.5], [-3.55, 6.4, 1.5], 1.7, 0x10151d);
-        self.block(f, [-5.56, 11.5, 0.4], [3.37, 2.7, 1.28], 0xbacbd5, 0x647688);
-        for x in [-4.9, -3.1] {
-            self.block(f, [x, 12.45, 1.69], [0.43, 0.76, 0.02], 0x455767, 0x43566b);
+        if self.scale >= 11. {
+            self.text(f, [-8.75, 17.52, 0.65], "MB102", 0.52, 0xe9f7ff);
         }
-        for y in [4.1, 10.54, 15.28] {
-            for i in 0..6 {
-                self.dot(f, [-4.45 + i as f32 * 0.62, y, 0.43], 0.13, 0xd3b775);
-            }
-        }
-        for y in [5., 7.7, 11.6, 14.2] {
-            self.dot(f, [-1., y, 0.6], 0.62, 0x0b111a);
-            self.dot(f, [-1., y, 1.1], 0.55, 0xaec2c8);
-        }
-        self.dot(
-            f,
-            [-1., 8.8, 0.58],
-            0.26,
-            if b.rails == [0, 0] {
-                0x465959
-            } else {
-                0x69ff93
-            },
-        )
     }
 }
 impl canvas::Program<Msg> for Scene<'_> {
@@ -498,10 +470,10 @@ impl canvas::Program<Msg> for Scene<'_> {
             return (Captured, None);
         }
         let map = Map::new(self.0, r);
-        if matches!(e, ButtonPressed(Button::Left)) {
+        if self.0.board.module && matches!(e, ButtonPressed(Button::Left)) {
             for (i, y) in [1.5, 17.5].into_iter().enumerate() {
-                for (x, v) in [(-4., 33), (-2.85, 0), (-1.7, 50)] {
-                    if map.p([x, y, 1.]).distance(pos) < map.scale * 0.57 {
+                for (x, v) in [(-7., 33), (-6., 0), (-5., 50)] {
+                    if map.p([x, y, 2.4]).distance(pos) < map.scale * 0.57 {
                         return (Captured, Some(msg(Action::Power(i, v))));
                     }
                 }
@@ -509,7 +481,7 @@ impl canvas::Program<Msg> for Scene<'_> {
         }
         if matches!(e, ButtonPressed(Button::Right)) {
             for &lead in self.0.board.leads.iter().rev() {
-                if Map::path(lead).windows(2).any(|p| {
+                if map.path(lead).windows(2).any(|p| {
                     let pt = |v: P| {
                         let p = map.p(v);
                         (p.x as f64, p.y as f64)
@@ -531,7 +503,7 @@ impl canvas::Program<Msg> for Scene<'_> {
                 if p.is_empty() {
                     continue;
                 }
-                let [x, y, _] = center(p);
+                let [x, y, _] = map.center_of(p);
                 if map.p([x, y, 1.]).distance(pos) < map.scale * 0.73 {
                     return (Captured, Some(Msg::Activate(i)));
                 }
@@ -598,7 +570,20 @@ impl canvas::Program<Msg> for Scene<'_> {
         let scheme = self.1.appearance.scheme();
         let bench = self.0;
         let b = &bench.board;
-        let mut f = canvas::Frame::new(r, bounds.size());
+        // Tiny-Skia masks geometry before applying the canvas translation.
+        #[cfg(nodalab_cpu)]
+        let software = true;
+        #[cfg(not(nodalab_cpu))]
+        let software = matches!(r, Renderer::Secondary(_));
+        let size = if software {
+            Size::new(
+                bounds.width + bounds.x.max(0.),
+                bounds.height + bounds.y.max(0.),
+            )
+        } else {
+            bounds.size()
+        };
+        let mut f = canvas::Frame::new(r, size);
         f.translate(Vector::new(
             bounds.x.round() - bounds.x,
             bounds.y.round() - bounds.y,
@@ -607,25 +592,59 @@ impl canvas::Program<Msg> for Scene<'_> {
         let map = Map::new(bench, bounds);
         let m = &map;
         let hover = cursor.position_in(bounds).and_then(|p| m.pick(b.cols, p));
-        let w = b.cols as f32 + 1.;
-        m.block(&mut f, [0., 0., -1.35], [w, 19., 1.25], 0xc3cdd4, 0x8999a7);
-        for (y, d) in [(0., 2.96), (3.08, 5.97), (9.95, 5.97), (16.04, 2.96)] {
-            m.block(&mut f, [0., y, -0.32], [w, d, 0.32], 0xebece6, 0x9aa7af);
-        }
-        for (y, c) in [
-            (0.38, 0xeb5150),
-            (2.62, 0x207ed3),
-            (16.38, 0x207ed3),
-            (18.62, 0xeb5150),
-        ] {
-            m.line(&mut f, [0.52, y, 0.01], [w - 0.52, y, 0.01], 0.09, c)
+        let mut base = 0;
+        for (i, &size) in b.sizes.iter().enumerate() {
+            let left = m.origins[base] - 1.;
+            let w = size as f32 + 1.;
+            base += size;
+            m.block(
+                &mut f,
+                [left, 0., -1.35],
+                [w, 19., 1.25],
+                0xc3cdd4,
+                0x8999a7,
+            );
+            for (y, d) in [(0., 2.96), (3.08, 5.97), (9.95, 5.97), (16.04, 2.96)] {
+                m.block(&mut f, [left, y, -0.32], [w, d, 0.32], 0xebece6, 0x9aa7af);
+            }
+            for (y, c) in [
+                (0.38, 0xeb5150),
+                (2.62, 0x207ed3),
+                (16.38, 0x207ed3),
+                (18.62, 0xeb5150),
+            ] {
+                m.line(
+                    &mut f,
+                    [left + 0.52, y, 0.01],
+                    [left + w - 0.52, y, 0.01],
+                    0.09,
+                    c,
+                )
+            }
+            if b.sizes.len() > 1 {
+                m.text(
+                    &mut f,
+                    [left + 1.35, 9.5, 0.],
+                    format!("#{}", i + 1),
+                    0.63,
+                    0x3b5568,
+                );
+            }
         }
         let roots = b.roots();
         for h in 0..b.cols * ROWS {
-            let [x, y, _] = hole(h);
+            let [x, y, _] = m.hole(h);
+            let pt = m.p([x, y, 0.]);
+            if pt.x < -m.scale
+                || pt.y < -m.scale
+                || pt.x > bounds.width + m.scale
+                || pt.y > bounds.height + m.scale
+            {
+                continue;
+            }
             let on = hover
                 .or(bench.start)
-                .is_some_and(|v| roots[strip(h)] == roots[strip(v)]);
+                .is_some_and(|v| roots[b.strip(h)] == roots[b.strip(v)]);
             let c = if Some(h) == bench.start {
                 0xffb82e
             } else if on {
@@ -633,26 +652,25 @@ impl canvas::Program<Msg> for Scene<'_> {
             } else {
                 0xbac2c3
             };
-            m.block(&mut f, [x - 0.32, y - 0.32, 0.], [0.64, 0.64, 0.01], c, c);
-            m.block(
-                &mut f,
-                [x - 0.17, y - 0.17, 0.02],
-                [0.34, 0.34, 0.01],
-                0x26303a,
-                0x374152,
-            );
-            if h % ROWS == 2 && (h / ROWS == 0 || (h / ROWS + 1) % 5 == 0) {
+            for (r, z, color) in [(0.32, 0.01, c), (0.17, 0.03, 0x26303a)] {
+                m.poly(
+                    &mut f,
+                    &[
+                        [x - r, y - r, z],
+                        [x + r, y - r, z],
+                        [x + r, y + r, z],
+                        [x - r, y + r, z],
+                    ],
+                    color,
+                );
+            }
+            let (bank, col) = layout::location(&b.sizes, h);
+            if m.scale >= 9. && h % ROWS == 2 && (col == 0 || (col + 1) % 5 == 0) {
                 for yy in [3.39, 15.61] {
-                    m.text(
-                        &mut f,
-                        [x, yy, 0.],
-                        (h / ROWS + 1).to_string(),
-                        0.44,
-                        0x536779,
-                    )
+                    m.text(&mut f, [x, yy, 0.], (col + 1).to_string(), 0.44, 0x536779)
                 }
             }
-            if h / ROWS == b.cols - 1 {
+            if m.scale >= 9. && col + 1 == b.sizes[bank] {
                 let sym = if POS.contains(&(h % ROWS)) {
                     "+"
                 } else if NEG.contains(&(h % ROWS)) {
@@ -660,10 +678,10 @@ impl canvas::Program<Msg> for Scene<'_> {
                 } else {
                     &label(h)[..1]
                 };
-                m.text(&mut f, [w - 0.36, y, 0.], sym, 0.49, 0x354555)
+                m.text(&mut f, [x + 0.64, y, 0.], sym, 0.49, 0x354555)
             }
         }
-        m.module(&mut f, b);
+
         for (i, p) in b.pins.iter().enumerate() {
             if !p.is_empty() && !bench.models.get(i).is_some_and(Option::is_some) {
                 m.component(
@@ -677,31 +695,33 @@ impl canvas::Program<Msg> for Scene<'_> {
                 )
             }
         }
+        let lit: Vec<bool> = parts(self.1.sheet())
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                kind(c) == "LED"
+                    && self
+                        .1
+                        .reading(i)
+                        .and_then(|r| r.current)
+                        .is_some_and(|v| v > 0.0001)
+            })
+            .collect();
+        if *bench.lit.borrow() != lit {
+            bench.lit.replace(lit);
+            bench.model_layer.clear();
+        }
         let mut layers = vec![f.into_geometry()];
-        if bench.models.iter().any(Option::is_some) {
+        if bench.regulator.is_some() || bench.models.iter().any(Option::is_some) {
             layers.push(
                 bench
                     .model_layer
                     .draw(r, bounds.size(), |f| m.models(bench, f, bounds.size())),
             );
         }
-        let mut f = canvas::Frame::new(r, bounds.size());
-        for (i, p) in b.pins.iter().enumerate() {
-            if p.is_empty() {
-                continue;
-            }
-            let c = &parts(self.1.sheet())[i];
-            if kind(c) == "LED"
-                && bench.models.get(i).is_some_and(Option::is_some)
-                && self
-                    .1
-                    .reading(i)
-                    .and_then(|r| r.current)
-                    .is_some_and(|v| v > 0.0001)
-            {
-                let [x, y, _] = center(p);
-                m.dot(&mut f, [x, y, 2.5], 0.29, 0xffed9f);
-            }
+        let mut f = canvas::Frame::new(r, size);
+        if b.module {
+            m.module(&mut f, b);
         }
         for (i, &lead) in b.leads.iter().enumerate() {
             let c = if lead.contains(&hover.unwrap_or(usize::MAX)) {
@@ -735,8 +755,8 @@ impl canvas::Program<Msg> for Scene<'_> {
                 } else {
                     0xe47915
                 };
-                let [x, y, _] = hole(h);
-                m.line(&mut f, hole(h), [x - 0.65, y - 1., 1.], 0.13, color);
+                let [x, y, _] = m.hole(h);
+                m.line(&mut f, m.hole(h), [x - 0.65, y - 1., 1.], 0.13, color);
                 m.dot(&mut f, [x - 0.65, y - 1., 1.], 0.52, color);
                 m.text(
                     &mut f,
@@ -753,7 +773,7 @@ impl canvas::Program<Msg> for Scene<'_> {
             {
                 m.jumper(&mut f, [a, h], 0xffae22)
             }
-            let mut tip = label(h);
+            let mut tip = b.label(h);
             if let Some(v) = b
                 .contact(h)
                 .and_then(|(i, j)| self.1.reading(i)?.pin_value(j, false))
@@ -812,11 +832,12 @@ mod tests {
         let mut a = a;
         let mut b = a.bench.take().unwrap();
         let rect = Rectangle::with_size(Size::new(900., 620.));
+        b.board.resize(1, 63).unwrap();
         for yaw in [-0.6, 0.45, 0.25] {
             b.camera.adjust(yaw, -0.15, 1.03);
             let m = Map::new(&b, rect);
             for h in 0..b.board.cols * ROWS {
-                assert_eq!(m.pick(b.board.cols, m.p(hole(h))), Some(h))
+                assert_eq!(m.pick(b.board.cols, m.p(m.hole(h))), Some(h))
             }
         }
         b.camera = Camera::default();
@@ -832,7 +853,7 @@ mod tests {
             };
             b.event(a.sheet(), op).unwrap();
         };
-        click(m.p([-4., 1.5, 1.]));
+        click(m.p([-7., 1.5, 2.4]));
         click(m.p(hole(3)));
         click(m.p(hole(8)));
         assert_eq!(b.board.rails[0], 33);

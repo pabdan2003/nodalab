@@ -108,7 +108,11 @@ Open [cyclic illumination](examples/light-cycle.csin) or the [self-heating PTC](
 
 Open [LED with resistor](examples/led-dc.csin) and switch between **Schematic** and **Protoboard 3D** on the same sheet. Click two free holes to add a jumper. Run the simulation and switch the MB102 rail between 3.3 V and 5 V to compare LED current. Save the circuit and placement together in the `.csin` file.
 
-Use **STEP…** beside a part to embed a model. The view can also use a matching model from the open PCB for that circuit. Parts without models use simplified shapes. On a Mac trackpad, pan with two fingers, pinch to zoom and twist to rotate. See the [breadboard guide in Spanish](docs/protoboard.md).
+Add **Small** (30 columns) or **Large** (63 columns) boards in the right panel. Connect boards with jumpers, including power and ground. Use **30** or **63** to resize a board and **×** to remove an empty one. **Remove** disconnects the MB102. After **Mount**, select a voltage for each output.
+
+The 3D view loads through-hole STEP models automatically. Parts without a direct breadboard package use labelled adapters. Use **STEP…** to embed your own model. On a Mac trackpad, pan with two fingers, pinch to zoom and twist to rotate. See the [breadboard guide and STEP export instructions in Spanish](docs/protoboard.md).
+
+![Two breadboards connected to the same MB102 supply](docs/img/protoboard-multi.png)
 
 ### Virtual instruments
 

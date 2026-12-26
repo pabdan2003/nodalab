@@ -43,7 +43,11 @@ https://github.com/user-attachments/assets/2e9f31d8-7485-4bc8-b21d-0a5dc1eec6ff
 
 Alterna entre **Esquema** y **[Protoboard 3D](protoboard.md)** para cablear y simular la misma hoja. Abre [LED con resistencia](../examples/led-dc.csin), pulsa dos orificios libres para añadir un puente y alterna entre 3.3 V y 5 V en el MB102. Guarda el circuito y la disposición del montaje en el mismo archivo `.csin`.
 
-El botón **STEP…** junto a cada pieza permite guardar su modelo en el esquema. También se aprovechan los modelos de la PCB abierta cuando coinciden el circuito, la referencia y el tipo de componente. Las piezas sin modelo usan formas simplificadas. En el trackpad del Mac, desliza dos dedos para mover la vista, pellizca para cambiar el zoom y gira dos dedos para rotar.
+Añade protoboards de **30** o **63** columnas desde el panel derecho. Conecta los bancos con puentes, incluidos los de alimentación y tierra. Usa **×** para retirar un banco vacío. **Quitar** desconecta el MB102. Al volver a **Montar**, selecciona la tensión de cada salida.
+
+La vista 3D carga automáticamente modelos STEP de orificio pasante (THT). Las piezas sin encapsulado directo para protoboard usan adaptadores de referencia. Pulsa **STEP…** para guardar un modelo propio en el esquema. En el trackpad del Mac, desliza dos dedos para mover la vista, pellizca para cambiar el zoom y gira dos dedos para rotar. Consulta la [guía de montaje y exportación STEP](protoboard.md).
+
+![Dos protoboards conectados a la misma fuente MB102](img/protoboard-multi.png)
 
 El tema claro usa un lienzo beige en ambas vistas. Prueba el [555 astable](../examples/555-astable.csin) para ver cómo se coloca el DIP-8 sobre la ranura central.
 

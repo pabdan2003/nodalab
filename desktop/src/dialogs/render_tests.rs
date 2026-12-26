@@ -925,6 +925,43 @@ fn breadboard_render() {
 }
 
 #[test]
+fn breadboard_multiple_banks_render() {
+    use crate::breadboard::Action;
+    let mut a = crate::breadboard::example();
+    let id = window::Id::unique();
+    a.main_window = Some(id);
+    let _ = a.preference_event(preferences::Event::Theme("dark".into()));
+    let temp = tempfile::tempdir().unwrap();
+    let dir = std::env::var_os("NODALAB_TEST_OUTPUT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| temp.path().into());
+    let mut r = renderer(false);
+    let size = Size::new(1640., 860.);
+    let _ = a.update(Msg::Breadboard(Action::Resize(1, 30)));
+    let _ = a.update(Msg::Tool(Tool::Place("C")));
+    for h in [34 * 14 + 4, 26 * 14, 34 * 14 + 3, 27 * 14 + 1, 36 * 14 + 3] {
+        let _ = a.update(Msg::Breadboard(Action::Hit(h)));
+    }
+    assert_eq!(a.sheet()["breadboard"]["sizes"], json!([30, 30]));
+    assert_eq!(
+        a.sheet()["breadboard"]["jumpers"].as_array().unwrap().len(),
+        5
+    );
+    let path = dir.join("breadboard-multi.png");
+    paint(&a, id, &mut r, size, &path);
+    let img = image::open(path).unwrap().to_rgb8();
+    for range in [520..750, 1120..1360] {
+        assert!(
+            range
+                .flat_map(|x| (250..610).map(move |y| (x, y)))
+                .filter(|&(x, y)| img.get_pixel(x, y).0 == [235, 236, 230])
+                .count()
+                > 12000
+        );
+    }
+}
+
+#[test]
 fn breadboard_theme_and_step_pixels() {
     let mut a = App::new();
     a.load(

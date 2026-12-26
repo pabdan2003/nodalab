@@ -78,7 +78,14 @@ fn known_alignment(package: &str, name: &str) -> Option<[f64; 3]> {
         ),
         _ => return None,
     };
-    required.eq_ignore_ascii_case(name).then_some(offset)
+    // Normalized filenames of the same reference solids in the sorted library.
+    let alias = match package {
+        "RT1 2W06 WOG P5.08x5.08" => "RT1_2W06_WOG_Grid5.08x5.08_THT.stp",
+        "TRT-02 Screw Terminal 2P P5.08" => "T1_TRT-02_2P_P5.08_Reference_THT.stp",
+        "TRT-03 Screw Terminal 3P P5.08" => "T1_TRT-03_3P_P5.08_Reference_THT.stp",
+        _ => required,
+    };
+    (required.eq_ignore_ascii_case(name) || alias.eq_ignore_ascii_case(name)).then_some(offset)
 }
 pub(crate) fn import_file(path: &Path) -> Result<Value, String> {
     const LIMIT: u64 = nodalab_engine::pcb_step_mesh::MAX_STEP_BYTES as u64;
@@ -171,6 +178,13 @@ impl Workspace {
             string(f, "reference") == crate::name(c)
                 && string(f, "component_type") == crate::kind(c)
         })?;
+        let footprint = self.footprint_for_properties(i)?;
+        if list(footprint, "pads")
+            .iter()
+            .any(|p| p["pad_type"] == "smd")
+        {
+            return None;
+        }
         self.current_model(i)
     }
 
@@ -736,6 +750,10 @@ mod tests {
             w.breadboard_model("led.csin", &c).unwrap()["name"],
             "resistor.stp"
         );
+        w.replace_footprint(0, "R_0805").unwrap();
+        assert!(w.breadboard_model("led.csin", &c).is_none());
+        w.handle(Event::Undo).unwrap();
+        assert!(w.breadboard_model("led.csin", &c).is_some());
         w.handle(Event::Undo).unwrap();
         assert!(w.breadboard_model("led.csin", &c).is_none());
     }
